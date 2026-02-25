@@ -11,6 +11,9 @@
     <title>CATS & COFFEE — Профіль</title>
 
     <script defer src="../assets/js/profile.js"></script>
+    <script defer src="/assets/js/nav-cart.js"></script>
+    <script defer src="/assets/js/cart-drawer.js"></script>
+
 </head>
 
 <body>
@@ -24,6 +27,12 @@
                 <li><a href="location.html">Локація</a></li>
                 <li><a href="menu.html">Меню</a></li>
                 <li><a href="profile.html" aria-current="page">Профіль</a></li>
+                <li class="nav-cart" id="nav-cart-item" style="display:none">
+                    <a id="nav-cart-link" href="#" aria-label="Кошик" title="Кошик">
+                        <img class="nav-cart-icon" src="/assets/img/Cart.jpg" alt="Кошик" />
+                        <span class="nav-cart-badge" id="nav-cart-badge" style="display:none">0</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -57,7 +66,7 @@
 
                 <div class="profile-actions">
                     <button class="profile-btn secondary" id="save-btn" type="submit">Зберегти</button>
-                    <button class="profile-btn" id="logout-btn" type="button">Вийти</button>
+                    <button class="profile-btn" id="logout-btn" type="button">Вийти з акаунту</button>
                 </div>
             </form>
 
@@ -65,5 +74,27 @@
             <div class="profile-success" id="profile-success" aria-live="polite"></div>
         </section>
     </main>
+
+    <!-- Cart drawer (панель справа) -->
+    <div class="cart-drawer-backdrop" id="cart-backdrop" style="display:none"></div>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Кошик" aria-hidden="true">
+        <div class="cart-drawer-header">
+            <h3 class="cart-drawer-title">Кошик</h3>
+            <button class="cart-drawer-close" id="cart-close-btn" type="button" aria-label="Закрити">×</button>
+        </div>
+
+        <div class="cart-drawer-body" id="cart-body">
+            <!-- тут JS намалює товари -->
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Разом:</span>
+                <b id="cart-total">0 ₴</b>
+            </div>
+            <a class="cart-open-page" href="pages/cart.html">Зробити замовлення</a>
+        </div>
+    </aside>
 </body>
 </html>

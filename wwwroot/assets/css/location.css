@@ -694,3 +694,26 @@ header {
 body.modal-open {
     overflow: hidden;
 }
+
+
+
+
+img {
+    border-radius: 0px;
+    border: hidden;
+    box-shadow: none;
+}
+
+/* Иконка корзины НЕ должна наследовать общие стили для img */
+.nav-cart-icon {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+}
+
+    /* И на hover тоже не увеличиваем */
+    .nav-cart-icon:hover {
+        transform: none !important;
+    }

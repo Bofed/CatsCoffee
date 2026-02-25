@@ -30,6 +30,8 @@ img:hover
         border-radius: 0;
         transform: none;
     }
+    /* Убрать любые рамки/обводки вокруг иконки корзины */
+
 a {
 text-decoration: none;
 color: inherit;
@@ -587,3 +589,23 @@ header {
     }
 }
 
+
+img {
+    border-radius: 0px;
+    border: hidden;
+    box-shadow: none;
+}
+
+/* Иконка корзины НЕ должна наследовать общие стили для img */
+.nav-cart-icon {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+}
+
+    /* И на hover тоже не увеличиваем */
+    .nav-cart-icon:hover {
+        transform: none !important;
+    }

@@ -32,11 +32,59 @@ function renderDrinkPassport(key) {
             <h3>${d.name}</h3>
             <p class="ingridients"><b>Інгредієнти:</b> ${d.ingredients}</p>
             <p class="price">${d.price}</p>
+
+            <button class="add-to-cart-btn" type="button" data-key="${key}">
+                Додати в кошик
+            </button>
+
+            <div class="modal-msg" id="cart-msg" style="display:none;"></div>
         </div>
     `;
 
-    const btnClose = inner.querySelector('.modal-close');
-    if (btnClose) btnClose.onclick = closeModal;
+    inner.querySelector('.modal-close')?.addEventListener('click', closeModal);
+
+    inner.querySelector('.add-to-cart-btn')?.addEventListener('click', async (e) => {
+        const k = e.currentTarget.dataset.key;
+        await addToCart(k, 1);
+    });
+}
+
+function showCartMsg(text, isError = false) {
+    const el = document.getElementById('cart-msg');
+    if (!el) return;
+    el.textContent = text;
+    el.style.display = text ? 'block' : 'none';
+    el.style.color = isError ? '#b00020' : '#1b5e20';
+}
+
+async function addToCart(menuItemKey, quantity) {
+    showCartMsg('');
+
+    try {
+        const res = await fetch('/api/cart/items', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include', // важно для cookie
+            body: JSON.stringify({ menuItemKey, quantity })
+        });
+
+        if (res.status === 401) {
+            // не залогинен
+            window.location.href = '/pages/login.html';
+            return;
+        }
+
+        if (!res.ok) {
+            const txt = await res.text().catch(() => '');
+            showCartMsg(txt || ('Помилка. Код: ' + res.status), true);
+            return;
+        }
+
+        showCartMsg('Додано у кошик.');
+    } catch (e) {
+        console.error(e);
+        showCartMsg('Не вдалося підключитися до сервера.', true);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

@@ -231,10 +231,102 @@ app.MapPut("/api/profile", async (ProfileDto dto, AppDb db, ClaimsPrincipal user
     return Results.Ok();
 });
 
+
+static int? GetUserId(ClaimsPrincipal user)
+{
+    var s = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    return int.TryParse(s, out var id) ? id : null;
+}
+
+app.MapPost("/api/cart/items", async (AddToCartRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userId = GetUserId(user);
+    if (userId is null) return Results.Unauthorized();
+
+    if (string.IsNullOrWhiteSpace(req.MenuItemKey))
+        return Results.BadRequest("MenuItemKey is required.");
+
+    var qty = req.Quantity <= 0 ? 1 : req.Quantity;
+
+    var menuItem = await db.MenuItems.FirstOrDefaultAsync(x => x.Key == req.MenuItemKey);
+    if (menuItem is null) return Results.NotFound("Menu item not found.");
+
+    var cart = await db.Carts
+        .Include(c => c.Items)
+        .FirstOrDefaultAsync(c => c.UserId == userId.Value);
+
+    if (cart is null)
+    {
+        cart = new Cart { UserId = userId.Value, UpdatedAtUtc = DateTime.UtcNow };
+        db.Carts.Add(cart);
+        await db.SaveChangesAsync(); // чтобы cart.Id появился
+        cart.Items = new List<CartItem>();
+    }
+
+    var existing = cart.Items.FirstOrDefault(i => i.MenuItemId == menuItem.Id);
+    if (existing is null)
+    {
+        db.CartItems.Add(new CartItem
+        {
+            CartId = cart.Id,
+            MenuItemId = menuItem.Id,
+            Quantity = qty
+        });
+    }
+    else
+    {
+        existing.Quantity += qty;
+    }
+
+    cart.UpdatedAtUtc = DateTime.UtcNow;
+    await db.SaveChangesAsync();
+
+    return Results.Ok();
+});
+
+app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var cart = await db.Carts
+        .Where(c => c.UserId == userId)
+        .Select(c => new
+        {
+            id = c.Id,
+            updatedAtUtc = c.UpdatedAtUtc,
+            items = c.Items.Select(i => new
+            {
+                id = i.Id,
+                quantity = i.Quantity,
+                menuItem = new
+                {
+                    key = i.MenuItem.Key,
+                    name = i.MenuItem.Name,
+                    imageUrl = i.MenuItem.ImageUrl,
+                    price = i.MenuItem.Price
+                }
+            })
+        })
+        .FirstOrDefaultAsync();
+
+    if (cart is null)
+        return Results.Ok(new { id = 0, updatedAtUtc = (DateTime?)null, items = Array.Empty<object>() });
+
+    return Results.Ok(cart);
+});
+
 app.Run();
 
 // ===== DTOs =====
 record RegisterRequest(string? Login, string? Password);
 record LoginRequest(string? Login, string? Password);
-
 record ProfileDto(string? FirstName, string? LastName, DateTime? BirthDate, string? Address);
+record AddToCartRequest(string MenuItemKey, int Quantity);
