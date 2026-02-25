@@ -1,4 +1,4 @@
-﻿let drinksInfo = {}; // будет загружено с API
+let drinksInfo = {}; // будет загружено с API
 
 async function loadMenu() {
     const res = await fetch('/api/menu');

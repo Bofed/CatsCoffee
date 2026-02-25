@@ -98,7 +98,6 @@ app.MapGet("/api/menu", async (AppDb db) =>
     return Results.Ok(items);
 });
 
-// ===== API: Auth =====
 app.MapPost("/api/auth/register", async (RegisterRequest req, AppDb db) =>
 {
     var login = (req.Login ?? "").Trim();
@@ -125,6 +124,10 @@ app.MapPost("/api/auth/register", async (RegisterRequest req, AppDb db) =>
     user.PasswordHash = hasher.HashPassword(user, password);
 
     db.Users.Add(user);
+    await db.SaveChangesAsync();
+
+    // ✅ ВОТ ��ЮДА: создать профиль (если ты добавил модель UserProfile и DbSet UserProfiles)
+    db.UserProfiles.Add(new UserProfile { UserId = user.Id });
     await db.SaveChangesAsync();
 
     return Results.Ok(new { id = user.Id, login = user.Login, role = user.Role.ToString() });
@@ -178,8 +181,60 @@ app.MapPost("/api/auth/logout", async (HttpContext http) =>
     return Results.Ok();
 });
 
+
+app.MapGet("/api/profile", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var profile = await db.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
+
+    // якщо профілю ще немає — повертаємо порожній (або можна створити тут)
+    if (profile is null)
+        return Results.Ok(new ProfileDto(null, null, null, null));
+
+    return Results.Ok(new ProfileDto(profile.FirstName, profile.LastName, profile.BirthDate, profile.Address));
+});
+
+app.MapPut("/api/profile", async (ProfileDto dto, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var profile = await db.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
+
+    if (profile is null)
+    {
+        profile = new UserProfile { UserId = userId };
+        db.UserProfiles.Add(profile);
+    }
+
+    // легка валідація (не обов'язково, але корисно)
+    if (dto.FirstName?.Length > 100) return Results.BadRequest("Ім'я занадто довге.");
+    if (dto.LastName?.Length > 100) return Results.BadRequest("Прізвище занадто довге.");
+    if (dto.Address?.Length > 300) return Results.BadRequest("Адреса занадто довга.");
+
+    profile.FirstName = string.IsNullOrWhiteSpace(dto.FirstName) ? null : dto.FirstName.Trim();
+    profile.LastName = string.IsNullOrWhiteSpace(dto.LastName) ? null : dto.LastName.Trim();
+    profile.Address = string.IsNullOrWhiteSpace(dto.Address) ? null : dto.Address.Trim();
+    profile.BirthDate = dto.BirthDate;
+
+    await db.SaveChangesAsync();
+    return Results.Ok();
+});
+
 app.Run();
 
 // ===== DTOs =====
 record RegisterRequest(string? Login, string? Password);
 record LoginRequest(string? Login, string? Password);
+
+record ProfileDto(string? FirstName, string? LastName, DateTime? BirthDate, string? Address);

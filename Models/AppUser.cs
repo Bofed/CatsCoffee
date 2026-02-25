@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace CatsCoffee.Models;
+﻿namespace CatsCoffee.Models;
 
 public class AppUser
 {
@@ -10,6 +7,8 @@ public class AppUser
     public string PasswordHash { get; set; } = "";
     public UserRole Role { get; set; } = UserRole.Customer;
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    public UserProfile? Profile { get; set; }   // <-- добавь
 
     public Cart? Cart { get; set; }
     public List<Order> Orders { get; set; } = [];

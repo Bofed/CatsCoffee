@@ -1,4 +1,4 @@
-﻿function setText(id, text) {
+function setText(id, text) {
     const el = document.getElementById(id);
     if (el) el.textContent = text || '';
 }
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = 'login.html';
         } catch (err) {
             console.error(err);
-            setText('form-error', 'Не вдалося підключ��тися до сервера. Спробуйте пізніше.');
+            setText('form-error', 'Не вдалося підключ  тися до сервера. Спробуйте пізніше.');
         }
     });
 });

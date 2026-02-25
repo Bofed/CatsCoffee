@@ -1,4 +1,4 @@
-﻿function withTimeout(ms, promise) {
+function withTimeout(ms, promise) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), ms);
     return {

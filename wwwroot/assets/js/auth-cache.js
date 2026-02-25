@@ -1,4 +1,4 @@
-﻿const AUTH_CACHE_KEY = 'catscoffee_me_cache';
+const AUTH_CACHE_KEY = 'catscoffee_me_cache';
 const AUTH_CACHE_TTL_MS = 30_000;
 
 export function getCachedMe() {

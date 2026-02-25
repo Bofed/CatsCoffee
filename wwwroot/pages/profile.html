@@ -42,11 +42,27 @@
                 <span class="profile-value" id="profile-role">—</span>
             </div>
 
-            <div class="profile-actions">
-                <button class="profile-btn" id="logout-btn" type="button">Вийти</button>
-            </div>
+            <form id="profile-form" class="profile-form" novalidate>
+                <label class="profile-label2" for="firstName">Імʼя</label>
+                <input class="profile-input" id="firstName" type="text" maxlength="100" />
+
+                <label class="profile-label2" for="lastName">Прізвище</label>
+                <input class="profile-input" id="lastName" type="text" maxlength="100" />
+
+                <label class="profile-label2" for="birthDate">Дата народження</label>
+                <input class="profile-input" id="birthDate" type="date" />
+
+                <label class="profile-label2" for="address">Адреса (не обов’язково)</label>
+                <input class="profile-input" id="address" type="text" maxlength="300" />
+
+                <div class="profile-actions">
+                    <button class="profile-btn secondary" id="save-btn" type="submit">Зберегти</button>
+                    <button class="profile-btn" id="logout-btn" type="button">Вийти</button>
+                </div>
+            </form>
 
             <div class="profile-error" id="profile-error" aria-live="polite"></div>
+            <div class="profile-success" id="profile-success" aria-live="polite"></div>
         </section>
     </main>
 </body>

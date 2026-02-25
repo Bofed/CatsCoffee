@@ -13,6 +13,7 @@ public class AppDb : DbContext
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Cat> Cats => Set<Cat>();
+    public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,5 +36,14 @@ public class AppDb : DbContext
         modelBuilder.Entity<CartItem>()
             .HasIndex(x => new { x.CartId, x.MenuItemId })
             .IsUnique();
+
+        modelBuilder.Entity<UserProfile>()
+        .HasKey(p => p.UserId);
+
+        modelBuilder.Entity<UserProfile>()
+            .HasOne(p => p.User)
+            .WithOne(u => u.Profile)
+            .HasForeignKey<UserProfile>(p => p.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
