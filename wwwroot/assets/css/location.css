@@ -1,0 +1,696 @@
+/* Тут короче хедер все, ну понятно крч*/
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+padding: 0;
+}
+
+img {
+    border: 3px solid #ffe600;
+    border-radius: 14px;
+}
+
+img:hover
+{
+    transform: scale(1.04);
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+img#logo
+{
+    border: hidden;
+    box-shadow: none;
+    border: 0;
+    transform: none;
+}
+
+header {
+    width: 100%;
+    min-height: 70px;
+    height: 70px;
+    max-height: 100px;
+    background-color: #f78141;
+    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
+    align-items: center; /* Центрирует по вертикали */
+    justify-content: space-between;
+    margin: 0 0 0 0;
+}
+
+    header img {
+        height: 100%;
+        margin-left: 4%;
+    }
+
+    header nav {
+        font-size: 1.3rem;
+        margin-right: 2%;
+    }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav li {
+            margin: 0 2vh;
+            transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+        }
+
+            header nav li:hover {
+                color: #fff;
+                text-decoration: underline;
+                cursor: pointer;
+            }
+
+
+
+
+/*Начало первой секции*/
+
+.hero {
+    width: 100%;
+    min-height: 570px;
+    margin: 0 0 0 0;
+    background-image: url("..//img/locationmaincat.jpg");
+    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
+    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-position: center center;
+    padding: 0 5%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hero-text-section {
+    display: flex;
+    flex-direction: column;
+    width: min(600px, 100%);
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    align-content: center;
+
+    font-weight: bold;
+    font-size: 28px;
+    color: white;
+    padding-left: 170px;
+}
+
+.hero-text-section span
+{
+    color: darkorange;
+    font-size: 48px;
+}
+
+
+
+
+/*second section*/
+
+.second-section {
+    width: 100%;
+    min-height: 650px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    font-family: Arial, sans-serif;
+    color: #fff;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #000000;
+}
+
+.second-section-header {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border: 2px #000000 solid;
+    font-size: 26px;
+    color: black;
+}
+
+
+.second-section-main {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; /* ограничиваем ширину */
+    margin: 0 auto;
+}
+
+.second-section-main h1 {
+    margin-bottom: 20px;
+    font-size: 35px;
+    color: white;
+}
+
+.second-section-textarea {
+    padding-left: 5%; /* відступи від країв */
+    font-family: Arial, sans-serif;
+    min-width: 500px;
+    max-width: 700px;
+    font-size: 1.5rem;
+}
+
+.second-section-img {
+    margin-right: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.second-section-img img {
+    width: 100%;
+    min-width: 300px; /* максимум */
+    height: auto; /* сохраняем пропорции */
+    border-radius: 14px;
+    border: 4px solid #ffe600;
+    box-shadow: 0 4px 22px rgba(0,0,0,0.09);
+    display: block;
+}
+
+}
+
+/*.second-section-main img {
+    max-width: 30%;*/ /* або 30% в залежності від бажання */
+    /*width: 100%;
+    height: auto;
+    margin: 0 20px;*/ /* адаптивний gap */
+    /*flex-shrink: 1;*/ /* щоб зменшувалася при вузькому екрані */
+/*}*/
+
+.chasroboty {
+    color: white;
+}
+/*инст*/
+
+
+/*Начало пятой секции*/
+.fifth-page {
+    width: 100%;
+    min-height: 550px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    font-family: Arial, sans-serif;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+    border-top: 2px solid #222;
+}
+
+.fifth-page-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.fifth-page-header {
+    width: 100%;
+    text-align: center;
+    border-bottom: 3px solid #222;
+    margin: 0;
+    padding: 0px 0 0 0;
+}
+
+    .fifth-page-header h2 {
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        margin: 0 0 10px 0;
+    }
+
+.fifth-page-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 20px 0 20px 0;
+}
+
+    .fifth-page-gallery img {
+        margin-top: 10px;
+        width: 250px;
+        height: 290px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        background: #fff;
+        border: 4px solid #ffe600;
+        transition: transform 0.2s;
+    }
+
+        .fifth-page-gallery img:hover {
+            transform: scale(1.04);
+        }
+
+.fifth-page-social {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 3px solid #222;
+    padding: 16px 0 0 0;
+    gap: 20px;
+    font-size: 24px;
+    margin: 0;
+    margin-top: 50px;
+}
+
+    .fifth-page-social span {
+        font-weight: bold;
+        color: #222;
+        margin-right: 12px;
+        font-size: 24px;
+    }
+
+.social-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-left: 0px;
+    vertical-align: middle;
+    transition: transform 0.2s;
+    border-radius: 16px;
+    border:none;
+}
+
+    .social-icon:hover {
+        transform: scale(1.13);
+    }
+
+
+
+/*seventh*/
+
+.seventh-section {
+    width: 100%;
+    height: 550px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    font-family: Arial, sans-serif;
+    color: #fff;
+    padding-top: 20px;
+}
+
+.seventh-page-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    padding-top: 2%;
+    padding-bottom: 40px;
+}
+
+.seventh-page-map-cat {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+#map {
+    width: 600px;
+    height: auto;
+    border-radius: 14px;
+    border: 4px solid #ffe600;
+    box-shadow: 0 4px 22px rgba(0,0,0,0.09);
+    object-fit: cover;
+}
+
+    #map:hover {
+        transform: scale(1.04);
+    }
+
+
+.seventh-page-catcoffe {
+    max-width: 320px;
+    margin-left: 0;
+    text-align: center;
+}
+
+    .seventh-page-catcoffe h3 {
+        color: #fff;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .seventh-page-catcoffe span {
+        font-weight: bold;
+        font-size: 20px;
+        color: #fff;
+    }
+
+    .seventh-page-catcoffe p {
+        font-size: 20px;
+        color: #fff;
+        line-height: 1.3;
+    }
+
+    .seventh-page-catcoffe a {
+        color: #222;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: underline;
+        transition: color 0.3s;
+    }
+
+        .seventh-page-catcoffe a:hover {
+            color: #ffe600;
+        }
+    /* Кнопка "Показати маршрут..." в стилі як посилання Google Maps */
+    .seventh-page-catcoffe .route-link {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        /* копія стилю з .seventh-page-catcoffe a */
+        color: #222;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: underline;
+        transition: color 0.3s;
+        cursor: pointer;
+        font-family: inherit; /* щоб не відрізнявся шрифт */
+        line-height: 1.3; /* як у p */
+    }
+
+        .seventh-page-catcoffe .route-link:hover {
+            color: #ffe600; /* як hover у a */
+        }
+
+        /* Щоб не було обводки "фокус" кривої, але залишимо доступність */
+        .seventh-page-catcoffe .route-link:focus-visible {
+            outline: 2px solid #ffe600;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+/* Мобилки/планшеты */
+@media (max-width: 1024px) {
+
+    .hero
+    {
+        height: 500px;
+    }
+
+    .hero-text-section 
+    {
+        padding-top:18%;
+    }
+
+
+    .fifth-page {
+        /* главное: убираем центрирование по вертикали и фикс. высоту */
+        min-height: auto; /* вместо 550px */
+        align-items: flex-start; /* вместо center */
+        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+    }
+
+    .fifth-page-content {
+        width: 100%;
+    }
+
+    .fifth-page-header h2 {
+        margin: 4px 0 6px 0;
+        line-height: 1.15;
+        padding: 0;
+    }
+
+    .fifth-page-gallery {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 8px 0 0 0;
+    }
+
+        .fifth-page-gallery img {
+            width: min(175px, 46vw);
+            height: auto;
+            aspect-ratio: 250 / 290;
+        }
+
+    .fifth-page-social {
+        margin-top: 12px; /* ещё меньше */
+        padding: 10px 0 4px 0; /* меньше снизу */
+    }
+
+    .seventh-page-flex {
+        padding-left: 14%;
+        margin-right: 50px;
+    }
+
+        .seventh-page-flex img {
+            min-height: 300px;
+            width: auto;
+        }
+
+    .seventh-page-catcoffe {
+        padding-top: 10px;
+    }
+}
+
+/* Додай це в КІНЕЦЬ location.css, щоб перекрило твої стилі (якщо щось є). */
+
+/* ====== Route modal (pretty) ====== */
+:root {
+    --modal-bg: rgba(12, 14, 18, .55);
+    --card-bg: rgba(255, 255, 255, .86);
+    --card-border: rgba(255, 255, 255, .35);
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #ff7a00; /* під твій помаранчевий */
+    --accent-2: #ffb703;
+    --shadow: 0 30px 70px rgba(0,0,0,.35);
+    --radius: 18px;
+}
+
+/* кнопка-посилання */
+.route-link {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* модалка */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+    .modal.is-open {
+        display: block;
+    }
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,122,0,.18), transparent 55%), radial-gradient(1000px 600px at 90% 20%, rgba(255,183,3,.16), transparent 55%), var(--modal-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: modalFade .18s ease-out both;
+}
+
+.modal__dialog {
+    position: relative;
+    margin: 5vh auto;
+    width: min(980px, calc(100% - 28px));
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transform: translateY(12px) scale(.985);
+    opacity: 0;
+    animation: modalPop .20s ease-out .03s both;
+}
+
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    color: var(--text);
+    background: linear-gradient(135deg, rgba(255,122,0,.18), rgba(255,183,3,.12));
+    border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+    .modal__header h3 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: .2px;
+    }
+
+.modal__close {
+    appearance: none;
+    border: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.7);
+    color: #111;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+}
+
+    .modal__close:hover {
+        transform: scale(1.03);
+        background: rgba(255,255,255,.92);
+    }
+
+    .modal__close:active {
+        transform: scale(.98);
+    }
+
+.modal__body {
+    padding: 16px 18px 18px;
+}
+
+.route-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+#btnBuildRoute {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 12px 14px;
+    border-radius: 14px;
+    color: #111;
+    font-weight: 700;
+    letter-spacing: .2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 10px 20px rgba(255,122,0,.25);
+    transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+    #btnBuildRoute:hover {
+        transform: translateY(-1px);
+        filter: saturate(1.05);
+        box-shadow: 0 14px 26px rgba(255,122,0,.28);
+    }
+
+    #btnBuildRoute:active {
+        transform: translateY(0);
+    }
+
+.route-muted {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+#routeMap {
+    height: 440px;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,.08);
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,.12);
+    background: #f3f4f6;
+}
+
+/* Leaflet косметика */
+.leaflet-control-zoom a {
+    border-radius: 10px !important;
+}
+
+.leaflet-container {
+    font: inherit;
+}
+
+/* підказка */
+.route-hint {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+    .modal__dialog {
+        margin: 3vh auto;
+    }
+
+    #routeMap {
+        height: 360px;
+    }
+
+    #btnBuildRoute {
+        width: 100%;
+    }
+}
+
+/* анімації */
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* блок скролу сторінки при відкритій модалці */
+body.modal-open {
+    overflow: hidden;
+}

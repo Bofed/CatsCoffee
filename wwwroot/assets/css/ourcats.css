@@ -1,0 +1,929 @@
+/* Тут короче хедер все, ну понятно крч*/
+* {
+    margin: 0;
+    padding: 0;
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+padding: 0;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+
+header {
+    width: 100%;
+    min-height:70px;
+    height: 70px;
+    max-height: 100px;
+    background-color: #f78141;
+    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
+    align-items: center; /* Центрирует по вертикали */
+    justify-content: space-between;
+    margin: 0 0 0 0;
+}
+
+header img {
+    height: 100%;
+    margin-left: 4%;
+}
+
+header nav {
+    font-size: 1.3rem;
+    margin-right: 2%;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+header nav li {
+    margin: 0 2vh;
+    transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+}
+
+header nav li:hover {
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+
+/*hero*/
+
+
+.hero {
+    width: 100%;
+    min-height: 600px;
+    margin: 0 0 0 0;
+    background-image: url("..//img/ourpuffycat.jpg");
+    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
+    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-position: center center;
+    border-bottom: 2px solid #111;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 5%;
+    color: white;
+    font-weight: bold;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+}
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #111;
+    margin-top: 5%;
+    margin-left: -2px;
+}
+
+.hero h1 span
+{
+    color: darkorange;
+}
+
+/*Котики*/
+.choose-cat-section {
+    background: #39383b;
+    padding: 36px 0 60px 0;
+    border-top: 2px solid #ff9940;
+    background-image: url("..//img/backgroundimage.png");
+    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
+    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-position: center center;
+}
+
+.choose-cat-title {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 2px solid #222;
+    padding: 0px 0 20px 0;
+}
+
+.cats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* было 4 */
+    gap: 40px; /* можно чуть увеличить расстояние */
+    justify-items: center;
+    margin-top: 46px;
+}
+
+.cat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+    .cat-card:hover {
+        transform: scale(1.05);
+    }
+
+    .cat-card img {
+        width: 200px; /* было 140 */
+        height: 200px; /* было 140 */
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #111; /* рамку тоже можно сделать чуть толще */
+        background: #222;
+        margin-bottom: 12px;
+    }
+
+    .cat-name {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 600;
+        text-align: center;
+        margin-top: 6px;
+    }
+
+/* Стили для модального окна */
+.cat-modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(60, 60, 60, 0.65);
+    justify-content: center;
+    align-items: center;
+}
+
+.cat-modal-content {
+    background: #401916;
+    border-radius: 18px;
+    max-width: 450px;
+    width: 96vw;
+    padding: 28px 28px 22px 28px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.17);
+    color: #fff;
+}
+
+/* Общий фон модалки уже есть, делаем "паспорт" внутри */
+.cat-passport {
+    background: #2b1c16;
+    border-radius: 24px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 100%; /* чтобы не вылазил шире модалки */
+    box-sizing: border-box;
+}
+/* Левая часть – фото */
+.cat-passport-photo img {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;  прямоугольник со слегка скруглёнными углами 
+    border: 4px solid #2b1c16;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+
+/* Правая часть – текст */
+.cat-passport-info {
+    flex: 1;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Имя котика – крупным цветным заголовком */
+.cat-passport-name {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ff9940; /* твой фирменный оранжевый */
+    font-weight: 700;
+}
+
+/* Строки "Вік", "Колір шерсті" и т.п. */
+.cat-passport-row {
+    margin-bottom: 6px;
+}
+
+    .cat-passport-row .label {
+        display: block;
+        font-weight: 700;
+        color: #ffb347; /* чуть светлее оранжевый, как заголовки в макете */
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 14px;
+    }
+
+    .cat-passport-row .value {
+        display: block;
+        font-size: 15px;
+        color: #ffffff;
+    }
+
+.cat-modal-btn-main {
+    display: block;
+    margin: 20px auto 0; /* сверху отступ от паспорта, горизонтально по центру */
+    background: transparent;
+    color: #ffe600;
+    border: 2px solid #ffe600;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 12px 26px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .cat-modal-btn-main:hover {
+        background: #ffe600;
+        color: #39383b;
+    }
+
+.cat-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    font-size: 32px;
+    color: #ff9940;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cat-modal-content img {
+    width: 160px;
+    height: 240px;
+/*    border-radius: 50%;
+*/    border: 3px solid #ff9940;
+    margin-bottom: 12px;
+    object-fit: cover;
+    background: #222;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cat-modal-content .cat-modal-name {
+    color: #ff9940;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.cat-modal-content .cat-modal-desc {
+    font-size: 17px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.cat-modal-content .cat-modal-extra {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.cat-passport .cat-modal-btn:hover {
+    background: #ffe600;
+    color: #39383b;
+}
+
+   /*Донат*/
+/* Донат */
+.donate-block {
+    max-width: 90vw;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 24px 20px;
+    background: #1e1b20;
+    color: #f9f4e5;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    box-sizing: border-box;
+    /*    max-height:90vh;
+*/
+}
+
+    .donate-block h3 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.2;
+        color: #ffb347;
+        text-align: center;
+        letter-spacing: .03em;
+    }
+
+.donate-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: center;
+    color: #f2eee4;
+}
+
+.donate-thanks {
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Карта */
+.donate-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+}
+
+.donate-card-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: rgba(255, 246, 200, .8);
+}
+
+.donate-card {
+    max-width: 100%;
+    overflow-x: auto; /* если экран узкий, появится скролл, а не вылезание */
+    white-space: nowrap;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #fffbea;
+    color: #2e2a32;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    border: 1px solid rgba(0, 0, 0, .08);
+}
+
+    .donate-card::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .donate-card::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, .25);
+        border-radius: 999px;
+    }
+
+/* Кнопка копирования */
+.donate-copy-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1b1307;
+    background: linear-gradient(135deg, #ffe45e, #ffa634);
+    box-shadow: 0 6px 14px rgba(255, 166, 52, .35);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+    .donate-copy-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 9px 20px rgba(255, 166, 52, .5);
+    }
+
+    .donate-copy-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 9px rgba(255, 166, 52, .4);
+    }
+
+/* QR */
+.donate-qr-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.donate-qr {
+    width: 170px;
+    height: 170px;
+    border-radius: 16px;
+    object-fit: contain;
+    background: #2a262f;
+    padding: 8px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    border: 2px solid #ffb347;
+}
+
+
+.cat-modal-content {
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.donate-block {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+/* Кнопка "назад" */
+.cat-modal-back {
+    margin-top: 4px;
+    align-self: center;
+    min-width: 180px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .04);
+    color: #fdf6e8;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .12s ease, color .12s ease, border-color .12s ease, transform .12s ease;
+}
+
+    .cat-modal-back:hover {
+        background: rgba(255, 255, 255, .09);
+        transform: translateY(-1px);
+    }
+
+    .cat-modal-back:active {
+        transform: translateY(0);
+        background: rgba(255, 255, 255, .02);
+    }
+
+img.donate-qr {
+    width: min(300px, 100%);
+    height: auto;
+}
+
+
+/*inst+tiktok*/
+
+/*Начало пятой секции*/
+.fifth-page {
+    width: 100%;
+    min-height: 550px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    font-family: Arial, sans-serif;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+    border-top: 2px solid #222;
+}
+
+.fifth-page-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.fifth-page-header {
+    width: 100%;
+    text-align: center;
+    border-bottom: 3px solid #222;
+    margin: 0;
+    padding: 0px 0 0 0;
+}
+
+    .fifth-page-header h2 {
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        margin: 0 0 10px 0;
+    }
+
+.fifth-page-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 20px 0 20px 0;
+}
+
+    .fifth-page-gallery img {
+        margin-top: 10px;
+        width: 250px;
+        height: 290px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        background: #fff;
+        border: 4px solid #ffe600;
+        transition: transform 0.2s;
+    }
+
+        .fifth-page-gallery img:hover {
+            transform: scale(1.04);
+        }
+
+.fifth-page-social {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 3px solid #222;
+    padding: 16px 0 0 0;
+    gap: 20px;
+    font-size: 24px;
+    margin: 0;
+    margin-top: 50px;
+}
+
+    .fifth-page-social span {
+        font-weight: bold;
+        color: #222;
+        margin-right: 12px;
+        font-size: 24px;
+    }
+
+.social-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-left: 0px;
+    vertical-align: middle;
+    transition: transform 0.2s;
+    border-radius: 16px;
+}
+
+.social-icon:hover {
+    transform: scale(1.13);
+}
+
+
+.cheerup-cat-section {
+    display: flex;
+    padding: 70px 200px 80px; /* top right bottom left */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    align-items: center; /* или flex-start, если нужно прижать к верху */
+    gap: 100px; /* расстояние между текстом и картинкой (по желанию) */
+    border-top: 2px solid #111;
+    justify-content: center;
+}
+
+.cheerup-text {
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1.45;
+    margin-bottom: 22px;
+    text-align: center;
+    display: flex;
+    align-content: center;
+    justify-content:center;
+}
+
+.cheerup-text-one
+{
+    justify-content:center;
+    align-content:center;
+    align-items:center;
+
+}
+
+
+.cheerup-cat-section img {
+    height: 500px;
+    border: 4px solid #ffe600;
+    border-radius: 10px;
+    margin-left: 5%;
+}
+
+.cheerup-cat-section img:hover {
+    transform: scale(1.04);
+}
+
+
+/* Адаптив */
+@media (max-width: 480px) {
+    .donate-block {
+        padding: 18px 16px 16px;
+        border-radius: 14px;
+    }
+
+        .donate-block h3 {
+            font-size: 22px;
+        }
+
+    .donate-card {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    .donate-qr {
+        width: 150px;
+        height: 150px;
+    }
+
+    
+}
+
+
+
+/*Intro section*/
+
+/* секция-вступление перед choose-cat-section (в стиле как cheerup) */
+.intro-cat-section {
+    display: flex;
+    padding: 70px 200px 80px; /* top right bottom left */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    align-items: center;
+    gap: 100px;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111; /* чтобы логично отделить от карточек котиков */
+    justify-content: center;
+}
+
+.intro-cat-text {
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1.45;
+    margin-bottom: 22px;
+    text-align: center;
+    flex: 1;
+}
+
+    .intro-cat-text h2 {
+        padding-bottom: 30px;
+        text-align: center;
+    }
+
+    .intro-cat-text p {
+        margin: 0 0 18px;
+    }
+
+.intro-steps {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.intro-step {
+    background: rgba(0, 0, 0, 0.12);
+    border: 2px solid #111;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+    .intro-step h3 {
+        margin: 0 0 8px;
+        font-size: 1.5rem;
+    }
+
+    .intro-step p {
+        margin: 0;
+        font-size: 1.4rem;
+        line-height: 1.4;
+    }
+
+.intro-actions {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+    .intro-actions .btn {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: 3px solid #111;
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s ease;
+    }
+
+        .intro-actions .btn.primary {
+            background: #ffe600;
+            color: #111;
+        }
+
+        .intro-actions .btn.ghost {
+            background: transparent;
+            color: #fff;
+            border-color: #ffe600;
+        }
+
+        .intro-actions .btn:hover {
+            transform: scale(1.04);
+        }
+
+.intro-note {
+    margin-top: 16px;
+    font-size: 1.5rem;
+    opacity: 0.95;
+}
+
+/* картинка справа — как в cheerup */
+.intro-cat-section img {
+    height: 500px;
+    border: 4px solid #ffe600;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+    .intro-cat-section img:hover {
+        transform: scale(1.04);
+    }
+
+    .intro-cat-inner
+    {
+        display: flex;
+        flex-direction: column;
+/*        justify-content: center;
+        align-content: center;*/
+        align-items: center;
+    }
+        .intro-cat-media {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 25px;
+            max-width: 100%; /* обмежує ширину контейнера під екран */
+            overflow: hidden; /* щоб не було скролу */
+        }
+        .intro-cat-media img {
+            max-height: 500px; /* максимальна висота */
+            height: auto; /* автоматична висота */
+            /*max-width: 100%;*/ /* щоб не виходили за межі батька */
+            flex-shrink: 1; /* дозволяє зменшуватися при нестачі місця */
+        }
+
+/* Мобилки/планшеты */
+@media (max-width: 1024px) {
+    .cat-modal-content {
+        width: 96vw;
+        max-height: 92vh;
+        padding: 18px 14px 14px;
+    }
+
+    .cat-passport {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .cat-passport-photo img {
+        width: min(82vw, 320px); /* крупнее, чем было */
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .cat-passport-info {
+        width: 100%;
+        font-size: 24px; /* НЕ занижаем до 14 */
+        line-height: 1.55;
+    }
+
+    .cat-passport-name {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .cat-passport-row .label {
+        font-size: 18px;
+    }
+
+    .cat-passport-row .value {
+        font-size: 20px;
+    }
+
+    .cat-modal-btn-main {
+        width: 100%;
+        font-size: 18px;
+        padding: 14px 16px;
+    }
+
+    .donate-block h3 {
+        font-size: 26px;
+    }
+
+    .donate-text {
+        font-size: 20px;
+    }
+
+    .donate-card {
+        font-size: 20px;
+        padding: 14px 12px;
+    }
+
+    .donate-qr {
+        width: min(82vw, 340px);
+    }
+
+    .donate-copy-btn,
+    .cat-modal-back {
+        font-size: 20px;
+        padding: 14px 16px;
+    }
+
+
+
+    .intro-cat-section {
+        padding: 60px 40px 70px;
+        gap: 40px;
+    }
+
+    .intro-cat-text {
+        font-size: 22px;
+    }
+
+    .intro-cat-section img {
+        height: auto;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .intro-cat-media {
+        display: flex;
+        flex-wrap: nowrap; /* важно: НЕ переносить */
+        gap: 10px;
+        justify-content: center;
+        align-items: stretch;
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+
+        .intro-cat-media img {
+            width: calc((100% - 20px) / 3); /* 2 gap'а по 10px = 20px */
+            max-width: none; /* чтобы не мешал твой max-width: 520px */
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px; /* по желанию */
+        }
+
+    .cheerup-cat-section {
+        padding: 60px 40px 70px;
+        gap: 40px;
+    }
+
+    .cheerup-text {
+        font-size: 24px;
+    }
+
+    .cheerup-cat-section img {
+        height: 420px;
+    }
+
+    .fifth-page {
+        /* главное: убираем центрирование по вертикали и фикс. высоту */
+        min-height: auto; /* вместо 550px */
+        align-items: flex-start; /* вместо center */
+        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+    }
+
+    .fifth-page-content {
+        width: 100%;
+    }
+
+    .fifth-page-header h2 {
+        margin: 4px 0 6px 0;
+        line-height: 1.15;
+        padding: 0;
+    }
+
+    .fifth-page-gallery {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 8px 0 0 0;
+    }
+
+        .fifth-page-gallery img {
+            width: min(175px, 46vw);
+            height: auto;
+            aspect-ratio: 250 / 290;
+        }
+
+    .fifth-page-social {
+        margin-top: 12px; /* ещё меньше */
+        padding: 10px 0 4px 0; /* меньше снизу */
+    }
+
+}

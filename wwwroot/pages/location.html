@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/location.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/img/logo.png" />
+    <title>CATS & COFFEE</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- JS -->
+    <script defer src="../assets/js/location-route.js"></script>
+</head>
+
+<body>
+    <header>
+        <img src="../assets/img/logo.png" id="logo" alt="CATS & COFFEE logo" />
+        <nav class="navigation-menu" aria-label="Головна навігація">
+            <ul>
+                <li><a href="../index.html">Головна</a></li>
+                <li><a href="ourcats.html">Наші котики</a></li>
+                <li><a href="aboutus.html">Про нас</a></li>
+                <li><a href="location.html" aria-current="page">Локація</a></li>
+                <li><a href="menu.html">Меню</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text-section">
+            <p><span>ЛОКАЦІЯ</span><br />Все, що тобі потрібно - це любов, <br /> кава та котячі обійми</p>
+        </div>
+    </section>
+
+    <section class="second-section">
+        <div class="second-section-header">
+            <h2>Дізнайся про нас більше</h2>
+        </div>
+        <div class="second-section-main">
+            <div class="second-section-textarea">
+                <h1>КАВ’ЯРНЯ CATS & COFFEE</h1>
+                <p>
+                    Ласкаво просимо до Сats & Coffee!
+                    Cats & Coffee - унікальне місце, де ви можете відчути себе як вдома, насолоджуючись ароматною кавою у компанії муркотливих котиків. Наше кафе — затишний притулок, в якому легко забути про щоденні турботи й знайти спокій поряд із пухнастими друзями.
+                    Ми дбаємо про добробут кожного, хто переступає наш поріг — як людей, так і котиків. Окрім затишного простору для відпочинку, ми також є тимчасовим домом для пухнастиків, допомагаючи їм знайти люблячі родини та новий дім.
+                    <br /><br /><br />
+                </p>
+
+                <div class="chasroboty">
+                    Час роботи:
+                    <br />Без вихідних: 10:30-20:30
+                </div>
+            </div>
+
+            <div class="second-section-img">
+                <img src="../assets/img/caffee.jpg" alt="Фото кавʼярні" />
+            </div>
+        </div>
+    </section>
+
+    <section class="seventh-section">
+        <div class="seventh-page-flex">
+            <h1>Локація</h1>
+            <div class="seventh-page-map-cat">
+                <img src="../assets/img/map.png" id="map" alt="Map" />
+                <div class="seventh-page-catcoffe">
+                    <h3>НАШЕ КОТОКАФЕ</h3>
+                    <p>
+                        <span>CATS & COFFEE</span><br>
+                        проспект Гагаріна, 1, Кривий Ріг,<br>
+                        Дніпропетровська область, 50000<br>
+
+                        <a href="https://www.google.com/maps/place/Cats+%26+Coffee/@53.456544,23.4320935,5z/data=!4m10!1m2!2m1!1z0LrQvtGC0L7QutCw0YTQtSDQutGA!3m6!1s0x40db217d5a2046dd:0x996adc651cdc99e8!8m2!3d47.9109144!4d33.3923301!15sChXQutC-0YLQvtC60LDRhNC1INC60YBaFyIV0LrQvtGC0L7QutCw0YTQtSDQutGAkgELY29mZmVlX3Nob3CaASRDaGREU1VoTk1HOW5TMFZKUTBGblNVTXhPR1JsWDJkblJSQUKqAVkQASoZIhXQutC-0YLQvtC60LDRhNC1INC60YAoDTIfEAEiGy7sP1Rfl9hp9seVXh2E132ZxlqK8-imVPer_jIZEAIiFdC60L7RgtC-0LrQsNGE0LUg0LrRgOABAPoBBAgAEEM!16s%2Fg%2F11vl0wc3ft?entry=ttu&g_ep=EgoyMDI1MTAwOC4wIKXMDSoASAFQAw%3D%3D"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="font-weight:bold;">Клацніть тут щоб відкрити Google Maps</a>
+
+                        <br><br>
+
+                        <button type="button" id="openRouteModal" class="route-link">
+                            Показати маршрут до котокафе
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛКА МАРШРУТУ -->
+    <div class="modal" id="routeModal" aria-hidden="true">
+        <div class="modal__backdrop" data-close="true"></div>
+
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle">
+            <div class="modal__header">
+                <h3 id="routeModalTitle">Маршрут до котокафе</h3>
+                <button class="modal__close" type="button" id="closeRouteModal" aria-label="Закрити">×</button>
+            </div>
+
+            <div class="modal__body">
+                <div class="route-panel">
+                    <button id="btnBuildRoute" type="button">Побудувати маршрут від мене до котокафе</button>
+                    <span class="route-muted" id="routeStatus"></span>
+                </div>
+
+                <div id="routeMap" aria-label="Карта маршруту"></div>
+
+                <div class="route-hint">
+                    Якщо геолокація не працює — перевірте дозвіл на “Location” у браузері.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="fifth-page">
+        <div class="fifth-page-content">
+            <div class="fifth-page-header">
+                <h2>FROM INSTAGRAM</h2>
+            </div>
+            <div class="fifth-page-gallery">
+                <img src="../assets/img/cat1.png" alt="Cat 1">
+                <img src="../assets/img/cat2.jpg" alt="Cat 2">
+                <img src="../assets/img/cat3.jpg" alt="Cat 3">
+                <img src="../assets/img/cat4.jpg" alt="Cat 4">
+                <img src="../assets/img/cat5.jpg" alt="Cat 5">
+            </div>
+            <div class="fifth-page-social">
+                <span>Заливай лапку в наших соцмережах!</span>
+                <a href="https://www.tiktok.com/@cats_and_coffee.kr?_t=ZS-90Ne64eB2SG&_r=1" target="_blank" rel="noopener noreferrer">
+                    <img src="../assets/img/tiktok.jpg" alt="TikTok" class="social-icon">
+                </a>
+                <a href="https://www.instagram.com/cats_and_coffee.kr/following/" target="_blank" rel="noopener noreferrer">
+                    <img src="../assets/img/instagram.jfif" alt="Instagram" class="social-icon">
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,564 @@
+/* Тут короче хедер все, ну понятно крч*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    width: 100%;
+    min-height: 70px;
+    height: 70px;
+    max-height: 100px;
+    background-color: #f78141;
+    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
+    align-items: center; /* Центрирует по вертикали */
+    justify-content: space-between;
+    margin: 0 0 0 0;
+}
+
+    header img {
+        height: 100%;
+        margin-left: 4%;
+    }
+
+    header nav {
+        font-size: 1.3rem;
+        margin-right: 2%;
+    }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav li {
+            margin: 0 2vh;
+            transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+        }
+
+            header nav li:hover {
+                color: #fff;
+                text-decoration: underline;
+                cursor: pointer;
+            }
+
+
+
+
+/*expectations*/
+
+
+
+
+/*hero section*/
+
+.hero {
+    width: 100%;
+    min-height: 600px;
+    margin: 0 0 0 0;
+    background-image: url("..//img/menudrink.jpg");
+    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
+    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-position: center center;
+    /* Центрирование содержимого */
+    display: flex;
+    flex-direction: column; /* чтобы h1 и p шли вертикально */
+    align-items: center; /* по горизонтали */
+    /*justify-content: center;*/ /* по вертикали */
+    padding: 200px;
+    text-align: center; /* чтобы текст был по центру */
+}
+
+.hero-section h1 {
+    color: #000000;
+    font-size: 52px;
+    margin-bottom: 16px;
+}
+
+.hero-section p {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+
+/*Начало третьей секции*/
+.third-page {
+    border-top: 2px solid #111;
+    width: 100%;
+    min-height: 500px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+.third-page-flex {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1100px;
+    align-items: center;
+    gap: 34px;
+}
+
+.third-page-impressions {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 0 auto;
+}
+
+    .third-page-impressions h2 {
+        color: #fff;
+        font-size: 42px;
+        font-weight: bold;
+        margin-bottom: 14px;
+    }
+
+    .third-page-impressions p {
+        font-size: 26px;
+        color: #fff;
+        margin-bottom: 10px;
+        line-height: 1.35;
+    }
+
+    .third-page-impressions span {
+        font-weight: bold;
+        font-size: 26px;
+        color: #fff;
+    }
+
+
+/*inst+tiktok*/
+
+/*Начало пятой секции*/
+.fifth-page {
+    width: 100%;
+    min-height: 550px;
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    font-family: Arial, sans-serif;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+    border-top: 2px solid #222;
+}
+
+.fifth-page-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.fifth-page-header {
+    width: 100%;
+    text-align: center;
+    border-bottom: 3px solid #222;
+    margin: 0;
+    padding: 0px 0 0 0;
+}
+
+.fifth-page-header h2 {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px 0;
+}
+
+.fifth-page-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 20px 0 20px 0;
+}
+
+    .fifth-page-gallery img {
+        margin-top: 10px;
+        width: 250px;
+        height: 290px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        background: #fff;
+        border: 4px solid #ffe600;
+        transition: transform 0.2s;
+    }
+
+        .fifth-page-gallery img:hover {
+            transform: scale(1.04);
+        }
+
+.fifth-page-social {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 3px solid #222;
+    padding: 16px 0 0 0;
+    gap: 20px;
+    font-size: 24px;
+    margin: 0;
+    margin-top: 50px;
+}
+
+    .fifth-page-social span {
+        font-weight: bold;
+        color: #222;
+        margin-right: 12px;
+        font-size: 24px;
+    }
+
+.social-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-left: 0px;
+    vertical-align: middle;
+    transition: transform 0.2s;
+    border-radius: 16px;
+}
+
+.social-icon:hover {
+    transform: scale(1.13);
+}
+
+.second-section {
+    height: 570px;
+    margin: 0 0 0 0;
+    background-image: url("..//img/backgroundimage.png");
+    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
+    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-position: center center;
+}
+
+
+.second-section-candies {
+    width: 100%;
+    text-align: center;
+    border-bottom: 3px solid #222;
+    margin: 0;
+    padding: 0px 0 0 0;
+    border-top: 2px solid #000000;
+}
+
+.second-section-candies h2 {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/*.second-section-main-menu h2 {
+    text-align: center;
+    padding-top: 20px;
+}*/
+
+
+.menu-section {
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+    padding: 60px 40px;
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    font-family: Arial, sans-serif;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    color: #222;
+}
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+.menu-card {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    border: 3px solid #ffe600;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .menu-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    }
+
+.menu-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.65);
+
+}
+
+
+/* конкретные фоны (под пути из твоего JS) */
+.menu-card[data-drink="espresso"] .menu-card-bg {
+    background-image: url("..//img/espresso.jpg");
+}
+
+.menu-card[data-drink="americano"] .menu-card-bg {
+    background-image: url("..//img/americano.jpg");
+}
+
+.menu-card[data-drink="cappuccino"] .menu-card-bg {
+    background-image: url("..//img/capuccino.jpg");
+}
+
+.menu-card[data-drink="latte"] .menu-card-bg {
+    background-image: url("..//img/latte.jpg");
+}
+
+.menu-card[data-drink="flatWhite"] .menu-card-bg {
+    background-image: url("..//img/flatwhite.jpg");
+}
+
+.menu-card[data-drink="lemonade"] .menu-card-bg {
+    background-image: url("..//img/lemonade.jpg");
+}
+
+.menu-card[data-drink="raf"] .menu-card-bg {
+    background-image: url("..//img/Rafcoffe.jpg");
+}
+
+.menu-card[data-drink="cocoa"] .menu-card-bg {
+    background-image: url("..//img/cacao.jpg");
+}
+
+.menu-card[data-drink="teaNatural"] .menu-card-bg {
+    background-image: url("..//img/tea.jpg");
+}
+
+.menu-card[data-drink="teaBrewed"] .menu-card-bg {
+    background-image: url("..//img/teaboiled.jpg");
+}
+
+.menu-card[data-drink="syrupAdd"] .menu-card-bg {
+    background-image: url("..//img/sirops.jpg");
+}
+
+.menu-card[data-drink="plantMilkAdd"] .menu-card-bg {
+    background-image: url("..//img/mil.jpg");
+}
+
+/* (опционально) базовые настройки, чтобы фон красиво выглядел */
+.menu-card .menu-card-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.menu-card-content {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    padding: 18px;
+}
+
+.menu-card h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.menu-card p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.menu-card .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffe600;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+
+.modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    text-align: center; 
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.drink-passport img {
+    width: 100%;
+    border-radius: 14px;
+    margin-bottom: 14px;
+}
+
+.drink-passport h3 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.drink-passport .ingridients
+{
+    font-size: 1.5rem;
+}
+
+.drink-passport .price {
+    padding-top: 10px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #f78141;
+}
+
+.menu-section-two{
+    margin-top:20px;
+}
+
+/* Мобилки/планшеты */
+@media (max-width: 1024px) {
+
+    .menu-card-content h3
+    {
+        font-size: 24px;        
+    }
+
+    .menu-card-content p
+    {
+        font-size: 20px;
+    }
+
+    .modal {
+        padding: 8px;
+        align-items: center; /* можно center, но снизу часто удобнее */
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 94vh;
+        max-height: 94vh;
+        border-radius: 18px 18px 0 0; /* ощущение bottom-sheet */
+        padding: 18px 14px 14px;
+    }
+
+    .drink-passport img {
+        max-width: none; /* чтобы картинка была шире */
+        width: 100%;
+    }
+
+    .drink-passport h3 {
+        font-size: 30px;
+    }
+
+    .drink-passport p {
+        font-size: 24px;
+    }
+
+    .drink-passport .price {
+        font-size: 26px;
+    }
+
+    .third-page-impressions h2
+    {
+        font-size: 44px;
+    }
+
+    .third-page-impressions p
+    {
+        font-size: 30px;
+    }
+
+    .third-page-impressions p span
+    {
+        font-size: 24px;
+    }
+
+    .fifth-page {
+        /* главное: убираем центрирование по вертикали и фикс. высоту */
+        min-height: auto; /* вместо 550px */
+        align-items: flex-start; /* вместо center */
+        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+    }
+
+    .fifth-page-content {
+        width: 100%;
+    }
+
+    .fifth-page-header h2 {
+        margin: 4px 0 6px 0;
+        line-height: 1.15;
+        padding: 0;
+    }
+
+    .fifth-page-gallery {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 8px 0 0 0;
+    }
+
+        .fifth-page-gallery img {
+            width: min(175px, 46vw);
+            height: auto;
+            aspect-ratio: 250 / 290;
+        }
+
+    .fifth-page-social {
+        margin-top: 12px; /* ещё меньше */
+        padding: 10px 0 4px 0; /* меньше снизу */
+    }
+}

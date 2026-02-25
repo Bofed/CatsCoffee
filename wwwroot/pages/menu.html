@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/menustyle.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/img/logo.png" />
+    <title>CATS & COFFEE</title>
+
+    <!-- JS (defer чтобы DOM уже был загружен) -->
+    <script defer src="../assets/js/menu.js"></script>
+</head>
+
+<body>
+    <header>
+        <img src="../assets/img/logo.png" alt="CATS & COFFEE logo" />
+        <nav class="navigation-menu" aria-label="Головна навігація">
+            <ul>
+                <li><a href="../index.html">Головна</a></li>
+                <li><a href="ourcats.html">Наші котики</a></li>
+                <li><a href="aboutus.html">Про нас</a></li>
+                <li><a href="location.html">Локація</a></li>
+                <li><a href="menu.html" aria-current="page">Меню</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-section">
+            <h1>ЇЖА ТА НАПОЇ</h1>
+            <p>Кава, десерти та атмосфера, що гріє серце</p>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="menu-title">Меню напоїв</h2>
+
+        <div class="menu-grid">
+            <div class="menu-card" data-drink="espresso">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Еспресо</h3>
+                    <p>Класична кава</p>
+                    <span class="price">35 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="americano">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Американо</h3>
+                    <p>Еспресо з водою</p>
+                    <span class="price">40 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="cappuccino">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Капучино</h3>
+                    <p>Еспресо з молоком і пінкою</p>
+                    <span class="price">65 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="latte">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Лате / Айс-лате</h3>
+                    <p>Еспресо з молоком (холодний варіант з льодом)</p>
+                    <span class="price">70 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="flatWhite">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Флет-вайт</h3>
+                    <p>Насичена кава з молоком</p>
+                    <span class="price">85 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="lemonade">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Лимонад</h3>
+                    <p>Освіжаючий напій</p>
+                    <span class="price">65 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="raf">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Раф</h3>
+                    <p>Ніжний вершковий напій</p>
+                    <span class="price">95 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="cocoa">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Какао / Какао XXL</h3>
+                    <p>Какао з молоком</p>
+                    <span class="price">65/95 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="teaNatural">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Чай натуральний</h3>
+                    <p>Ягідний або трав’яний</p>
+                    <span class="price">75 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="teaBrewed">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Чай заварний</h3>
+                    <p>Класичний заварний чай</p>
+                    <span class="price">50 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="syrupAdd">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Сироп</h3>
+                    <p>Додаток до напою</p>
+                    <span class="price">10 ₴</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-drink="plantMilkAdd">
+                <div class="menu-card-bg"></div>
+                <div class="menu-card-content">
+                    <h3>Молоко рослинне</h3>
+                    <p>Додаток до напою</p>
+                    <span class="price">30 ₴</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="third-page">
+        <div class="third-page-flex">
+            <div class="third-page-impressions">
+                <h2>ВАШІ ВРАЖЕННЯ</h2>
+                <p>
+                    "Найтепліше і наймиліше котокафе в якому я бувала. Створено з любов'ю та турботою до котик. Смачна кава, десерти, а пухнастики це окреме вау"<br />
+                    <span>~ Юлія</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="fifth-page">
+        <div class="fifth-page-content">
+            <div class="fifth-page-header">
+                <h2>FROM INSTAGRAM</h2>
+            </div>
+            <div class="fifth-page-gallery">
+                <img src="../assets/img/cat1.png" alt="Cat 1">
+                <img src="../assets/img/cat2.jpg" alt="Cat 2">
+                <img src="../assets/img/cat3.jpg" alt="Cat 3">
+                <img src="../assets/img/cat4.jpg" alt="Cat 4">
+                <img src="../assets/img/cat5.jpg" alt="Cat 5">
+            </div>
+            <div class="fifth-page-social">
+                <span>Заливай лапку в наших соцмережах!</span>
+                <a href="https://www.tiktok.com/@cats_and_coffee.kr?_t=ZS-90Ne64eB2SG&_r=1" target="_blank" rel="noopener noreferrer">
+                    <img src="../assets/img/tiktok.jpg" alt="TikTok" class="social-icon">
+                </a>
+                <a href="https://www.instagram.com/cats_and_coffee.kr/following/" target="_blank" rel="noopener noreferrer">
+                    <img src="../assets/img/instagram.jfif" alt="Instagram" class="social-icon">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="drink-modal" class="modal" aria-hidden="true">
+        <div class="modal-content" id="drink-modal-inner" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" aria-label="Закрити">×</button>
+        </div>
+    </div>
+</body>
+</html>
