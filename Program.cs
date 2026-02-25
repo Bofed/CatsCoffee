@@ -98,7 +98,7 @@ app.MapGet("/api/menu", async (AppDb db) =>
     return Results.Ok(items);
 });
 
-app.MapPost("/api/auth/register", async (RegisterRequest req, AppDb db) =>
+app.MapPost("/api/auth/register", async (CatsCoffee.Dtos.RegisterRequest req, AppDb db) =>
 {
     var login = (req.Login ?? "").Trim();
     var password = req.Password ?? "";
@@ -133,7 +133,7 @@ app.MapPost("/api/auth/register", async (RegisterRequest req, AppDb db) =>
     return Results.Ok(new { id = user.Id, login = user.Login, role = user.Role.ToString() });
 });
 
-app.MapPost("/api/auth/login", async (LoginRequest req, AppDb db, HttpContext http) =>
+app.MapPost("/api/auth/login", async (CatsCoffee.Dtos.LoginRequest req, AppDb db, HttpContext http) =>
 {
     var login = (req.Login ?? "").Trim();
     var password = req.Password ?? "";
@@ -195,12 +195,12 @@ app.MapGet("/api/profile", async (AppDb db, ClaimsPrincipal user) =>
 
     // якщо профілю ще немає — повертаємо порожній (або можна створити тут)
     if (profile is null)
-        return Results.Ok(new ProfileDto(null, null, null, null));
+        return Results.Ok(new CatsCoffee.Dtos.ProfileDto(null, null, null, null));
 
-    return Results.Ok(new ProfileDto(profile.FirstName, profile.LastName, profile.BirthDate, profile.Address));
+    return Results.Ok(new CatsCoffee.Dtos.ProfileDto(profile.FirstName, profile.LastName, profile.BirthDate, profile.Address));
 });
 
-app.MapPut("/api/profile", async (ProfileDto dto, AppDb db, ClaimsPrincipal user) =>
+app.MapPut("/api/profile", async (CatsCoffee.Dtos.ProfileDto dto, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
         return Results.Unauthorized();
@@ -238,7 +238,7 @@ static int? GetUserId(ClaimsPrincipal user)
     return int.TryParse(s, out var id) ? id : null;
 }
 
-app.MapPost("/api/cart/items", async (AddToCartRequest req, AppDb db, ClaimsPrincipal user) =>
+app.MapPost("/api/cart/items", async (CatsCoffee.Dtos.AddToCartRequest req, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
         return Results.Unauthorized();
@@ -323,10 +323,96 @@ app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
     return Results.Ok(cart);
 });
 
+
+static decimal ParsePriceToDecimal(string? priceText)
+{
+    if (string.IsNullOrWhiteSpace(priceText)) return 0m;
+
+    // "40 ₴" / "40" / "40.50" / "40,50"
+    var s = priceText.Replace(',', '.');
+    s = new string(s.Where(ch => char.IsDigit(ch) || ch == '.').ToArray());
+
+    return decimal.TryParse(s, System.Globalization.NumberStyles.Any,
+        System.Globalization.CultureInfo.InvariantCulture, out var d)
+        ? d
+        : 0m;
+}
+
+static string FormatUah(decimal value)
+{
+    // можно сделать 2 знака, но чаще для ₴ не надо
+    return $"{decimal.Round(value, 0)} ₴";
+}
+
+app.MapPost("/api/orders", async (CatsCoffee.Dtos.CreateOrderRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    // минимальная валидация
+    if (string.IsNullOrWhiteSpace(req.FullName) || req.FullName.Trim().Length < 2)
+        return Results.BadRequest("Вкажіть імʼя та прізвище.");
+
+    if (string.IsNullOrWhiteSpace(req.Phone) || req.Phone.Trim().Length < 7)
+        return Results.BadRequest("Вкажіть номер телефону.");
+
+    var deliveryType = (req.DeliveryType ?? "pickup").Trim().ToLowerInvariant();
+    if (deliveryType is not ("pickup" or "delivery"))
+        return Results.BadRequest("Невірний спосіб отримання.");
+
+    if (deliveryType == "delivery" && string.IsNullOrWhiteSpace(req.Address))
+        return Results.BadRequest("Для доставки вкажіть адресу.");
+
+    var cart = await db.Carts
+        .Include(c => c.Items)
+            .ThenInclude(i => i.MenuItem)
+        .FirstOrDefaultAsync(c => c.UserId == userId);
+
+    if (cart is null || cart.Items.Count == 0)
+        return Results.BadRequest("Кошик порожній.");
+
+    var order = new Order
+    {
+        UserId = userId,
+        Status = OrderStatus.Created,
+        CreatedAtUtc = DateTime.UtcNow,
+        TotalPriceText = "",
+        Items = new List<OrderItem>()
+    };
+
+    decimal total = 0m;
+
+    foreach (var ci in cart.Items)
+    {
+        var mi = ci.MenuItem;
+        var unit = ParsePriceToDecimal(mi.Price);
+        total += unit * ci.Quantity;
+
+        order.Items.Add(new OrderItem
+        {
+            MenuItemId = mi.Id,
+            Quantity = ci.Quantity,
+            NameSnapshot = mi.Name ?? "",
+            UnitPriceTextSnapshot = mi.Price ?? ""
+        });
+    }
+
+    order.TotalPriceText = FormatUah(total);
+
+    db.Orders.Add(order);
+
+    // очистка корзины
+    db.CartItems.RemoveRange(cart.Items);
+    cart.UpdatedAtUtc = DateTime.UtcNow;
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { orderId = order.Id, totalPriceText = order.TotalPriceText });
+});
+
 app.Run();
 
-// ===== DTOs =====
-record RegisterRequest(string? Login, string? Password);
-record LoginRequest(string? Login, string? Password);
-record ProfileDto(string? FirstName, string? LastName, DateTime? BirthDate, string? Address);
-record AddToCartRequest(string MenuItemKey, int Quantity);
