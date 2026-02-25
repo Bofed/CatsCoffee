@@ -1,0 +1,184 @@
+/* Тут короче хедер все, ну понятно крч*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    color: inherit;
+}
+
+header {
+    width: 100%;
+    min-height: 70px;
+    height: 70px;
+    max-height: 100px;
+    background-color: #f78141;
+    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
+    align-items: center; /* Центрирует по вертикали */
+    justify-content: space-between;
+    margin: 0 0 0 0;
+}
+
+header img {
+    height: 100%;
+    margin-left: 4%;
+}
+
+header nav {
+    font-size: 1.3rem;
+    margin-right: 2%;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+header nav li {
+    margin: 0 2vh;
+    transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+}
+
+header nav li:hover {
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+
+/*login-section*/
+
+/* Page background (as requested) */
+.login-page {
+    min-height: 80vh;
+    margin: 0;
+    background: #ff9940 url('../img/backgroundimage.png') repeat;
+}
+
+/* Layout */
+.login-main {
+    padding: 32px 16px 56px;
+}
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(90vh - 120px); /* header offset, приблизно */
+}
+
+/* Card */
+.login-card {
+    width: min(420px, 100%);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(3px);
+}
+
+.login-title {
+    display: flex;
+    justify-content:center;
+    margin: 0 0 6px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.login-subtitle {
+    margin: 0 0 18px;
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 14px;
+}
+
+/* Form */
+.login-form {
+    display: grid;
+    gap: 10px;
+}
+
+.login-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-input {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+}
+
+    .login-input:focus {
+        border-color: rgba(255, 153, 64, 0.9);
+        box-shadow: 0 0 0 3px rgba(255, 153, 64, 0.25);
+    }
+
+.login-btn {
+    margin-top: 6px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    background: #ff7a00;
+    color: #fff;
+    transition: transform 0.06s ease, filter 0.15s ease;
+}
+
+    .login-btn:hover {
+        filter: brightness(1.02);
+    }
+
+    .login-btn:active {
+        transform: translateY(1px);
+    }
+
+.login-hint {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.login-hint a
+{
+    margin-left: 5px;
+}
+
+.login-link {
+    color: #b44b00;
+    text-decoration: underline;
+}
+
+
+
+/*регистр. ошибк*/
+
+.field-error {
+    min-height: 18px;
+    color: #b00020;
+    font-size: 13px;
+    margin-top: -6px;
+    margin-bottom: 6px;
+}
