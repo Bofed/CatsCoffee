@@ -7,6 +7,13 @@ function setText(id, text) {
     el.style.display = val ? 'block' : 'none';
 }
 
+function setModalOpen(id, open) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.toggle('open', open);
+    m.setAttribute('aria-hidden', open ? 'false' : 'true');
+}
+
 async function getMe() {
     const res = await fetch('/api/auth/me', { credentials: 'include' });
     return res.ok ? await res.json() : { isAuthenticated: false };
@@ -23,9 +30,122 @@ function toDateInputValue(isoOrNull) {
     return `${yyyy}-${mm}-${dd}`;
 }
 
+async function changePassword(oldPassword, newPassword) {
+    const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ oldPassword, newPassword })
+    });
+
+    if (res.status === 401) {
+        window.location.href = '/pages/login.html';
+        return { ok: false, redirected: true };
+    }
+
+    if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        return { ok: false, error: txt || ('Помилка. Код: ' + res.status) };
+    }
+
+    return { ok: true };
+}
+
+function wirePasswordModal() {
+    const modal = document.getElementById('password-modal');
+    const openBtn = document.getElementById('change-password-btn');
+    const closeBtn = document.getElementById('password-close');
+    const cancelBtn = document.getElementById('cancel-password-btn');
+    const saveBtn = document.getElementById('save-password-btn');
+
+    if (!modal) console.warn('[profile] password-modal not found');
+    if (!openBtn) console.warn('[profile] change-password-btn not found');
+    if (!saveBtn) console.warn('[profile] save-password-btn not found');
+
+    if (!modal || !openBtn || !saveBtn) return;
+
+    const close = () => setModalOpen('password-modal', false);
+
+    openBtn.addEventListener('click', () => {
+        setText('password-error', '');
+        setText('password-success', '');
+        // очистим поля
+        const ids = ['oldPassword', 'newPassword', 'newPassword2'];
+        ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+
+        setModalOpen('password-modal', true);
+    });
+
+    closeBtn?.addEventListener('click', close);
+    cancelBtn?.addEventListener('click', close);
+
+    // Закрытие по клику на фон
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+    });
+
+    // "глазик"
+    modal.querySelectorAll('.eye-btn[data-eye]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-eye');
+            const input = id ? document.getElementById(id) : null;
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+        });
+    });
+
+    saveBtn.addEventListener('click', async () => {
+        console.log('[profile] save-password click');
+
+        setText('password-error', '');
+        setText('password-success', '');
+
+        const oldPassword = document.getElementById('oldPassword')?.value ?? '';
+        const newPassword = document.getElementById('newPassword')?.value ?? '';
+        const newPassword2 = document.getElementById('newPassword2')?.value ?? '';
+
+        if (!oldPassword.trim()) return setText('password-error', 'Вкажіть старий пароль.');
+        if (newPassword.trim().length < 6) return setText('password-error', 'Новий пароль має бути мінімум 6 символів.');
+        if (newPassword !== newPassword2) return setText('password-error', 'Паролі не співпадають.');
+
+        // блокируем кнопку на время запроса
+        saveBtn.disabled = true;
+
+        try {
+            const res = await fetch('/api/auth/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ oldPassword, newPassword })
+            });
+
+            if (res.status === 401) {
+                window.location.href = '/pages/login.html';
+                return;
+            }
+
+            if (!res.ok) {
+                const txt = await res.text().catch(() => '');
+                setText('password-error', txt || ('Помилка. Код: ' + res.status));
+                return;
+            }
+
+            setText('password-success', 'Пароль змінено.');
+            setTimeout(close, 600);
+        } catch (e) {
+            console.error(e);
+            setText('password-error', 'Не вдалося підключитися до сервера.');
+        } finally {
+            saveBtn.disabled = false;
+        }
+    });
+}
 document.addEventListener('DOMContentLoaded', async () => {
     setText('profile-error', '');
     setText('profile-success', '');
+
+    // подключаем модалку смены пароля (если она есть в HTML)
+    wirePasswordModal();
 
     const me = await getMe();
     if (!me.isAuthenticated) {
@@ -34,7 +154,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     setText('profile-login', me.login || '—');
-    setText('profile-role', me.role || '—');
+    // роль больше не показываем (если ты заменил блок "Роль" на "Пароль")
+    // setText('profile-role', me.role || '—');
 
     // load profile
     try {
@@ -96,25 +217,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             setText('profile-success', 'Збережено.');
         } catch (err) {
             console.error(err);
-            setText('profile-error', 'Не вдалося підключитися до сервера.');
-        }
-    });
-
-    // logout
-    const logoutBtn = document.getElementById('logout-btn');
-    logoutBtn.addEventListener('click', async () => {
-        setText('profile-error', '');
-        setText('profile-success', '');
-
-        try {
-            const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
-            if (!res.ok) {
-                setText('profile-error', 'Помилка виходу. Код: ' + res.status);
-                return;
-            }
-            window.location.href = '/index.html';
-        } catch (e) {
-            console.error(e);
             setText('profile-error', 'Не вдалося підключитися до сервера.');
         }
     });

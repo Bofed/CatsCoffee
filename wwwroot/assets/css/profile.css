@@ -141,3 +141,82 @@ body {
 .profile-success {
     color: #1b5e20;
 }
+
+
+.password-field {
+    display: grid;
+    grid-template-columns: 1fr 44px;
+    gap: 10px;
+    align-items: center;
+}
+
+.eye-btn {
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.10);
+    background: rgba(255,255,255,0.75);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .eye-btn:hover {
+        background: rgba(255,255,255,0.9);
+    }
+
+/* Модалка: скрыта по умолчанию */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none; /* ключевое: НЕ видна */
+    place-items: center; /* центрирование */
+
+    background: rgba(0,0,0,0.38);
+    backdrop-filter: blur(3px);
+    padding: 14px;
+}
+
+    /* Когда открыта */
+    .modal.open {
+        display: grid;
+    }
+
+/* Окно модалки */
+.modal-content {
+    width: min(520px, 92vw);
+    max-height: min(80vh, 720px);
+    overflow: auto;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid rgba(0,0,0,0.10);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+    /* анимация появления */
+    transform: translateY(10px) scale(0.98);
+    opacity: 0;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+/* анимация окна, когда .modal открыта */
+.modal.open .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 0;
+    background: rgba(0,0,0,0.06);
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/* чтобы absolute у modal-close работал внутри окна */
+.modal-content {
+    position: relative;
+}

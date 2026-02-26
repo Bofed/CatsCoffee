@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDb>(opt =>
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
-// CORS (ок для одного origin; если будет отдельный фронт на другом порту — скажи, поменяем на AllowCredentials + WithOrigins)
+// CORS 
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(p => p
@@ -28,7 +28,6 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         opt.SlidingExpiration = true;
         opt.ExpireTimeSpan = TimeSpan.FromDays(7);
 
-        // если не хочешь редиректы (а хочешь 401/403 для fetch) — оставь как есть:
         opt.Events = new CookieAuthenticationEvents
         {
             OnRedirectToLogin = ctx =>
@@ -126,7 +125,6 @@ app.MapPost("/api/auth/register", async (CatsCoffee.Dtos.RegisterRequest req, Ap
     db.Users.Add(user);
     await db.SaveChangesAsync();
 
-    // ✅ ВОТ ��ЮДА: создать профиль (если ты добавил модель UserProfile и DbSet UserProfiles)
     db.UserProfiles.Add(new UserProfile { UserId = user.Id });
     await db.SaveChangesAsync();
 
@@ -193,7 +191,7 @@ app.MapGet("/api/profile", async (AppDb db, ClaimsPrincipal user) =>
 
     var profile = await db.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
 
-    // якщо профілю ще немає — повертаємо порожній (або можна створити тут)
+    // якщо профілю ще немає 
     if (profile is null)
         return Results.Ok(new CatsCoffee.Dtos.ProfileDto(null, null, null, null));
 
@@ -217,7 +215,6 @@ app.MapPut("/api/profile", async (CatsCoffee.Dtos.ProfileDto dto, AppDb db, Clai
         db.UserProfiles.Add(profile);
     }
 
-    // легка валідація (не обов'язково, але корисно)
     if (dto.FirstName?.Length > 100) return Results.BadRequest("Ім'я занадто довге.");
     if (dto.LastName?.Length > 100) return Results.BadRequest("Прізвище занадто довге.");
     if (dto.Address?.Length > 300) return Results.BadRequest("Адреса занадто довга.");
@@ -262,7 +259,7 @@ app.MapPost("/api/cart/items", async (CatsCoffee.Dtos.AddToCartRequest req, AppD
     {
         cart = new Cart { UserId = userId.Value, UpdatedAtUtc = DateTime.UtcNow };
         db.Carts.Add(cart);
-        await db.SaveChangesAsync(); // чтобы cart.Id появился
+        await db.SaveChangesAsync(); 
         cart.Items = new List<CartItem>();
     }
 
@@ -328,7 +325,6 @@ static decimal ParsePriceToDecimal(string? priceText)
 {
     if (string.IsNullOrWhiteSpace(priceText)) return 0m;
 
-    // "40 ₴" / "40" / "40.50" / "40,50"
     var s = priceText.Replace(',', '.');
     s = new string(s.Where(ch => char.IsDigit(ch) || ch == '.').ToArray());
 
@@ -340,9 +336,10 @@ static decimal ParsePriceToDecimal(string? priceText)
 
 static string FormatUah(decimal value)
 {
-    // можно сделать 2 знака, но чаще для ₴ не надо
     return $"{decimal.Round(value, 0)} ₴";
 }
+
+
 
 app.MapPost("/api/orders", async (CatsCoffee.Dtos.CreateOrderRequest req, AppDb db, ClaimsPrincipal user) =>
 {
@@ -412,6 +409,69 @@ app.MapPost("/api/orders", async (CatsCoffee.Dtos.CreateOrderRequest req, AppDb 
     await db.SaveChangesAsync();
 
     return Results.Ok(new { orderId = order.Id, totalPriceText = order.TotalPriceText });
+});
+
+app.MapGet("/api/my/orders", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var orders = await db.Orders
+        .Where(o => o.UserId == userId)
+        .OrderByDescending(o => o.CreatedAtUtc)
+        .Select(o => new
+        {
+            id = o.Id,
+            status = o.Status.ToString(),
+            createdAtUtc = o.CreatedAtUtc,
+            totalPriceText = o.TotalPriceText,
+            items = o.Items.Select(oi => new
+            {
+                id = oi.Id,
+                quantity = oi.Quantity,
+                name = oi.NameSnapshot,
+                unitPriceText = oi.UnitPriceTextSnapshot,
+                // если хочешь показывать картинку — можно подтянуть через MenuItem:
+                // imageUrl = oi.MenuItem.ImageUrl
+            })
+        })
+        .ToListAsync();
+
+    return Results.Ok(new { orders });
+});
+
+app.MapPost("/api/auth/change-password", async (CatsCoffee.Dtos.ChangePasswordRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var oldPassword = (req.OldPassword ?? "").Trim();
+    var newPassword = (req.NewPassword ?? "").Trim();
+
+    if (newPassword.Length < 6)
+        return Results.BadRequest("Новий пароль має бути мінімум 6 символів.");
+
+    var u = await db.Users.FirstOrDefaultAsync(x => x.Id == userId);
+    if (u is null)
+        return Results.Unauthorized();
+
+    var hasher = new PasswordHasher<AppUser>();
+    var verify = hasher.VerifyHashedPassword(u, u.PasswordHash, oldPassword);
+    if (verify == PasswordVerificationResult.Failed)
+        return Results.BadRequest("Старий пароль невірний.");
+
+    u.PasswordHash = hasher.HashPassword(u, newPassword);
+    await db.SaveChangesAsync();
+
+    return Results.Ok();
 });
 
 app.Run();

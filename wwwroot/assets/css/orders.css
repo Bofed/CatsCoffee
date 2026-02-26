@@ -1,0 +1,164 @@
+﻿body {
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
+}
+.orders-main {
+    padding: 22px 12px 40px;
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 120px);
+}
+
+.orders-card {
+    width: min(980px, 100%);
+    background: rgba(255,255,255,0.94);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 14px 38px rgba(0,0,0,0.14);
+}
+
+.orders-head {
+    padding: 6px 6px 12px;
+    border-bottom: 1px dashed rgba(0,0,0,0.14);
+    margin-bottom: 14px;
+}
+
+.orders-title {
+    margin: 0;
+    font-size: 28px;
+}
+
+.orders-subtitle {
+    margin: 6px 0 0;
+    opacity: 0.8;
+}
+
+.orders-list {
+    display: grid;
+    gap: 12px;
+}
+
+.orders-empty {
+    opacity: 0.75;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.7);
+    border: 1px dashed rgba(0,0,0,0.14);
+}
+
+.order-card {
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.72);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+    padding: 12px;
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.order-id {
+    font-weight: 1000;
+}
+
+.order-meta {
+    opacity: 0.78;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.order-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.badge {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: rgba(0,0,0,0.06);
+}
+
+.badge-created {
+    background: rgba(255, 153, 64, 0.16);
+    border-color: rgba(255, 153, 64, 0.25);
+}
+
+.badge-paid {
+    background: rgba(33, 150, 243, 0.14);
+    border-color: rgba(33, 150, 243, 0.25);
+}
+
+.badge-completed {
+    background: rgba(61, 187, 68, 0.14);
+    border-color: rgba(61, 187, 68, 0.25);
+}
+
+.badge-cancelled {
+    background: rgba(176, 0, 32, 0.10);
+    border-color: rgba(176, 0, 32, 0.18);
+    color: #b00020;
+}
+
+.badge-draft {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0,0,0,0.10);
+    opacity: 0.9;
+}
+
+.order-items {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.70);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+.order-item-name {
+    font-weight: 900;
+}
+
+.order-item-meta {
+    opacity: 0.78;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.order-total {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 153, 64, 0.14);
+    border: 1px solid rgba(255, 153, 64, 0.22);
+    font-weight: 1000;
+}
+
+@media (max-width: 560px) {
+    .order-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-badges {
+        justify-content: flex-start;
+    }
+}

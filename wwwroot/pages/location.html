@@ -21,6 +21,7 @@
     <script defer src="../assets/js/nav-auth.js"></script>
     <script defer src="/assets/js/nav-cart.js"></script>
     <script defer src="/assets/js/cart-drawer.js"></script>
+    <script defer src="/assets/js/user-drawer.js"></script>
 
 </head>
 
@@ -29,18 +30,28 @@
         <img src="../assets/img/logo.png" id="logo" alt="CATS & COFFEE logo" />
         <nav class="navigation-menu" aria-label="Головна навігація">
             <ul>
-                <li><a href="../index.html">Головна</a></li>
-                <li><a href="ourcats.html">Наші котики</a></li>
-                <li><a href="aboutus.html">Про нас</a></li>
-                <li><a href="location.html" aria-current="page">Локація</a></li>
-                <li><a href="menu.html">Меню</a></li>
-                <!-- Замість "Вхід": JS підставить або "Вхід", або "Профіль" -->
-                <li><a id="nav-auth-link" href="pages/login.html">Вхід</a></li>
+                <li><a href="/index.html">Головна</a></li>
+                <li><a href="/pages/ourcats.html">Наші котики</a></li>
+                <li><a href="/pages/aboutus.html">Про нас</a></li>
+                <li><a href="/pages/location.html">Локація</a></li>
+                <li><a href="/pages/menu.html">Меню</a></li>
+
                 <li class="nav-cart" id="nav-cart-item" style="display:none">
                     <a id="nav-cart-link" href="#" aria-label="Кошик" title="Кошик">
                         <img class="nav-cart-icon" src="/assets/img/Cart.jpg" alt="Кошик" />
                         <span class="nav-cart-badge" id="nav-cart-badge" style="display:none">0</span>
                     </a>
+                </li>
+
+                <!-- Иконка аккаунта -->
+                <li class="nav-user" id="nav-user-item" style="display:none">
+                    <a id="nav-user-link" href="#" aria-label="Акаунт" title="Акаунт">
+                        <img class="nav-user-icon" src="../assets/img/human.jpg" alt="Акаунт" />
+                    </a>
+                </li>
+
+                <li id="nav-login-item">
+                    <a id="nav-auth-link" href="/pages/login.html">Вхід</a>
                 </li>
             </ul>
         </nav>
@@ -174,6 +185,27 @@
                 <b id="cart-total">0 ₴</b>
             </div>
             <a class="cart-open-page" href="/pages/checkout.html">Зробити замовлення</a>
+        </div>
+    </aside>
+
+    <div class="user-drawer-backdrop" id="user-backdrop" style="display:none"></div>
+
+    <aside class="user-drawer" id="user-drawer" aria-label="Акаунт" aria-hidden="true">
+        <div class="user-drawer-header">
+            <div>
+                <div class="user-drawer-title">Акаунт</div>
+                <div class="user-drawer-sub" id="user-drawer-sub">Ви увійшли</div>
+            </div>
+            <button class="user-drawer-close" id="user-close-btn" type="button" aria-label="Закрити">×</button>
+        </div>
+
+        <div class="user-drawer-body">
+            <a class="user-action" href="/pages/profile.html">Профіль</a>
+            <a class="user-action" href="/pages/orders.html">Мої замовлення</a>
+
+            <button class="user-action user-logout" id="user-logout-btn" type="button">
+                Вийти з акаунта
+            </button>
         </div>
     </aside>
 </body>

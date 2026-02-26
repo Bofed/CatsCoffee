@@ -797,3 +797,129 @@ header {
     .cart-open-page:active {
         transform: translateY(1px);
     }
+
+
+/* Контейнер ссылки-аккаунта */
+.nav-user a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+    /* Кружок-подсветка при наведении */
+    .nav-user a:hover {
+        background: rgba(255, 122, 0, 0.18);
+        box-shadow: 0 10px 22px #111;
+    }
+
+    /* Подсветка для клавиатуры (Tab) */
+    .nav-user a:focus-visible {
+        outline: none;
+        background: rgba(255, 122, 0, 0.22);
+        box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.25);
+    }
+
+/* Иконка аккаунта */
+.nav-user-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+    object-fit: contain;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+}
+/* backdrop */
+.user-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(1200px 800px at 70% 20%, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    backdrop-filter: blur(3px);
+    z-index: 999;
+}
+
+/* drawer */
+.user-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(340px, 90vw);
+    background: radial-gradient(900px 700px at 20% 10%, rgba(255, 153, 64, 0.22), rgba(255,255,255,0.92) 55%), linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.86));
+    border-left: 1px solid rgba(0,0,0,0.08);
+    box-shadow: -22px 0 60px rgba(0,0,0,0.22);
+    transform: translateX(110%);
+    transition: transform 220ms ease;
+    z-index: 1000;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+    .user-drawer.open {
+        transform: translateX(0);
+    }
+
+.user-drawer-header {
+    padding: 14px 14px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.user-drawer-title {
+    font-weight: 1000;
+    font-size: 18px;
+}
+
+.user-drawer-sub {
+    opacity: 0.75;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.user-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 0;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 36px;
+    background: rgba(0,0,0,0.06);
+}
+
+.user-drawer-body {
+    padding: 12px 14px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+}
+
+.user-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 14px;
+    font-weight: 1000;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+    .user-action:hover {
+        background: rgba(255,255,255,0.88);
+    }
+
+.user-logout {
+    cursor: pointer;
+    background: rgba(176, 0, 32, 0.10);
+    border: 1px solid rgba(176, 0, 32, 0.18);
+    color: #b00020;
+}
