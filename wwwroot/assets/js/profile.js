@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     setText('profile-error', '');
     setText('profile-success', '');
 
-    // подключаем модалку смены пароля (если она есть в HTML)
+    // подключаем модалку смены пароля 
     wirePasswordModal();
 
     const me = await getMe();
@@ -154,8 +154,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     setText('profile-login', me.login || '—');
-    // роль больше не показываем (если ты заменил блок "Роль" на "Пароль")
-    // setText('profile-role', me.role || '—');
 
     // load profile
     try {

@@ -1,4 +1,4 @@
-let drinksInfo = {}; // будет загружено с API
+let drinksInfo = {}; 
 
 async function loadMenu() {
     const res = await fetch('/api/menu');
@@ -64,7 +64,7 @@ async function addToCart(menuItemKey, quantity) {
         const res = await fetch('/api/cart/items', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'include', // важно для cookie
+            credentials: 'include', //  cookie
             body: JSON.stringify({ menuItemKey, quantity })
         });
 
@@ -90,7 +90,7 @@ async function addToCart(menuItemKey, quantity) {
 document.addEventListener('DOMContentLoaded', async () => {
     await loadMenu();
 
-    // клики по карточкам (карточки пока у тебя в HTML)
+    // клики по карточкам 
     document.querySelectorAll('.menu-card').forEach(card => {
         card.addEventListener('click', () => {
             const key = card.dataset.drink;

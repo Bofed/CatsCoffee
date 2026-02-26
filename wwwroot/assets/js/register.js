@@ -59,7 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // регистрация успешна — можно перекинуть на вход
             window.location.href = 'login.html';
         } catch (err) {
             console.error(err);

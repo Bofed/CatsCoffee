@@ -21,49 +21,46 @@ header {
     height: 70px;
     max-height: 100px;
     background-color: #f78141;
-    display: flex; /* ƒ≈Ћј≈“ flexbox-контейнер */
-    align-items: center; /* ÷ентрирует по вертикали */
+    display: flex; 
+    align-items: center; 
     justify-content: space-between;
     margin: 0 0 0 0;
 }
 
-    header img {
-        height: 100%;
-        margin-left: 4%;
-    }
+header img {
+    height: 100%;
+    margin-left: 4%;
+}
 
-    header nav {
-        font-size: 1.3rem;
-        margin-right: 2%;
-    }
+header nav {
+    font-size: 1.3rem;
+    margin-right: 2%;
+}
 
-        header nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 0;
-        }
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
 
-        header nav li {
-            margin: 0 2vh;
-            transition: color 0.2s text-decoration 0.2s cursor 0.2s;
-        }
+header nav li {
+    margin: 0 2vh;
+    transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+}
 
-            header nav li:hover {
-                color: #fff;
-                text-decoration: underline;
-                cursor: pointer;
-            }
+header nav li:hover {
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 
 
 
 /*expectations*/
-
-
-
 
 /*hero section*/
 
@@ -72,16 +69,14 @@ header {
     min-height: 600px;
     margin: 0 0 0 0;
     background-image: url("..//img/menudrink.jpg");
-    background-repeat: no-repeat; /* ќ“ Ћё„ј≈“ повторение */
-    background-size: cover; /* –ј—“я√»¬ј≈“ на всю ширину/высоту блока */
+    background-repeat: no-repeat; 
+    background-size: cover; 
     background-position: center center;
-    /* ÷ентрирование содержимого */
     display: flex;
-    flex-direction: column; /* чтобы h1 и p шли вертикально */
-    align-items: center; /* по горизонтали */
-    /*justify-content: center;*/ /* по вертикали */
+    flex-direction: column;
+    align-items: center; 
     padding: 200px;
-    text-align: center; /* чтобы текст был по центру */
+    text-align: center; 
 }
 
 .hero-section h1 {
@@ -255,8 +250,8 @@ header {
     height: 570px;
     margin: 0 0 0 0;
     background-image: url("..//img/backgroundimage.png");
-    background-repeat: no-repeat; /* ќ“ Ћё„ј≈“ повторение */
-    background-size: cover; /* –ј—“я√»¬ј≈“ на всю ширину/высоту блока */
+    background-repeat: no-repeat; 
+    background-size: cover; 
     background-position: center center;
 }
 
@@ -277,11 +272,6 @@ header {
     padding-top: 15px;
     padding-bottom: 15px;
 }
-
-/*.second-section-main-menu h2 {
-    text-align: center;
-    padding-top: 20px;
-}*/
 
 
 .menu-section {
@@ -334,7 +324,7 @@ header {
 }
 
 
-/* конкретные фоны (под пути из твоего JS) */
+/* конкретные фоны (под пути из JS) */
 .menu-card[data-drink="espresso"] .menu-card-bg {
     background-image: url("..//img/espresso.jpg");
 }
@@ -383,7 +373,7 @@ header {
     background-image: url("..//img/mil.jpg");
 }
 
-/* (опционально) базовые настройки, чтобы фон красиво выгл€дел */
+/*  базовые настройки, чтобы фон красиво выгл€дел */
 .menu-card .menu-card-bg {
     background-size: cover;
     background-position: center;
@@ -518,19 +508,19 @@ header {
 
     .modal {
         padding: 8px;
-        align-items: center; /* можно center, но снизу часто удобнее */
+        align-items: center;
     }
 
     .modal-content {
         width: 100%;
         max-width: 94vh;
         max-height: 94vh;
-        border-radius: 18px 18px 0 0; /* ощущение bottom-sheet */
+        border-radius: 18px 18px 0 0; 
         padding: 18px 14px 14px;
     }
 
     .drink-passport img {
-        max-width: none; /* чтобы картинка была шире */
+        max-width: none;
         width: 100%;
     }
 
@@ -562,10 +552,9 @@ header {
     }
 
     .fifth-page {
-        /* главное: убираем центрирование по вертикали и фикс. высоту */
-        min-height: auto; /* вместо 550px */
-        align-items: flex-start; /* вместо center */
-        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+        min-height: auto; 
+        align-items: flex-start; 
+        padding: 10px 12px 10px; 
     }
 
     .fifth-page-content {
@@ -592,7 +581,7 @@ header {
         }
 
     .fifth-page-social {
-        margin-top: 12px; /* ещЄ меньше */
-        padding: 10px 0 4px 0; /* меньше снизу */
+        margin-top: 12px;
+        padding: 10px 0 4px 0; 
     }
 }

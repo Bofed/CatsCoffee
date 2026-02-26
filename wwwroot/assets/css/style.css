@@ -24,8 +24,8 @@ header {
     height: 70px;
     max-height: 100px;
     background-color: #f78141;
-    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
-    align-items: center; /* Центрирует по вертикали */
+    display: flex; 
+    align-items: center; 
     justify-content: space-between;
     margin: 0 0 0 0;
 }
@@ -77,8 +77,8 @@ header {
     min-height: 600px;
     margin: 0 0 0 0;
     background-image: url("../img/cat.jpg");
-    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
-    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-repeat: no-repeat;
+    background-size: cover; 
     background-position: center center;
     display: flex;
     flex-direction: column;
@@ -105,33 +105,32 @@ header {
 
 .hero-buttons-first {
     margin-top: auto;
-    padding-bottom: 50px; /* отступ от низа */
+    padding-bottom: 50px; 
 }
 
 .hero-buttons {
     width: 100%;
     display: flex;
-    justify-content: center; /* горизонтально центр */
+    justify-content: center;
     text-align: center;
 }
 
 .hero-buttons button {
     background: transparent;
     position: relative;
-/**/    color: #f78141; /* цвет текста, как твой оранжевый */
-    border: 2px solid #fff; /* белая обводка */
+ color: #f78141; 
+    border: 2px solid #fff; 
     padding: 20px 40px;
     font-size: 1.5rem;
     font-family: inherit;
-/*    border-radius: 2px;
-*/    cursor: pointer;
+  cursor: pointer;
     margin: 0 2vh;
     transition: background 0.2s, color 0.2s, border 0.2s;
 }
 
 .hero-buttons button:hover {
     background: #fff;
-    color: #f78141; /* меняет цвет текста при наведении, опционально */
+    color: #f78141; 
     border: 2px solid #f78141;
 }
 
@@ -143,7 +142,7 @@ header {
 .second-page {
     width: 100%;
     min-height: 650px;
-    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat; 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -255,7 +254,7 @@ header {
     border-top: 2px solid #111;
     width: 100%;
     min-height: 650px;
-    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -367,7 +366,7 @@ header {
 .fourth-page {
     width: 100%;
     min-height: 650px;
-    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
     font-family: Arial, sans-serif;
     color: #fff;
     padding: 0;
@@ -476,7 +475,7 @@ header {
 .fifth-page {
     width: 100%;
     min-height: 550px;
-    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat; 
     font-family: Arial, sans-serif;
     color: #111;
     display: flex;
@@ -586,18 +585,18 @@ header {
     transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-    /* Кружок-подсветка при наведении */
-    .nav-cart a:hover {
-        background: rgba(255, 122, 0, 0.18);
-        box-shadow: 0 10px 22px #111;
-    }
+/* Кружок-подсветка при наведении */
+.nav-cart a:hover {
+    background: rgba(255, 122, 0, 0.18);
+    box-shadow: 0 10px 22px #111;
+}
 
-    /* Подсветка для клавиатуры (Tab) */
-    .nav-cart a:focus-visible {
-        outline: none;
-        background: rgba(255, 122, 0, 0.22);
-        box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.25);
-    }
+/* Подсветка для клавиатуры (Tab) */
+.nav-cart a:focus-visible {
+    outline: none;
+    background: rgba(255, 122, 0, 0.22);
+    box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.25);
+}
 
 /* Иконка корзины */
 .nav-cart-icon {
@@ -632,7 +631,7 @@ header {
     box-shadow: 0 6px 14px rgba(0,0,0,0.18);
 }
 
-/* ============ КОРЗИНА (выездная панель) ============ */
+/*КОРЗИНА (выездная панель) */
 
 .cart-drawer-backdrop {
     position: fixed;
@@ -642,7 +641,6 @@ header {
     z-index: 999;
 }
 
-/* Общий фон панели: мягкий градиент + "стекло" */
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -663,7 +661,6 @@ header {
         transform: translateX(0);
     }
 
-/* Header: чуть "премиальнее" */
 .cart-drawer-header {
     padding: 14px 14px 10px;
     display: flex;
@@ -701,13 +698,11 @@ header {
         transform: translateY(1px);
     }
 
-/* Body */
 .cart-drawer-body {
     padding: 12px 14px;
     overflow: auto;
 }
 
-/* карточки товаров — как "плашки" */
 .cart-item {
     display: grid;
     grid-template-columns: 54px 1fr auto;
@@ -731,7 +726,6 @@ header {
         object-fit: cover;
     }
 
-/* защита от твоих глобальных img-стилей */
 .cart-drawer img {
     border: 0 !important;
     box-shadow: none !important;
@@ -756,7 +750,6 @@ header {
     align-self: center;
 }
 
-/* Footer: "липкий" визуально, с градиентом */
 .cart-drawer-footer {
     padding: 12px 14px 14px;
     border-top: 1px solid rgba(0,0,0,0.08);
@@ -811,18 +804,17 @@ header {
     transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-    /* Кружок-подсветка при наведении */
-    .nav-user a:hover {
-        background: rgba(255, 122, 0, 0.18);
-        box-shadow: 0 10px 22px #111;
-    }
+/* Кружок-подсветка при наведении */
+.nav-user a:hover {
+    background: rgba(255, 122, 0, 0.18);
+    box-shadow: 0 10px 22px #111;
+}
 
-    /* Подсветка для клавиатуры (Tab) */
-    .nav-user a:focus-visible {
-        outline: none;
-        background: rgba(255, 122, 0, 0.22);
-        box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.25);
-    }
+.nav-user a:focus-visible {
+    outline: none;
+    background: rgba(255, 122, 0, 0.22);
+    box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.25);
+}
 
 /* Иконка аккаунта */
 .nav-user-icon {

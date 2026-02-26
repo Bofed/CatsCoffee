@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     cartItem.style.display = ''; // показать
 
-    // бейдж (опционально)
+    // бейдж 
     const count = await getCartCount();
     if (badge && typeof count === 'number' && count > 0) {
         badge.textContent = String(count);
@@ -57,7 +57,6 @@ async function updateCartBadge() {
         badge.textContent = String(count);
         badge.style.display = count > 0 ? 'inline-block' : 'none';
     } catch {
-        // молча, чтобы не ломать UI
     }
 }
 

@@ -22,8 +22,8 @@ header {
     height: 70px;
     max-height: 100px;
     background-color: #f78141;
-    display: flex; /* ƒ≈Ћј≈“ flexbox-контейнер */
-    align-items: center; /* ÷ентрирует по вертикали */
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     margin: 0 0 0 0;
 }
@@ -68,8 +68,8 @@ header nav li:hover {
     min-height: 600px;
     margin: 0 0 0 0;
     background-image: url("..//img/ourpuffycat.jpg");
-    background-repeat: no-repeat; /* ќ“ Ћё„ј≈“ повторение */
-    background-size: cover; /* –ј—“я√»¬ј≈“ на всю ширину/высоту блока */
+    background-repeat: no-repeat; 
+    background-size: cover; 
     background-position: center center;
     border-bottom: 2px solid #111;
 }
@@ -101,8 +101,8 @@ header nav li:hover {
     padding: 36px 0 60px 0;
     border-top: 2px solid #ff9940;
     background-image: url("..//img/backgroundimage.png");
-    background-repeat: no-repeat; /* ќ“ Ћё„ј≈“ повторение */
-    background-size: cover; /* –ј—“я√»¬ј≈“ на всю ширину/высоту блока */
+    background-repeat: no-repeat; 
+    background-size: cover; 
     background-position: center center;
 }
 
@@ -119,8 +119,8 @@ header nav li:hover {
 
 .cats-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* было 4 */
-    gap: 40px; /* можно чуть увеличить рассто€ние */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px; 
     justify-items: center;
     margin-top: 46px;
 }
@@ -138,11 +138,11 @@ header nav li:hover {
     }
 
     .cat-card img {
-        width: 200px; /* было 140 */
-        height: 200px; /* было 140 */
+        width: 200px; 
+        height: 200px; 
         object-fit: cover;
         border-radius: 50%;
-        border: 4px solid #111; /* рамку тоже можно сделать чуть толще */
+        border: 4px solid #111; 
         background: #222;
         margin-bottom: 12px;
     }
@@ -180,7 +180,7 @@ header nav li:hover {
     color: #fff;
 }
 
-/* ќбщий фон модалки уже есть, делаем "паспорт" внутри */
+/* "паспорт" внутри */
 .cat-passport {
     background: #2b1c16;
     border-radius: 24px;
@@ -188,7 +188,7 @@ header nav li:hover {
     display: flex;
     gap: 20px;
     align-items: flex-start;
-    max-width: 100%; /* чтобы не вылазил шире модалки */
+    max-width: 100%; 
     box-sizing: border-box;
 }
 /* Ћева€ часть Ц фото */
@@ -211,11 +211,10 @@ header nav li:hover {
     flex-direction: column;
 }
 
-/* »м€ котика Ц крупным цветным заголовком */
 .cat-passport-name {
     font-size: 22px;
     margin-bottom: 10px;
-    color: #ff9940; /* твой фирменный оранжевый */
+    color: #ff9940; 
     font-weight: 700;
 }
 
@@ -227,7 +226,7 @@ header nav li:hover {
     .cat-passport-row .label {
         display: block;
         font-weight: 700;
-        color: #ffb347; /* чуть светлее оранжевый, как заголовки в макете */
+        color: #ffb347; 
         text-transform: uppercase;
         letter-spacing: 0.5px;
         font-size: 14px;
@@ -241,7 +240,7 @@ header nav li:hover {
 
 .cat-modal-btn-main {
     display: block;
-    margin: 20px auto 0; /* сверху отступ от паспорта, горизонтально по центру */
+    margin: 20px auto 0; 
     background: transparent;
     color: #ffe600;
     border: 2px solid #ffe600;
@@ -272,8 +271,7 @@ header nav li:hover {
 .cat-modal-content img {
     width: 160px;
     height: 240px;
-/*    border-radius: 50%;
-*/    border: 3px solid #ff9940;
+    border: 3px solid #ff9940;
     margin-bottom: 12px;
     object-fit: cover;
     background: #222;
@@ -307,7 +305,6 @@ header nav li:hover {
 }
 
    /*ƒонат*/
-/* ƒонат */
 .donate-block {
     max-width: 90vw;
     width: 100%;
@@ -322,8 +319,6 @@ header nav li:hover {
     align-items: stretch;
     gap: 18px;
     box-sizing: border-box;
-    /*    max-height:90vh;
-*/
 }
 
     .donate-block h3 {
@@ -578,10 +573,10 @@ img.donate-qr {
 
 .cheerup-cat-section {
     display: flex;
-    padding: 70px 200px 80px; /* top right bottom left */
+    padding: 70px 200px 80px; 
     background: #ff9940 url("..//img/backgroundimage.png") repeat;
-    align-items: center; /* или flex-start, если нужно прижать к верху */
-    gap: 100px; /* рассто€ние между текстом и картинкой (по желанию) */
+    align-items: center; 
+    gap: 100px;
     border-top: 2px solid #111;
     justify-content: center;
 }
@@ -646,15 +641,14 @@ img.donate-qr {
 
 /*Intro section*/
 
-/* секци€-вступление перед choose-cat-section (в стиле как cheerup) */
 .intro-cat-section {
     display: flex;
-    padding: 70px 200px 80px; /* top right bottom left */
+    padding: 70px 200px 80px; 
     background: #ff9940 url("..//img/backgroundimage.png") repeat;
     align-items: center;
     gap: 100px;
     border-top: 2px solid #111;
-    border-bottom: 2px solid #111; /* чтобы логично отделить от карточек котиков */
+    border-bottom: 2px solid #111; 
     justify-content: center;
 }
 
@@ -756,22 +750,20 @@ img.donate-qr {
     {
         display: flex;
         flex-direction: column;
-/*        justify-content: center;
-        align-content: center;*/
+
         align-items: center;
     }
         .intro-cat-media {
             display: flex;
             flex-wrap: nowrap;
             gap: 25px;
-            max-width: 100%; /* обмежуЇ ширину контейнера п≥д екран */
-            overflow: hidden; /* щоб не було скролу */
+            max-width: 100%; 
+            overflow: hidden; 
         }
         .intro-cat-media img {
-            max-height: 500px; /* максимальна висота */
-            height: auto; /* автоматична висота */
-            /*max-width: 100%;*/ /* щоб не виходили за меж≥ батька */
-            flex-shrink: 1; /* дозвол€Ї зменшуватис€ при нестач≥ м≥сц€ */
+            max-height: 500px; 
+            height: auto; 
+            flex-shrink: 1; 
         }
 
 /* ћобилки/планшеты */
@@ -790,14 +782,14 @@ img.donate-qr {
     }
 
     .cat-passport-photo img {
-        width: min(82vw, 320px); /* крупнее, чем было */
+        width: min(82vw, 320px); 
         height: auto;
         aspect-ratio: 4 / 5;
     }
 
     .cat-passport-info {
         width: 100%;
-        font-size: 24px; /* Ќ≈ занижаем до 14 */
+        font-size: 24px; 
         line-height: 1.55;
     }
 
@@ -862,7 +854,7 @@ img.donate-qr {
 
     .intro-cat-media {
         display: flex;
-        flex-wrap: nowrap; /* важно: Ќ≈ переносить */
+        flex-wrap: nowrap; 
         gap: 10px;
         justify-content: center;
         align-items: stretch;
@@ -871,11 +863,11 @@ img.donate-qr {
     }
 
         .intro-cat-media img {
-            width: calc((100% - 20px) / 3); /* 2 gap'а по 10px = 20px */
-            max-width: none; /* чтобы не мешал твой max-width: 520px */
+            width: calc((100% - 20px) / 3); 
+            max-width: none; 
             height: auto;
             object-fit: cover;
-            border-radius: 12px; /* по желанию */
+            border-radius: 12px; 
         }
 
     .cheerup-cat-section {
@@ -892,10 +884,9 @@ img.donate-qr {
     }
 
     .fifth-page {
-        /* главное: убираем центрирование по вертикали и фикс. высоту */
-        min-height: auto; /* вместо 550px */
-        align-items: flex-start; /* вместо center */
-        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+        min-height: auto; 
+        align-items: flex-start; 
+        padding: 10px 12px 10px;
     }
 
     .fifth-page-content {
@@ -922,8 +913,8 @@ img.donate-qr {
         }
 
     .fifth-page-social {
-        margin-top: 12px; /* ещЄ меньше */
-        padding: 10px 0 4px 0; /* меньше снизу */
+        margin-top: 12px;
+        padding: 10px 0 4px 0;
     }
 
 }

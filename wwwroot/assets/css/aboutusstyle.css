@@ -30,7 +30,6 @@ img:hover
         border-radius: 0;
         transform: none;
     }
-    /* Убрать любые рамки/обводки вокруг иконки корзины */
 
 a {
 text-decoration: none;
@@ -44,41 +43,41 @@ header {
     height: 70px;
     max-height: 100px;
     background-color: #f78141;
-    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
-    align-items: center; /* Центрирует по вертикали */
+    display: flex; 
+    align-items: center; 
     justify-content: space-between;
     margin: 0 0 0 0;
 }
 
-    header img {
-        height: 100%;
-        margin-left: 4%;
-    }
+header img {
+    height: 100%;
+    margin-left: 4%;
+}
 
-    header nav {
-        font-size: 1.3rem;
-        margin-right: 2%;
-    }
+header nav {
+    font-size: 1.3rem;
+    margin-right: 2%;
+}
 
-        header nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 0;
-        }
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
 
-        header nav li {
-            margin: 0 2vh;
-            transition: color 0.2s text-decoration 0.2s cursor 0.2s;
-        }
+header nav li {
+    margin: 0 2vh;
+    transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+}
 
-            header nav li:hover {
-                color: #fff;
-                text-decoration: underline;
-                cursor: pointer;
-            }
+header nav li:hover {
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 
 
@@ -100,7 +99,7 @@ header {
 .hero-headers {
     display: flex;
     flex-direction: column;
-    width: min(600px, 100%); /* или любое значение под дизайн */
+    width: min(600px, 100%);
     min-width: 0;
     align-items: center;
     justify-content: center;
@@ -131,7 +130,7 @@ header {
 .second-section {
     width: 100%;
     min-height: 650px;
-    background: #ff9940 url("..//img/backgroundimage.png") repeat; /* Фон с лапками */
+    background: #ff9940 url("..//img/backgroundimage.png") repeat;
     font-family: Arial, sans-serif;
     color: #fff;
     padding-top: 20px;
@@ -163,7 +162,7 @@ header {
 }
 
 .second-section-textarea {
-    padding: 0 5%; /* відступи від країв */
+    padding: 0 5%; 
     font-family: Arial, sans-serif;
     min-width: 500px;
     max-width: 800px;
@@ -171,11 +170,11 @@ header {
 }
 
 .second-section-main img {
-    max-width: 400px; /* або 30% в залежності від бажання */
+    max-width: 400px; 
     width: 100%;
     height: auto;
-    margin: 0 20px; /* адаптивний gap */
-    flex-shrink: 1; /* щоб зменшувалася при вузькому екрані */
+    margin: 0 20px; 
+    flex-shrink: 1; 
 }
 
 
@@ -298,12 +297,12 @@ header {
     padding: 0px 0 0 0;
 }
 
-    .fifth-page-header h2 {
-        font-size: 32px;
-        font-weight: bold;
-        letter-spacing: 0.5px;
-        margin: 0 0 10px 0;
-    }
+.fifth-page-header h2 {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px 0;
+}
 
 .fifth-page-gallery {
     display: flex;
@@ -326,9 +325,9 @@ header {
     transition: transform 0.2s;
 }
 
-    .fifth-page-gallery img:hover {
-        transform: scale(1.04);
-    }
+.fifth-page-gallery img:hover {
+    transform: scale(1.04);
+}
 
 .fifth-page-social {
     width: 100%;
@@ -343,12 +342,12 @@ header {
     margin-top: 50px;
 }
 
-    .fifth-page-social span {
-        font-weight: bold;
-        color: #222;
-        margin-right: 12px;
-        font-size: 24px;
-    }
+.fifth-page-social span {
+    font-weight: bold;
+    color: #222;
+    margin-right: 12px;
+    font-size: 24px;
+}
 
 .social-icon {
     width: 48px;
@@ -362,9 +361,9 @@ header {
     box-shadow:none;
 }
 
-    .social-icon:hover {
-        transform: scale(1.13);
-    }
+.social-icon:hover {
+    transform: scale(1.13);
+}
 
 
 /*sixth*/
@@ -380,9 +379,9 @@ header {
 
 .sixth-section-main {
     display: flex;
-    flex-direction: column; /* ЭЛЕМЕНТЫ ВНИЗ, А НЕ В РЯД */
-    justify-content: center; /* выравнивает по вертикали */
-    align-items: center; /* центрирует по горизонтали */
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
     padding-top: 20px;
     padding-bottom: 40px;
     font-size: 1.4rem;
@@ -390,9 +389,9 @@ header {
 
 .sixth-section-main-paragraphs {
     display: flex;
-    flex-direction: column; /* ЭЛЕМЕНТЫ ВНИЗ, А НЕ В РЯД */
-    justify-content: center; /* выравнивает по вертикали */
-    align-items: center; /* центрирует по горизонтали */
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
     padding-top: 20px;
     font-size: 1.6rem;
     text-align:center;
@@ -526,10 +525,9 @@ header {
     }
 
     .fifth-page {
-        /* главное: убираем центрирование по вертикали и фикс. высоту */
-        min-height: auto; /* вместо 550px */
-        align-items: flex-start; /* вместо center */
-        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
+        min-height: auto; 
+        align-items: flex-start; 
+        padding: 10px 12px 10px;
     }
 
     .fifth-page-content {
@@ -556,19 +554,19 @@ header {
         }
 
     .fifth-page-social {
-        margin-top: 12px; /* ещё меньше */
-        padding: 10px 0 4px 0; /* меньше снизу */
+        margin-top: 12px; 
+        padding: 10px 0 4px 0;
     }
 
     .sixth-section-main {
         display: flex;
-        flex-direction: column; /* элементы вниз */
-        justify-content: center; /* выравнивание по вертикали */
-        align-items: center; /* выравнивание по горизонтали */
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
         padding-top: 20px;
         font-size: 18px;
-        width: 90%; /* задаем ширину 90% от родителя */
-        margin: 0 auto; /* центрируем блок по горизонтали */
+        width: 90%; 
+        margin: 0 auto; 
     }
 
     .seventh-page-flex
@@ -596,7 +594,6 @@ img {
     box-shadow: none;
 }
 
-/* Иконка корзины НЕ должна наследовать общие стили для img */
 .nav-cart-icon {
     border: 0 !important;
     box-shadow: none !important;
@@ -605,7 +602,6 @@ img {
     object-fit: contain !important;
 }
 
-    /* И на hover тоже не увеличиваем */
-    .nav-cart-icon:hover {
-        transform: none !important;
-    }
+.nav-cart-icon:hover {
+    transform: none !important;
+}

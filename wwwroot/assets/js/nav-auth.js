@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const link = document.getElementById('nav-auth-link');
     const logoutBtn = document.getElementById('nav-logout-btn');
 
-    // дефолт: быстро показываем "Вхід", без ожиданий
     if (link) { link.textContent = 'Вхід'; link.href = '/pages/login.html'; }
     if (logoutBtn) logoutBtn.style.display = 'none';
 

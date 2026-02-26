@@ -19,8 +19,8 @@ header {
 width: 100%;
 height: 80px;
 background-color: #f78141;
-display: flex; /* ДЕЛАЕТ flexbox-контейнер */
-align-items: center; /* Центрирует по вертикали */
+display: flex; 
+align-items: center;
 justify-content: space-between;
 margin: 0 0 0 0;
 }

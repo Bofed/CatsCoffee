@@ -72,7 +72,7 @@ function showModal() {
 }
 
 function bindCardClicks() {
-    // карточки котиков у вас пока статические в HTML
+    // карточки котиков 
     document.querySelectorAll('.cat-card').forEach(card => {
         card.addEventListener('click', () => {
             const catKey = card.dataset.cat;
@@ -183,7 +183,6 @@ function bindModalInnerActions() {
 
 function showLoadError(err) {
     console.error(err);
-    // по желанию: можно вывести текст ошибки в модалке/на странице
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

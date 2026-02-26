@@ -12,33 +12,25 @@ body {
     background: #ff9940 url("../img/backgroundimage.png") repeat;
 }
 
-/* Центрирование в области под header + без прокрутки страницы */
 .profile-main {
-    /* меньше внешние отступы -> легче влезть в 1 экран */
     padding: 12px;
     display: grid;
     place-items: center;
-    /* высота экрана минус header (подстрой число под свой header) */
     min-height: calc(100vh - 120px);
-    /* чтобы не появлялась полоса прокрутки у страницы из-за лишних пикселей */
     overflow: hidden;
 }
 
-/* Карточка: ограничиваем высоту так, чтобы всегда влезала */
 .profile-card {
     width: min(520px, 100%);
-    max-height: calc(100vh - 140px); /* 120 header + ~20 запас */
-    overflow: hidden; /* без прокрутки вообще */
-
+    max-height: calc(100vh - 140px); 
+    overflow: hidden; 
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 16px;
-    /* меньше padding -> ниже карточка */
     padding: 12px 14px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
 }
 
-/* Заголовок компактнее */
 .profile-title {
     display: flex;
     justify-content:center;
@@ -47,7 +39,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Логін/роль компактнее */
 .profile-row {
     display: grid;
     grid-template-columns: 90px 1fr;
@@ -68,7 +59,6 @@ body {
     color: rgba(0, 0, 0, 0.78);
 }
 
-/* Форма компактнее */
 .profile-form {
     margin-top: 8px;
     display: grid;
@@ -81,7 +71,6 @@ body {
     margin-top: 4px;
 }
 
-/* Инпуты ниже */
 .profile-input {
     height: 34px;
     border-radius: 10px;
@@ -97,7 +86,6 @@ body {
         box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.28);
     }
 
-/* Кнопки в строку — экономит высоту */
 .profile-actions {
     margin-top: 28px;
     display: flex;
@@ -126,7 +114,6 @@ body {
         background: #2f7d32;
     }
 
-/* Сообщения не занимают место, пока пустые */
 .profile-error,
 .profile-success {
     margin-top: 8px;
@@ -168,18 +155,17 @@ body {
     position: fixed;
     inset: 0;
     z-index: 3000;
-    display: none; /* ключевое: НЕ видна */
-    place-items: center; /* центрирование */
-
+    display: none; 
+    place-items: center; 
     background: rgba(0,0,0,0.38);
     backdrop-filter: blur(3px);
     padding: 14px;
 }
 
-    /* Когда открыта */
-    .modal.open {
-        display: grid;
-    }
+/* Когда открыта */
+.modal.open {
+    display: grid;
+}
 
 /* Окно модалки */
 .modal-content {
@@ -191,7 +177,6 @@ body {
     border-radius: 18px;
     padding: 14px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.28);
-    /* анимация появления */
     transform: translateY(10px) scale(0.98);
     opacity: 0;
     transition: transform 160ms ease, opacity 160ms ease;

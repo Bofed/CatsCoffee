@@ -8,7 +8,6 @@ public static class DbSeeder
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDb>();
 
-        // 1) Применяем миграции (создаёт таблицы, если их ещё нет)
         await db.Database.MigrateAsync();
 
         // 2) Меню (напитки)
@@ -38,7 +37,6 @@ public static class DbSeeder
         }
 
         // 3) Котики
-        // Важно: в AppDb должен быть DbSet<Cat> Cats
         var seedCats = new List<Cat>
         {
             new() { Key="kit1", Name="Марсель",  ImageUrl="/assets/img/MarselCat.jpg", AgeText="2 роки",    Color="Білий",            Features="Цілуватись та обійматись",            Likes="Рідкі смаколики та обнімашки", SortOrder=1 },

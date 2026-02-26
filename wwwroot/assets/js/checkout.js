@@ -25,7 +25,7 @@ async function loadCartIntoSummary() {
 
     const res = await fetch('/api/cart', { credentials: 'include' });
     if (res.status === 401) {
-        // не залогинен — отправим на login
+        // не залогинен — отправ на login
         window.location.href = '/pages/login.html';
         return;
     }
@@ -146,7 +146,6 @@ async function autofillFromProfile() {
         (emailEl.value && emailEl.value.trim().length > 0) ||
         (addressEl.value && addressEl.value.trim().length > 0);
 
-    // можно: даже если что-то заполнено, всё равно заполнять только пустые поля (я так и сделаю)
     try {
         const res = await fetch('/api/profile', { credentials: 'include' });
 
@@ -162,13 +161,10 @@ async function autofillFromProfile() {
 
         const combinedName = `${firstName} ${lastName}`.trim();
 
-        // ВАЖНО: твой ProfileDto сейчас не содержит phone/email.
-        // Поэтому phone/email заполнить можно только если ты добавишь их в профиль.
+
         if (!fullNameEl.value.trim() && combinedName) fullNameEl.value = combinedName;
         if (!addressEl.value.trim() && address) addressEl.value = address;
 
-        // phone/email пока неоткуда брать — оставим как есть
     } catch {
-        // тихо
     }
 }

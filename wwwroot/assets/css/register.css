@@ -15,8 +15,6 @@
     background: #ff9940 url("../img/backgroundimage.png") repeat;
 }
 
-/* У вас уже есть header в style.css.
-   Тут только чтобы форма не уезжала и отступы были компактные. */
 .login-main {
     padding: 18px 12px 28px;
 }
@@ -53,11 +51,10 @@
     font-size: 14px;
 }
 
-/* Form layout: делаем расстояния меньше */
 .login-form {
     display: grid;
     margin-top: 22px;
-    gap: 3px; /* главное: меньше, чем было */
+    gap: 3px; 
 }
 
 .login-label {
@@ -65,13 +62,12 @@
     font-weight: 700;
 }
 
-/* чтобы первый label не был с лишним отступом */
 .login-form .login-label:first-of-type {
     margin-top: 0;
 }
 
 .login-input {
-    height: 40px; /* чуть ниже */
+    height: 40px; 
     border-radius: 10px;
     border: 1px solid var(--border);
     padding: 0 12px;
@@ -85,20 +81,17 @@
         box-shadow: 0 0 0 3px var(--brandFocus);
     }
 
-/* Ошибки: чтобы не создавали огромные дырки */
 .field-error {
-    min-height: 14px; /* меньше */
+    min-height: 14px;
     color: var(--danger);
     font-size: 12.5px;
     line-height: 1.2;
 }
 
-/* Общая ошибка формы чуть отделена */
 #form-error.field-error {
     margin-top: 6px;
 }
 
-/* Button */
 .login-btn {
     height: 44px;
     border: none;
@@ -119,7 +112,6 @@
         transform: translateY(1px);
     }
 
-/* Hint */
 .login-hint {
     margin: 10px 0 0;
     font-size: 14px;

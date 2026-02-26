@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                // если cookie auth — оставь include (на одном origin не мешает)
                 credentials: 'include',
                 body: JSON.stringify({ login, password })
             });
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const data = await res.json().catch(() => null);
 
-            // Редирект по роли (можно поменять под твои страницы)
+            // Редирект по роли 
             if (data?.role === 'Employee') window.location.href = 'employee.html';
             else if (data?.role === 'Admin') window.location.href = 'admin.html';
             else window.location.href = '../index.html';

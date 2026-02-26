@@ -39,41 +39,41 @@ header {
     height: 70px;
     max-height: 100px;
     background-color: #f78141;
-    display: flex; /* ДЕЛАЕТ flexbox-контейнер */
-    align-items: center; /* Центрирует по вертикали */
+    display: flex; 
+    align-items: center; 
     justify-content: space-between;
     margin: 0 0 0 0;
 }
 
-    header img {
-        height: 100%;
-        margin-left: 4%;
-    }
+header img {
+    height: 100%;
+    margin-left: 4%;
+}
 
-    header nav {
-        font-size: 1.3rem;
-        margin-right: 2%;
-    }
+header nav {
+    font-size: 1.3rem;
+    margin-right: 2%;
+}
 
-        header nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 0;
-        }
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
 
-        header nav li {
-            margin: 0 2vh;
-            transition: color 0.2s text-decoration 0.2s cursor 0.2s;
-        }
+header nav li {
+    margin: 0 2vh;
+    transition: color 0.2s text-decoration 0.2s cursor 0.2s;
+}
 
-            header nav li:hover {
-                color: #fff;
-                text-decoration: underline;
-                cursor: pointer;
-            }
+header nav li:hover {
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 
 
@@ -85,8 +85,8 @@ header {
     min-height: 570px;
     margin: 0 0 0 0;
     background-image: url("..//img/locationmaincat.jpg");
-    background-repeat: no-repeat; /* ОТКЛЮЧАЕТ повторение */
-    background-size: cover; /* РАСТЯГИВАЕТ на всю ширину/высоту блока */
+    background-repeat: no-repeat; 
+    background-size: cover; 
     background-position: center center;
     padding: 0 5%;
     display: flex;
@@ -153,7 +153,7 @@ header {
     justify-content: center;
     align-items: center;
     width: 100%;
-    max-width: 1200px; /* ограничиваем ширину */
+    max-width: 1200px; 
     margin: 0 auto;
 }
 
@@ -164,7 +164,7 @@ header {
 }
 
 .second-section-textarea {
-    padding-left: 5%; /* відступи від країв */
+    padding-left: 5%; 
     font-family: Arial, sans-serif;
     min-width: 500px;
     max-width: 700px;
@@ -181,23 +181,14 @@ header {
 
 .second-section-img img {
     width: 100%;
-    min-width: 300px; /* максимум */
-    height: auto; /* сохраняем пропорции */
+    min-width: 300px; 
+    height: auto;
     border-radius: 14px;
     border: 4px solid #ffe600;
     box-shadow: 0 4px 22px rgba(0,0,0,0.09);
     display: block;
 }
 
-}
-
-/*.second-section-main img {
-    max-width: 30%;*/ /* або 30% в залежності від бажання */
-    /*width: 100%;
-    height: auto;
-    margin: 0 20px;*/ /* адаптивний gap */
-    /*flex-shrink: 1;*/ /* щоб зменшувалася при вузькому екрані */
-/*}*/
 
 .chasroboty {
     color: white;
@@ -361,63 +352,61 @@ header {
     text-align: center;
 }
 
-    .seventh-page-catcoffe h3 {
-        color: #fff;
-        font-size: 28px;
-        font-weight: bold;
-        margin-bottom: 10px;
+.seventh-page-catcoffe h3 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.seventh-page-catcoffe span {
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff;
+}
+
+.seventh-page-catcoffe p {
+    font-size: 20px;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.seventh-page-catcoffe a {
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.3s;
+}
+
+    .seventh-page-catcoffe a:hover {
+        color: #ffe600;
     }
 
-    .seventh-page-catcoffe span {
-        font-weight: bold;
-        font-size: 20px;
-        color: #fff;
-    }
+.seventh-page-catcoffe .route-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.3s;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.3; 
+}
 
-    .seventh-page-catcoffe p {
-        font-size: 20px;
-        color: #fff;
-        line-height: 1.3;
-    }
+.seventh-page-catcoffe .route-link:hover {
+    color: #ffe600; 
+}
 
-    .seventh-page-catcoffe a {
-        color: #222;
-        font-size: 18px;
-        font-weight: bold;
-        text-decoration: underline;
-        transition: color 0.3s;
-    }
-
-        .seventh-page-catcoffe a:hover {
-            color: #ffe600;
-        }
-    /* Кнопка "Показати маршрут..." в стилі як посилання Google Maps */
-    .seventh-page-catcoffe .route-link {
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 0;
-        /* копія стилю з .seventh-page-catcoffe a */
-        color: #222;
-        font-size: 18px;
-        font-weight: bold;
-        text-decoration: underline;
-        transition: color 0.3s;
-        cursor: pointer;
-        font-family: inherit; /* щоб не відрізнявся шрифт */
-        line-height: 1.3; /* як у p */
-    }
-
-        .seventh-page-catcoffe .route-link:hover {
-            color: #ffe600; /* як hover у a */
-        }
-
-        /* Щоб не було обводки "фокус" кривої, але залишимо доступність */
-        .seventh-page-catcoffe .route-link:focus-visible {
-            outline: 2px solid #ffe600;
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
+.seventh-page-catcoffe .route-link:focus-visible {
+    outline: 2px solid #ffe600;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
 
 /* Мобилки/планшеты */
 @media (max-width: 1024px) {
@@ -433,66 +422,64 @@ header {
     }
 
 
-    .fifth-page {
-        /* главное: убираем центрирование по вертикали и фикс. высоту */
-        min-height: auto; /* вместо 550px */
-        align-items: flex-start; /* вместо center */
-        padding: 10px 12px 10px; /* небольшой контролируемый отступ */
-    }
-
-    .fifth-page-content {
-        width: 100%;
-    }
-
-    .fifth-page-header h2 {
-        margin: 4px 0 6px 0;
-        line-height: 1.15;
-        padding: 0;
-    }
-
-    .fifth-page-gallery {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin: 8px 0 0 0;
-    }
-
-        .fifth-page-gallery img {
-            width: min(175px, 46vw);
-            height: auto;
-            aspect-ratio: 250 / 290;
-        }
-
-    .fifth-page-social {
-        margin-top: 12px; /* ещё меньше */
-        padding: 10px 0 4px 0; /* меньше снизу */
-    }
-
-    .seventh-page-flex {
-        padding-left: 14%;
-        margin-right: 50px;
-    }
-
-        .seventh-page-flex img {
-            min-height: 300px;
-            width: auto;
-        }
-
-    .seventh-page-catcoffe {
-        padding-top: 10px;
-    }
+.fifth-page {
+    min-height: auto;
+    align-items: flex-start; 
+    padding: 10px 12px 10px; 
 }
 
-/* Додай це в КІНЕЦЬ location.css, щоб перекрило твої стилі (якщо щось є). */
+.fifth-page-content {
+    width: 100%;
+}
 
-/* ====== Route modal (pretty) ====== */
+.fifth-page-header h2 {
+    margin: 4px 0 6px 0;
+    line-height: 1.15;
+    padding: 0;
+}
+
+.fifth-page-gallery {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0 0 0;
+}
+
+    .fifth-page-gallery img {
+        width: min(175px, 46vw);
+        height: auto;
+        aspect-ratio: 250 / 290;
+    }
+
+.fifth-page-social {
+    margin-top: 12px; 
+    padding: 10px 0 4px 0; 
+}
+
+.seventh-page-flex {
+    padding-left: 14%;
+    margin-right: 50px;
+}
+
+    .seventh-page-flex img {
+        min-height: 300px;
+        width: auto;
+    }
+
+.seventh-page-catcoffe {
+    padding-top: 10px;
+}
+}
+
+
+/* ====== Route modal ====== */
 :root {
     --modal-bg: rgba(12, 14, 18, .55);
     --card-bg: rgba(255, 255, 255, .86);
     --card-border: rgba(255, 255, 255, .35);
     --text: #111827;
     --muted: #6b7280;
-    --accent: #ff7a00; /* під твій помаранчевий */
+    --accent: #ff7a00; 
     --accent-2: #ffb703;
     --shadow: 0 30px 70px rgba(0,0,0,.35);
     --radius: 18px;
@@ -645,7 +632,6 @@ header {
     font: inherit;
 }
 
-/* підказка */
 .route-hint {
     margin-top: 12px;
     color: var(--muted);
@@ -697,14 +683,12 @@ body.modal-open {
 
 
 
-
 img {
     border-radius: 0px;
     border: hidden;
     box-shadow: none;
 }
 
-/* Иконка корзины НЕ должна наследовать общие стили для img */
 .nav-cart-icon {
     border: 0 !important;
     box-shadow: none !important;
@@ -713,7 +697,6 @@ img {
     object-fit: contain !important;
 }
 
-    /* И на hover тоже не увеличиваем */
-    .nav-cart-icon:hover {
-        transform: none !important;
-    }
+.nav-cart-icon:hover {
+    transform: none !important;
+}

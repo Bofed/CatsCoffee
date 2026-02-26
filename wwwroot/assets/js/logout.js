@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // после выхода перекидываем на главную или на login
             window.location.href = '../index.html';
         } catch (e) {
             console.error(e);

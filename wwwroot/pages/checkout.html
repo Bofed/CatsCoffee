@@ -10,7 +10,6 @@
     <link rel="icon" href="/assets/img/logo.png" />
     <title>CATS & COFFEE — Оформлення замовлення</title>
 
-    <!-- чтобы корзина/профиль в шапке работали, если ты их подключаешь везде -->
     <script defer src="../assets/js/nav-auth.js"></script>
     <script defer src="/assets/js/nav-cart.js"></script>
     <script defer src="/assets/js/cart-drawer.js"></script>
@@ -29,10 +28,8 @@
                 <li><a href="/pages/location.html">Локація</a></li>
                 <li><a href="/pages/menu.html">Меню</a></li>
 
-                <!-- Профіль / Вхід (как у тебя сейчас) -->
                 <li><a id="nav-auth-link" href="/pages/login.html">Вхід</a></li>
 
-                <!-- Корзина (видна только залогиненным, покажет JS) -->
                 <li class="nav-cart" id="nav-cart-item" style="display:none">
                     <a id="nav-cart-link" href="#" aria-label="Кошик" title="Кошик">
                         <img class="nav-cart-icon" src="/assets/img/Cart.jpg" alt="Кошик" />
@@ -51,7 +48,6 @@
             </div>
 
             <div class="checkout-grid">
-                <!-- Левая колонка: данные -->
                 <form class="checkout-form" id="checkout-form">
                     <h2 class="checkout-h2">Контактні дані</h2>
 
@@ -93,12 +89,10 @@
                     <div class="checkout-msg checkout-success" id="checkout-success" style="display:none"></div>
                 </form>
 
-                <!-- Правая колонка: итог -->
                 <aside class="checkout-summary" aria-label="Підсумок">
                     <h2 class="checkout-h2">Ваш кошик</h2>
 
                     <div class="summary-list" id="summary-list">
-                        <!-- потом можно заполнить через JS из /api/cart -->
                         <div class="summary-empty">Тут буде список товарів з кошика.</div>
                     </div>
 
@@ -115,7 +109,6 @@
         </section>
     </main>
 
-    <!-- Cart drawer (если ты используешь его глобально) -->
     <div class="cart-drawer-backdrop" id="cart-backdrop" style="display:none"></div>
     <aside class="cart-drawer" id="cart-drawer" aria-label="Кошик" aria-hidden="true">
         <div class="cart-drawer-header">
