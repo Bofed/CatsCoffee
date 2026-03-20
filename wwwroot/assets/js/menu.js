@@ -1,12 +1,12 @@
 let drinksInfo = {}; 
 
+//Приклад фетчу меню з сервера
 async function loadMenu() {
     const res = await fetch('/api/menu');
     if (!res.ok) throw new Error('Failed to load menu: ' + res.status);
 
     const items = await res.json();
 
-    // делаем объект: { espresso: {name,img,ingredients,price}, ... }
     drinksInfo = Object.fromEntries(items.map(x => [
         x.key,
         { name: x.name, img: x.imageUrl, ingredients: x.ingredients, price: x.price }

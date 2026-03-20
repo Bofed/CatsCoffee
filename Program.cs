@@ -58,7 +58,7 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ===== API: Cats =====
+// Приклад мінімал АРІ
 app.MapGet("/api/cats", async (AppDb db) =>
 {
     var cats = await db.Cats
