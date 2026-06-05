@@ -15,6 +15,13 @@ public class AppDb : DbContext
     public DbSet<Cat> Cats => Set<Cat>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
 
+    // NEW:
+    public DbSet<CatCharacteristics> CatCharacteristics => Set<CatCharacteristics>();
+    public DbSet<UserPreferences> UserPreferences => Set<UserPreferences>();
+    public DbSet<CafeLocation> CafeLocations => Set<CafeLocation>();
+    public DbSet<Booking> Bookings => Set<Booking>();
+    public DbSet<CatReview> CatReviews => Set<CatReview>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<MenuItem>()
@@ -38,12 +45,67 @@ public class AppDb : DbContext
             .IsUnique();
 
         modelBuilder.Entity<UserProfile>()
-        .HasKey(p => p.UserId);
+            .HasKey(p => p.UserId);
 
         modelBuilder.Entity<UserProfile>()
             .HasOne(p => p.User)
             .WithOne(u => u.Profile)
             .HasForeignKey<UserProfile>(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // -------------------------
+        // NEW: CatCharacteristics (1:1 Cat)
+        modelBuilder.Entity<CatCharacteristics>()
+            .HasKey(x => x.CatId);
+
+        modelBuilder.Entity<CatCharacteristics>()
+            .HasOne(x => x.Cat)
+            .WithOne(c => c.Characteristics)
+            .HasForeignKey<CatCharacteristics>(x => x.CatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<UserPreferences>()
+            .HasKey(x => x.UserId);
+
+        modelBuilder.Entity<UserPreferences>()
+            .HasOne(x => x.User)
+            .WithOne(u => u.Preferences)
+            .HasForeignKey<UserPreferences>(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<CafeLocation>()
+            .HasIndex(x => x.Key)
+            .IsUnique();
+
+        modelBuilder.Entity<Booking>()
+            .HasOne(b => b.User)
+            .WithMany(u => u.Bookings)
+            .HasForeignKey(b => b.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Booking>()
+            .HasOne(b => b.CafeLocation)
+            .WithMany() 
+            .HasForeignKey(b => b.CafeLocationId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Booking>()
+            .HasIndex(b => new { b.CafeLocationId, b.StartAtUtc });
+
+        modelBuilder.Entity<CatReview>()
+            .HasOne(r => r.User)
+            .WithMany(u => u.CatReviews)
+            .HasForeignKey(r => r.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<CatReview>()
+            .HasOne(r => r.Cat)
+            .WithMany(c => c.Reviews)
+            .HasForeignKey(r => r.CatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<CatReview>()
+            .HasIndex(r => new { r.UserId, r.CatId })
+            .IsUnique();
     }
 }

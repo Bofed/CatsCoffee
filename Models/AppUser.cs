@@ -8,7 +8,11 @@ public class AppUser
     public UserRole Role { get; set; } = UserRole.Customer;
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
 
-    public UserProfile? Profile { get; set; }   // <-- добавь
+    public UserProfile? Profile { get; set; }
+
+    public UserPreferences? Preferences { get; set; }   
+    public List<Booking> Bookings { get; set; } = [];   
+    public List<CatReview> CatReviews { get; set; } = [];
 
     public Cart? Cart { get; set; }
     public List<Order> Orders { get; set; } = [];

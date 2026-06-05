@@ -11,4 +11,7 @@ public class Cat
     public string Features { get; set; } = "";
     public string Likes { get; set; } = "";
     public int SortOrder { get; set; }
+
+    public CatCharacteristics? Characteristics { get; set; } 
+    public List<CatReview> Reviews { get; set; } = [];       
 }

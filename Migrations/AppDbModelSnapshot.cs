@@ -52,6 +52,84 @@ namespace CatsCoffee.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.Booking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CafeLocationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GuestsCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("StartAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("CafeLocationId", "StartAtUtc");
+
+                    b.ToTable("Bookings");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CafeLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Key")
+                        .IsUnique();
+
+                    b.ToTable("CafeLocations");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.Cart", b =>
                 {
                     b.Property<int>("Id")
@@ -146,6 +224,71 @@ namespace CatsCoffee.Migrations
                         .IsUnique();
 
                     b.ToTable("Cats");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatCharacteristics", b =>
+                {
+                    b.Property<int>("CatId")
+                        .HasColumnType("int");
+
+                    b.Property<float>("Calmness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("Friendliness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("Independence")
+                        .HasColumnType("real");
+
+                    b.Property<float>("Playfulness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("Sociability")
+                        .HasColumnType("real");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("CatId");
+
+                    b.ToTable("CatCharacteristics");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CatId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CatId");
+
+                    b.HasIndex("UserId", "CatId")
+                        .IsUnique();
+
+                    b.ToTable("CatReviews");
                 });
 
             modelBuilder.Entity("CatsCoffee.Models.MenuItem", b =>
@@ -249,6 +392,34 @@ namespace CatsCoffee.Migrations
                     b.ToTable("OrderItems");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.UserPreferences", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<float>("PreferCalmness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("PreferFriendliness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("PreferIndependence")
+                        .HasColumnType("real");
+
+                    b.Property<float>("PreferPlayfulness")
+                        .HasColumnType("real");
+
+                    b.Property<float>("PreferSociability")
+                        .HasColumnType("real");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserPreferences");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.UserProfile", b =>
                 {
                     b.Property<int>("UserId")
@@ -257,8 +428,8 @@ namespace CatsCoffee.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateOnly?>("BirthDate")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("FirstName")
                         .HasColumnType("nvarchar(max)");
@@ -269,6 +440,25 @@ namespace CatsCoffee.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("UserProfiles");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.Booking", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.CafeLocation", "CafeLocation")
+                        .WithMany()
+                        .HasForeignKey("CafeLocationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithMany("Bookings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CafeLocation");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("CatsCoffee.Models.Cart", b =>
@@ -301,6 +491,36 @@ namespace CatsCoffee.Migrations
                     b.Navigation("MenuItem");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.CatCharacteristics", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.Cat", "Cat")
+                        .WithOne("Characteristics")
+                        .HasForeignKey("CatsCoffee.Models.CatCharacteristics", "CatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cat");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatReview", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.Cat", "Cat")
+                        .WithMany("Reviews")
+                        .HasForeignKey("CatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithMany("CatReviews")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cat");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.Order", b =>
                 {
                     b.HasOne("CatsCoffee.Models.AppUser", "User")
@@ -331,6 +551,17 @@ namespace CatsCoffee.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.UserPreferences", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithOne("Preferences")
+                        .HasForeignKey("CatsCoffee.Models.UserPreferences", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.UserProfile", b =>
                 {
                     b.HasOne("CatsCoffee.Models.AppUser", "User")
@@ -344,9 +575,15 @@ namespace CatsCoffee.Migrations
 
             modelBuilder.Entity("CatsCoffee.Models.AppUser", b =>
                 {
+                    b.Navigation("Bookings");
+
                     b.Navigation("Cart");
 
+                    b.Navigation("CatReviews");
+
                     b.Navigation("Orders");
+
+                    b.Navigation("Preferences");
 
                     b.Navigation("Profile");
                 });
@@ -354,6 +591,13 @@ namespace CatsCoffee.Migrations
             modelBuilder.Entity("CatsCoffee.Models.Cart", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.Cat", b =>
+                {
+                    b.Navigation("Characteristics");
+
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("CatsCoffee.Models.Order", b =>
