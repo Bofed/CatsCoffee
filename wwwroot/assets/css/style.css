@@ -791,7 +791,68 @@ header {
         transform: translateY(1px);
     }
 
+/* --- Cart controls (+/-) --- */
+.cart-item-mid {
+    display: flex;
+    flex-direction: column;
+}
 
+.cart-item-sum {
+    font-weight: 900;
+    white-space: nowrap;
+    align-self: center;
+}
+
+/* controls row */
+.cart-item-controls {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* +/- buttons */
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.14);
+    background: rgba(255,255,255,0.85);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 30px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .qty-btn:active {
+        transform: translateY(1px);
+    }
+
+.qty-val {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 900;
+}
+
+/* remove line button */
+.qty-remove {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    border: 0;
+    background: rgba(0,0,0,0.06);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 32px;
+}
+
+    .qty-remove:hover {
+        background: rgba(0,0,0,0.10);
+    }
 /* Контейнер ссылки-аккаунта */
 .nav-user a {
     position: relative;

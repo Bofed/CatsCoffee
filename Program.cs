@@ -234,6 +234,7 @@ static int? GetUserId(ClaimsPrincipal user)
     var s = user.FindFirstValue(ClaimTypes.NameIdentifier);
     return int.TryParse(s, out var id) ? id : null;
 }
+// ===== API: Cart =====
 
 app.MapPost("/api/cart/items", async (CatsCoffee.Dtos.AddToCartRequest req, AppDb db, ClaimsPrincipal user) =>
 {
@@ -259,7 +260,7 @@ app.MapPost("/api/cart/items", async (CatsCoffee.Dtos.AddToCartRequest req, AppD
     {
         cart = new Cart { UserId = userId.Value, UpdatedAtUtc = DateTime.UtcNow };
         db.Carts.Add(cart);
-        await db.SaveChangesAsync(); 
+        await db.SaveChangesAsync();
         cart.Items = new List<CartItem>();
     }
 
@@ -294,14 +295,23 @@ app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
         return Results.Unauthorized();
 
     var cart = await db.Carts
+        .Include(c => c.Items)
+        .ThenInclude(i => i.MenuItem)
         .Where(c => c.UserId == userId)
-        .Select(c => new
-        {
-            id = c.Id,
-            updatedAtUtc = c.UpdatedAtUtc,
-            items = c.Items.Select(i => new
+        .FirstOrDefaultAsync();
+
+    if (cart is null)
+        return Results.Ok(new { id = 0, updatedAtUtc = (DateTime?)null, items = Array.Empty<object>() });
+
+    var dto = new
+    {
+        id = cart.Id,
+        updatedAtUtc = cart.UpdatedAtUtc,
+        items = cart.Items
+            .OrderBy(i => i.Id)
+            .Select(i => new
             {
-                id = i.Id,
+                id = i.Id,                // cartItemId
                 quantity = i.Quantity,
                 menuItem = new
                 {
@@ -311,16 +321,68 @@ app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
                     price = i.MenuItem.Price
                 }
             })
-        })
-        .FirstOrDefaultAsync();
+    };
 
-    if (cart is null)
-        return Results.Ok(new { id = 0, updatedAtUtc = (DateTime?)null, items = Array.Empty<object>() });
-
-    return Results.Ok(cart);
+    return Results.Ok(dto);
 });
 
+// +/- quantity (delta = +1 / -1)
+app.MapPatch("/api/cart/items/{cartItemId:int}", async (int cartItemId, int delta, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
 
+    if (delta == 0) return Results.BadRequest("delta must be non-zero.");
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var item = await db.CartItems
+        .Join(db.Carts,
+            i => i.CartId,
+            c => c.Id,
+            (i, c) => new { Item = i, CartUserId = c.UserId })
+        .Where(x => x.Item.Id == cartItemId && x.CartUserId == userId)
+        .Select(x => x.Item)
+        .FirstOrDefaultAsync();
+
+    if (item is null) return Results.NotFound();
+
+    item.Quantity += delta;
+
+    if (item.Quantity <= 0)
+        db.CartItems.Remove(item);
+
+    await db.SaveChangesAsync();
+    return Results.Ok();
+});
+
+// remove line
+app.MapDelete("/api/cart/items/{cartItemId:int}", async (int cartItemId, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var item = await db.CartItems
+        .Join(db.Carts,
+            i => i.CartId,
+            c => c.Id,
+            (i, c) => new { Item = i, CartUserId = c.UserId })
+        .Where(x => x.Item.Id == cartItemId && x.CartUserId == userId)
+        .Select(x => x.Item)
+        .FirstOrDefaultAsync();
+
+    if (item is null) return Results.NotFound();
+
+    db.CartItems.Remove(item);
+    await db.SaveChangesAsync();
+    return Results.Ok();
+});
 static decimal ParsePriceToDecimal(string? priceText)
 {
     if (string.IsNullOrWhiteSpace(priceText)) return 0m;
@@ -444,6 +506,35 @@ app.MapGet("/api/my/orders", async (AppDb db, ClaimsPrincipal user) =>
     return Results.Ok(new { orders });
 });
 
+app.MapGet("/api/ping", () => Results.Ok("pong"));
+
+
+app.MapDelete("/api/my/orders/completed", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    // удаляем только "завершённые" (не Created, не Paid)
+    var toDelete = await db.Orders
+        .Where(o => o.UserId == userId &&
+                    (o.Status == OrderStatus.Completed || o.Status == OrderStatus.Cancelled))
+        .ToListAsync();
+
+    if (toDelete.Count == 0)
+        return Results.Ok(new { deleted = 0 });
+
+    // Важно: если у Order есть OrderItems и не настроен cascade delete,
+    // нужно удалять items отдельно. Если cascade настроен — достаточно Orders.
+    db.Orders.RemoveRange(toDelete);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { deleted = toDelete.Count });
+});
+
 app.MapPost("/api/auth/change-password", async (CatsCoffee.Dtos.ChangePasswordRequest req, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
@@ -472,6 +563,286 @@ app.MapPost("/api/auth/change-password", async (CatsCoffee.Dtos.ChangePasswordRe
     await db.SaveChangesAsync();
 
     return Results.Ok();
+});
+
+
+
+
+// ===== API: CafeLocations =====
+app.MapGet("/api/cafe-locations/active", async (AppDb db) =>
+{
+    var loc = await db.CafeLocations
+        .OrderBy(x => x.SortOrder)
+        .Select(x => new
+        {
+            x.Id,
+            x.Key,
+            x.Name,
+            x.Address,
+            lat = x.Latitude,
+            lon = x.Longitude
+        })
+        .FirstOrDefaultAsync();
+
+    return loc is null
+        ? Results.NotFound("CafeLocations is empty")
+        : Results.Ok(loc);
+});
+
+app.MapGet("/api/cafe-locations/by-key/{key}", async (string key, AppDb db) =>
+{
+    var loc = await db.CafeLocations
+        .Where(x => x.Key == key)
+        .Select(x => new
+        {
+            x.Id,
+            x.Key,
+            x.Name,
+            x.Address,
+            lat = x.Latitude,
+            lon = x.Longitude
+        })
+        .FirstOrDefaultAsync();
+
+    return loc is null ? Results.NotFound() : Results.Ok(loc);
+});
+
+// ===== API: My bookings =====
+
+app.MapGet("/api/my/bookings", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var bookings = await db.Bookings
+        .Where(b => b.UserId == userId)
+        .OrderByDescending(b => b.CreatedAtUtc)
+        .Select(b => new
+        {
+            id = b.Id,
+            status = b.Status.ToString(),
+            createdAtUtc = b.CreatedAtUtc,
+            startAtUtc = b.StartAtUtc,
+            durationMinutes = b.DurationMinutes,
+            guestsCount = b.GuestsCount,
+            notes = b.Notes,
+            cafe = new
+            {
+                id = b.CafeLocation.Id,
+                name = b.CafeLocation.Name,
+                address = b.CafeLocation.Address
+            }
+        })
+        .ToListAsync();
+
+    return Results.Ok(new { bookings });
+});
+
+app.MapPost("/api/my/bookings", async (CatsCoffee.Dtos.CreateBookingRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    if (req.CafeLocationId <= 0) return Results.BadRequest("CafeLocationId is required.");
+    if (req.DurationMinutes <= 0 || req.DurationMinutes > 8 * 60) return Results.BadRequest("Invalid duration.");
+    if (req.GuestsCount <= 0 || req.GuestsCount > 20) return Results.BadRequest("Invalid guests count.");
+    if (req.StartAtUtc == default) return Results.BadRequest("StartAtUtc is required.");
+
+    var locExists = await db.CafeLocations.AnyAsync(x => x.Id == req.CafeLocationId);
+    if (!locExists) return Results.NotFound("Cafe location not found.");
+
+    if (req.StartAtUtc <= DateTime.UtcNow)
+        return Results.BadRequest("Start time must be in the future.");
+    // (минимальная версия без проверки пересечений по столам)
+    var b = new Booking
+    {
+        UserId = userId,
+        CafeLocationId = req.CafeLocationId,
+        StartAtUtc = req.StartAtUtc,
+        DurationMinutes = req.DurationMinutes,
+        GuestsCount = req.GuestsCount,
+        Notes = req.Notes,
+        Status = BookingStatus.Created,
+        CreatedAtUtc = DateTime.UtcNow
+    };
+
+    db.Bookings.Add(b);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { id = b.Id });
+});
+
+app.MapPost("/api/my/bookings/{id:int}/cancel", async (int id, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var b = await db.Bookings.FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+    if (b is null) return Results.NotFound();
+
+    if (b.Status == BookingStatus.Cancelled || b.Status == BookingStatus.Completed)
+        return Results.BadRequest("Booking cannot be cancelled.");
+
+    b.Status = BookingStatus.Cancelled;
+    await db.SaveChangesAsync();
+    return Results.Ok();
+});
+
+app.MapDelete("/api/my/bookings/finished", async (AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var toDelete = await db.Bookings
+        .Where(b => b.UserId == userId &&
+                    (b.Status == BookingStatus.Completed || b.Status == BookingStatus.Cancelled))
+        .ToListAsync();
+
+    if (toDelete.Count == 0)
+        return Results.Ok(new { deleted = 0 });
+
+    db.Bookings.RemoveRange(toDelete);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { deleted = toDelete.Count });
+});
+
+
+// GET posts for cat by key
+app.MapGet("/api/cats/{catKey}/posts", async (string catKey, AppDb db) =>
+{
+    catKey = (catKey ?? "").Trim();
+    if (string.IsNullOrWhiteSpace(catKey)) return Results.BadRequest("catKey is required.");
+
+    var cat = await db.Cats.FirstOrDefaultAsync(c => c.Key == catKey);
+    if (cat is null) return Results.NotFound("Cat not found.");
+
+    var posts = await db.CatPosts
+        .Where(p => p.CatId == cat.Id && !p.IsDeleted)
+        .OrderByDescending(p => p.CreatedAtUtc)
+        .Select(p => new
+        {
+            id = p.Id,
+            title = p.Title,
+            createdAtUtc = p.CreatedAtUtc,
+            authorLogin = p.User.Login,
+            commentsCount = db.CatPostComments.Count(c => c.PostId == p.Id && !c.IsDeleted)
+        })
+        .ToListAsync();
+
+    return Results.Ok(new { catKey = cat.Key, posts });
+});
+
+// create post
+app.MapPost("/api/cats/{catKey}/posts", async (string catKey, CatsCoffee.Dtos.CreateCatPostRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true) return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId)) return Results.Unauthorized();
+
+    catKey = (catKey ?? "").Trim();
+    if (string.IsNullOrWhiteSpace(catKey)) return Results.BadRequest("catKey is required.");
+
+    if (string.IsNullOrWhiteSpace(req.Title) || req.Title.Length > 120)
+        return Results.BadRequest("Title is required (max 120).");
+
+    if (string.IsNullOrWhiteSpace(req.Text) || req.Text.Length > 2000)
+        return Results.BadRequest("Text is required (max 2000).");
+
+    var cat = await db.Cats.FirstOrDefaultAsync(c => c.Key == catKey);
+    if (cat is null) return Results.NotFound("Cat not found.");
+
+    var post = new CatsCoffee.Models.CatPost
+    {
+        CatId = cat.Id,
+        UserId = userId,
+        Title = req.Title.Trim(),
+        Text = req.Text.Trim(),
+        CreatedAtUtc = DateTime.UtcNow
+    };
+
+    db.CatPosts.Add(post);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { id = post.Id });
+});
+
+// get post + comments
+app.MapGet("/api/cat-posts/{postId:int}", async (int postId, AppDb db) =>
+{
+    var post = await db.CatPosts
+        .Where(p => p.Id == postId && !p.IsDeleted)
+        .Select(p => new
+        {
+            id = p.Id,
+            title = p.Title,
+            text = p.Text,
+            createdAtUtc = p.CreatedAtUtc,
+            authorLogin = p.User.Login,
+            catKey = p.Cat.Key
+        })
+        .FirstOrDefaultAsync();
+
+    if (post is null) return Results.NotFound();
+
+    var comments = await db.CatPostComments
+        .Where(c => c.PostId == postId && !c.IsDeleted)
+        .OrderBy(c => c.CreatedAtUtc)
+        .Select(c => new
+        {
+            id = c.Id,
+            text = c.Text,
+            createdAtUtc = c.CreatedAtUtc,
+            authorLogin = c.User.Login
+        })
+        .ToListAsync();
+
+    return Results.Ok(new { post, comments });
+});
+
+// add comment
+app.MapPost("/api/cat-posts/{postId:int}/comments", async (int postId, CatsCoffee.Dtos.CreateCatPostCommentRequest req, AppDb db, ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true) return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId)) return Results.Unauthorized();
+
+    if (string.IsNullOrWhiteSpace(req.Text) || req.Text.Length > 800)
+        return Results.BadRequest("Text is required (max 800).");
+
+    var postExists = await db.CatPosts.AnyAsync(p => p.Id == postId && !p.IsDeleted);
+    if (!postExists) return Results.NotFound("Post not found.");
+
+    var c = new CatsCoffee.Models.CatPostComment
+    {
+        PostId = postId,
+        UserId = userId,
+        Text = req.Text.Trim(),
+        CreatedAtUtc = DateTime.UtcNow
+    };
+
+    db.CatPostComments.Add(c);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { id = c.Id });
 });
 
 app.Run();

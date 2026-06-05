@@ -15,13 +15,13 @@ public class AppDb : DbContext
     public DbSet<Cat> Cats => Set<Cat>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
 
-    // NEW:
     public DbSet<CatCharacteristics> CatCharacteristics => Set<CatCharacteristics>();
     public DbSet<UserPreferences> UserPreferences => Set<UserPreferences>();
     public DbSet<CafeLocation> CafeLocations => Set<CafeLocation>();
     public DbSet<Booking> Bookings => Set<Booking>();
     public DbSet<CatReview> CatReviews => Set<CatReview>();
-
+    public DbSet<CatPost> CatPosts => Set<CatPost>();
+    public DbSet<CatPostComment> CatPostComments => Set<CatPostComment>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<MenuItem>()

@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/bookings.css" />
+
+    <title>CATS & COFFEE — Бронювання</title>
+
+    <script defer src="/assets/js/nav-cart.js"></script>
+    <script defer src="/assets/js/cart-drawer.js"></script>
+    <script defer src="/assets/js/user-drawer.js"></script>
+    <script defer src="/assets/js/bookings.js"></script>
+</head>
+<body>
+    <header>
+        <img class="logo" src="/assets/img/logo.png" alt="CATS & COFFEE logo" />
+        <nav class="navigation-menu" aria-label="Головна навігація">
+            <ul>
+                <li><a href="/index.html">Головна</a></li>
+                <li><a href="/pages/ourcats.html">Наші котики</a></li>
+                <li><a href="/pages/aboutus.html">Про нас</a></li>
+                <li><a href="/pages/location.html">Локація</a></li>
+                <li><a href="/pages/menu.html">Меню</a></li>
+
+                <li class="nav-cart" id="nav-cart-item" style="display:none">
+                    <a id="nav-cart-link" href="#" aria-label="Кошик" title="Кошик">
+                        <img class="nav-cart-icon" src="/assets/img/Cart.jpg" alt="Кошик" />
+                        <span class="nav-cart-badge" id="nav-cart-badge" style="display:none">0</span>
+                    </a>
+                </li>
+
+                <li class="nav-user" id="nav-user-item" style="display:none">
+                    <a id="nav-user-link" href="#" aria-label="Акаунт" title="Акаунт">
+                        <img class="nav-user-icon" src="../assets/img/human.jpg" alt="Акаунт" />
+                    </a>
+                </li>
+
+                <li id="nav-login-item">
+                    <a id="nav-auth-link" href="/pages/login.html">Вхід</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="bookings-main">
+        <section class="bookings-card">
+            <div class="bookings-head">
+                <h1 class="bookings-title">Бронювання</h1>
+                <p class="bookings-subtitle">Створіть бронювання столика та переглядайте статус.</p>
+                <div class="bookings-actions">
+                    <button class="bookings-clear-btn" id="bookings-clear-btn" type="button">
+                        Очистити завершені / скасовані бронювання
+                    </button>
+                    <div class="bookings-clear-msg" id="bookings-clear-msg" style="display:none"></div>
+                </div>
+            </div>
+
+            <form id="booking-form" class="booking-form">
+                <label>
+                    Локація
+                    <select id="booking-location"></select>
+                </label>
+
+                <label>
+                    Дата та час
+                    <input id="booking-start" type="datetime-local" required />
+                </label>
+
+                <label>
+                    Тривалість (хв)
+                    <input id="booking-duration" type="number" min="30" step="30" value="60" required />
+                </label>
+
+                <label>
+                    Гостей
+                    <input id="booking-guests" type="number" min="1" max="20" value="2" required />
+                </label>
+
+                <label>
+                    Нотатки
+                    <input id="booking-notes" type="text" maxlength="200" />
+                </label>
+
+                <button type="submit">Забронювати</button>
+                <div id="booking-msg" class="booking-msg" style="display:none"></div>
+            </form>
+
+            <div id="bookings-list" class="bookings-list">
+                <div class="bookings-empty">Завантаження...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart drawer (панель справа) -->
+    <div class="cart-drawer-backdrop" id="cart-backdrop" style="display:none"></div>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Кошик" aria-hidden="true">
+        <div class="cart-drawer-header">
+            <h3 class="cart-drawer-title">Кошик</h3>
+            <button class="cart-drawer-close" id="cart-close-btn" type="button" aria-label="Закрити">×</button>
+        </div>
+
+        <div class="cart-drawer-body" id="cart-body">
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Разом:</span>
+                <b id="cart-total">0 ₴</b>
+            </div>
+            <a class="cart-open-page" href="/pages/checkout.html">Зробити замовлення</a>
+        </div>
+    </aside>
+
+    <div class="user-drawer-backdrop" id="user-backdrop" style="display:none"></div>
+
+    <aside class="user-drawer" id="user-drawer" aria-label="Акаунт" aria-hidden="true">
+        <div class="user-drawer-header">
+            <div>
+                <div class="user-drawer-title">Акаунт</div>
+                <div class="user-drawer-sub" id="user-drawer-sub">Ви увійшли</div>
+            </div>
+            <button class="user-drawer-close" id="user-close-btn" type="button" aria-label="Закрити">×</button>
+        </div>
+
+        <div class="user-drawer-body">
+            <a class="user-action" href="/pages/profile.html">Профіль</a>
+            <a class="user-action" href="/pages/orders.html">Мої замовлення</a>
+            <a class="user-action" href="/pages/bookings.html">Мої бронювання</a>
+
+            <button class="user-action user-logout" id="user-logout-btn" type="button">
+                Вийти з акаунта
+            </button>
+        </div>
+    </aside>
+</body>
+</html>

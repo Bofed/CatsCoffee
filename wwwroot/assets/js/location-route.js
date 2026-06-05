@@ -1,8 +1,13 @@
 // Leaflet route modal for Cats & Coffee
 
-// Координати котокафе
-const cafe = { lat: 47.9109144, lon: 33.3923301 };
+// Координати котокафе тепер з БД
+let cafe = null;
 
+async function loadCafe() {
+    const resp = await fetch('/api/cafe-locations/active', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('Не вдалося завантажити координати кафе (HTTP ' + resp.status + ')');
+    cafe = await resp.json(); // { lat, lon, name, address, ... }
+}
 // DOM
 const modal = document.getElementById('routeModal');
 const openBtn = document.getElementById('openRouteModal');
@@ -22,6 +27,7 @@ function setStatus(t) {
 
 function ensureMap() {
     if (map) return;
+    if (!cafe) throw new Error("CafeLocation not loaded");
 
     map = L.map('routeMap', { zoomControl: true }).setView([cafe.lat, cafe.lon], 15);
 
@@ -35,17 +41,25 @@ function ensureMap() {
         .openPopup();
 }
 
-function openModal() {
+async function openModal() {
     document.body.classList.add('modal-open');
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
 
-    ensureMap();
+    try {
+        if (!cafe) {
+            setStatus("Завантажую координати кафе…");
+            await loadCafe();
+        }
 
-    // Leaflet потрібно “пере-рахувати” розміри після показу
-    setTimeout(() => map.invalidateSize(), 60);
+        ensureMap();
+        setStatus("");
+
+        setTimeout(() => map.invalidateSize(), 60);
+    } catch (e) {
+        setStatus("Помилка: " + (e?.message || e));
+    }
 }
-
 function closeModal() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');

@@ -57,6 +57,16 @@ function showCartMsg(text, isError = false) {
     el.style.color = isError ? '#b00020' : '#1b5e20';
 }
 
+async function refreshCartBadgeSafe() {
+    if (typeof updateCartBadge === 'function') {
+        try {
+            await updateCartBadge();
+        } catch (e) {
+            console.error('updateCartBadge failed', e);
+        }
+    }
+}
+
 async function addToCart(menuItemKey, quantity) {
     showCartMsg('');
 
@@ -69,7 +79,6 @@ async function addToCart(menuItemKey, quantity) {
         });
 
         if (res.status === 401) {
-            // не залогинен
             window.location.href = '/pages/login.html';
             return;
         }
@@ -81,6 +90,10 @@ async function addToCart(menuItemKey, quantity) {
         }
 
         showCartMsg('Додано у кошик.');
+
+        // ✅ ОБНОВИТЬ БЕЙДЖ
+        await refreshCartBadgeSafe();
+
     } catch (e) {
         console.error(e);
         showCartMsg('Не вдалося підключитися до сервера.', true);

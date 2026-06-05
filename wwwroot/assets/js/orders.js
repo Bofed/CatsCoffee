@@ -85,5 +85,53 @@ async function loadOrders() {
     `;
     }).join('');
 }
+async function clearCompletedOrders() {
+    const msg = document.getElementById('orders-clear-msg');
+    const btn = document.getElementById('orders-clear-btn');
+
+    const setMsg = (t, isError = false) => {
+        if (!msg) return;
+        msg.textContent = t || '';
+        msg.style.display = t ? 'block' : 'none';
+        msg.style.color = isError ? '#b00020' : '#1b5e20';
+    };
+
+    if (!confirm('Видалити всі виконані/скасовані замовлення?')) return;
+
+    try {
+        btn && (btn.disabled = true);
+        setMsg('Очищення...');
+
+        const res = await fetch('/api/my/orders/completed', {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+
+        if (res.status === 401) {
+            window.location.href = '/pages/login.html';
+            return;
+        }
+
+        if (!res.ok) {
+            const txt = await res.text().catch(() => '');
+            setMsg(txt || ('Помилка. Код: ' + res.status), true);
+            return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        setMsg(`Видалено: ${data.deleted ?? 0}`);
+        await loadOrders(); // перезагрузить список
+    } catch (e) {
+        console.error(e);
+        setMsg('Не вдалося підключитися до сервера.', true);
+    } finally {
+        btn && (btn.disabled = false);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('orders-clear-btn')
+        ?.addEventListener('click', clearCompletedOrders);
+});
 
 document.addEventListener('DOMContentLoaded', loadOrders);

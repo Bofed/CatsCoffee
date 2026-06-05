@@ -152,6 +152,22 @@
     font-weight: 1000;
 }
 
+.orders-clear-btn {
+    margin-top: 15px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.12);
+    background: rgba(255,255,255,0.8);
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.orders-clear-msg {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
 @media (max-width: 560px) {
     .order-top {
         flex-direction: column;
