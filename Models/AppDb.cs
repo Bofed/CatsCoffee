@@ -14,7 +14,7 @@ public class AppDb : DbContext
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Cat> Cats => Set<Cat>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
-
+    public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
     public DbSet<CatCharacteristics> CatCharacteristics => Set<CatCharacteristics>();
     public DbSet<UserPreferences> UserPreferences => Set<UserPreferences>();
     public DbSet<CafeLocation> CafeLocations => Set<CafeLocation>();
@@ -124,5 +124,18 @@ public class AppDb : DbContext
             .HasIndex(x => x.Email)
             .IsUnique()
             .HasFilter("[Email] IS NOT NULL");
+
+        modelBuilder.Entity<PasswordResetToken>()
+            .HasOne(x => x.User)
+            .WithMany(u => u.PasswordResetTokens)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PasswordResetToken>()
+            .HasIndex(x => x.TokenHash)
+            .IsUnique();
+
+        modelBuilder.Entity<PasswordResetToken>()
+            .HasIndex(x => new { x.UserId, x.IsUsed, x.ExpiresAtUtc });
     }
 }

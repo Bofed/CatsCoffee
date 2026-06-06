@@ -33,6 +33,9 @@ namespace CatsCoffee.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Login")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -45,6 +48,10 @@ namespace CatsCoffee.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasFilter("[Email] IS NOT NULL");
 
                     b.HasIndex("Login")
                         .IsUnique();
@@ -474,6 +481,43 @@ namespace CatsCoffee.Migrations
                     b.ToTable("OrderItems");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.PasswordResetToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("UsedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId", "IsUsed", "ExpiresAtUtc");
+
+                    b.ToTable("PasswordResetTokens");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.UserPreferences", b =>
                 {
                     b.Property<int>("UserId")
@@ -671,6 +715,17 @@ namespace CatsCoffee.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.PasswordResetToken", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithMany("PasswordResetTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.UserPreferences", b =>
                 {
                     b.HasOne("CatsCoffee.Models.AppUser", "User")
@@ -704,6 +759,8 @@ namespace CatsCoffee.Migrations
                     b.Navigation("CatReviews");
 
                     b.Navigation("Orders");
+
+                    b.Navigation("PasswordResetTokens");
 
                     b.Navigation("Preferences");
 

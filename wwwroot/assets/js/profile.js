@@ -154,12 +154,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     setText('profile-login', me.login || '—');
-
+    setText('profile-email', me.email || '—');
     // load profile
     try {
         const res = await fetch('/api/profile', { credentials: 'include' });
         if (res.ok) {
             const p = await res.json();
+            document.getElementById('email').value = p.email || '';
             document.getElementById('firstName').value = p.firstName || '';
             document.getElementById('lastName').value = p.lastName || '';
             document.getElementById('birthDate').value = toDateInputValue(p.birthDate);
@@ -180,6 +181,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         setText('profile-error', '');
         setText('profile-success', '');
 
+        const email = document.getElementById('email').value.trim();
         const firstName = document.getElementById('firstName').value.trim();
         const lastName = document.getElementById('lastName').value.trim();
         const birthDateStr = document.getElementById('birthDate').value; // yyyy-mm-dd or ''
@@ -194,6 +196,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({
+                    email: email || null,
                     firstName: firstName || null,
                     lastName: lastName || null,
                     birthDate,

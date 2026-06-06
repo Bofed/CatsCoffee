@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -96,25 +98,33 @@ app.MapGet("/api/menu", async (AppDb db) =>
 
     return Results.Ok(items);
 });
-
 app.MapPost("/api/auth/register", async (CatsCoffee.Dtos.RegisterRequest req, AppDb db) =>
 {
     var login = (req.Login ?? "").Trim();
+    var email = (req.Email ?? "").Trim().ToLowerInvariant();
     var password = req.Password ?? "";
 
     if (login.Length < 3)
         return Results.BadRequest("Логін має містити щонайменше 3 символи.");
 
+    if (string.IsNullOrWhiteSpace(email) || !email.Contains("@") || !email.Contains("."))
+        return Results.BadRequest("Введіть коректну email-адресу.");
+
     if (password.Length < 6)
         return Results.BadRequest("Пароль має містити щонайменше 6 символів.");
 
-    var exists = await db.Users.AnyAsync(u => u.Login == login);
-    if (exists)
-        return Results.Conflict("Такий логін вже зайнятий.");
+    var loginExists = await db.Users.AnyAsync(u => u.Login == login);
+    if (loginExists)
+        return Results.Conflict("login");
+
+    var emailExists = await db.Users.AnyAsync(u => u.Email == email);
+    if (emailExists)
+        return Results.Conflict("email");
 
     var user = new AppUser
     {
         Login = login,
+        Email = email,
         Role = UserRole.Customer,
         CreatedAtUtc = DateTime.UtcNow
     };
@@ -128,7 +138,13 @@ app.MapPost("/api/auth/register", async (CatsCoffee.Dtos.RegisterRequest req, Ap
     db.UserProfiles.Add(new UserProfile { UserId = user.Id });
     await db.SaveChangesAsync();
 
-    return Results.Ok(new { id = user.Id, login = user.Login, role = user.Role.ToString() });
+    return Results.Ok(new
+    {
+        id = user.Id,
+        login = user.Login,
+        email = user.Email,
+        role = user.Role.ToString()
+    });
 });
 
 app.MapPost("/api/auth/login", async (CatsCoffee.Dtos.LoginRequest req, AppDb db, HttpContext http) =>
@@ -189,15 +205,29 @@ app.MapGet("/api/profile", async (AppDb db, ClaimsPrincipal user) =>
     if (!int.TryParse(userIdStr, out var userId))
         return Results.Unauthorized();
 
+    var appUser = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+    if (appUser is null)
+        return Results.Unauthorized();
+
     var profile = await db.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
 
-    // якщо профілю ще немає 
     if (profile is null)
-        return Results.Ok(new CatsCoffee.Dtos.ProfileDto(null, null, null, null));
+        return Results.Ok(new CatsCoffee.Dtos.ProfileDto(
+            appUser.Email,
+            null,
+            null,
+            null,
+            null
+        ));
 
-    return Results.Ok(new CatsCoffee.Dtos.ProfileDto(profile.FirstName, profile.LastName, profile.BirthDate, profile.Address));
+    return Results.Ok(new CatsCoffee.Dtos.ProfileDto(
+        appUser.Email,
+        profile.FirstName,
+        profile.LastName,
+        profile.BirthDate,
+        profile.Address
+    ));
 });
-
 app.MapPut("/api/profile", async (CatsCoffee.Dtos.ProfileDto dto, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
@@ -206,6 +236,22 @@ app.MapPut("/api/profile", async (CatsCoffee.Dtos.ProfileDto dto, AppDb db, Clai
     var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
     if (!int.TryParse(userIdStr, out var userId))
         return Results.Unauthorized();
+
+    var appUser = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+    if (appUser is null)
+        return Results.Unauthorized();
+
+    var email = (dto.Email ?? "").Trim().ToLowerInvariant();
+
+    if (string.IsNullOrWhiteSpace(email) || !email.Contains("@") || !email.Contains("."))
+        return Results.BadRequest("Введіть коректну email-адресу.");
+
+    if (email.Length > 200)
+        return Results.BadRequest("Email занадто довгий.");
+
+    var emailExists = await db.Users.AnyAsync(u => u.Email == email && u.Id != userId);
+    if (emailExists)
+        return Results.Conflict("Така пошта вже використовується.");
 
     var profile = await db.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
 
@@ -218,6 +264,8 @@ app.MapPut("/api/profile", async (CatsCoffee.Dtos.ProfileDto dto, AppDb db, Clai
     if (dto.FirstName?.Length > 100) return Results.BadRequest("Ім'я занадто довге.");
     if (dto.LastName?.Length > 100) return Results.BadRequest("Прізвище занадто довге.");
     if (dto.Address?.Length > 300) return Results.BadRequest("Адреса занадто довга.");
+
+    appUser.Email = email;
 
     profile.FirstName = string.IsNullOrWhiteSpace(dto.FirstName) ? null : dto.FirstName.Trim();
     profile.LastName = string.IsNullOrWhiteSpace(dto.LastName) ? null : dto.LastName.Trim();
@@ -926,6 +974,139 @@ app.MapDelete("/api/cat-post-comments/{commentId:int}", async (
 
     return Results.Ok();
 });
+app.MapPost("/api/auth/forgot-password", async (
+    CatsCoffee.Dtos.ForgotPasswordRequest req,
+    AppDb db,
+    IConfiguration config) =>
+{
+    var email = (req.Email ?? "").Trim().ToLowerInvariant();
+
+    if (string.IsNullOrWhiteSpace(email) || !email.Contains("@") || !email.Contains("."))
+        return Results.BadRequest("Введіть коректну email-адресу.");
+
+    var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+
+    // Не кажем, существует email или нет
+    if (user is null)
+        return Results.Ok();
+
+    var code = RandomNumberGenerator.GetInt32(100000, 999999).ToString();
+    var codeHash = HashToken(code);
+
+    var oldTokens = await db.PasswordResetTokens
+        .Where(t => t.UserId == user.Id && !t.IsUsed)
+        .ToListAsync();
+
+    foreach (var t in oldTokens)
+    {
+        t.IsUsed = true;
+        t.UsedAtUtc = DateTime.UtcNow;
+    }
+
+    db.PasswordResetTokens.Add(new PasswordResetToken
+    {
+        UserId = user.Id,
+        TokenHash = codeHash,
+        CreatedAtUtc = DateTime.UtcNow,
+        ExpiresAtUtc = DateTime.UtcNow.AddMinutes(10),
+        IsUsed = false
+    });
+
+    await db.SaveChangesAsync();
+
+    try
+    {
+        await SendPasswordResetEmailAsync(config, email, code);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(ex);
+        return Results.Problem(ex.Message);
+    }
+
+    return Results.Ok();
+});
+
+app.MapPost("/api/auth/reset-password", async (
+    CatsCoffee.Dtos.ResetPasswordRequest req,
+    AppDb db) =>
+{
+    var email = (req.Email ?? "").Trim().ToLowerInvariant();
+    var code = (req.Code ?? "").Trim();
+    var newPassword = req.NewPassword ?? "";
+
+    if (newPassword.Length < 6)
+        return Results.BadRequest("Пароль має містити щонайменше 6 символів.");
+
+    var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+    if (user is null)
+        return Results.BadRequest("Невірний код або email.");
+
+    var codeHash = HashToken(code);
+
+    var token = await db.PasswordResetTokens
+        .Where(t =>
+            t.UserId == user.Id &&
+            t.TokenHash == codeHash &&
+            !t.IsUsed &&
+            t.ExpiresAtUtc > DateTime.UtcNow)
+        .OrderByDescending(t => t.CreatedAtUtc)
+        .FirstOrDefaultAsync();
+
+    if (token is null)
+        return Results.BadRequest("Невірний або прострочений код.");
+
+    var hasher = new PasswordHasher<AppUser>();
+    user.PasswordHash = hasher.HashPassword(user, newPassword);
+
+    token.IsUsed = true;
+    token.UsedAtUtc = DateTime.UtcNow;
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok();
+});
+
+static async Task SendPasswordResetEmailAsync(IConfiguration config, string toEmail, string code)
+{
+    var host = config["Smtp:Host"];
+    var port = int.Parse(config["Smtp:Port"] ?? "587");
+    var user = config["Smtp:User"];
+    var pass = config["Smtp:Password"];
+    var from = config["Smtp:From"] ?? user;
+
+    using var client = new System.Net.Mail.SmtpClient(host, port)
+    {
+        EnableSsl = true,
+        Credentials = new System.Net.NetworkCredential(user, pass)
+    };
+
+    using var message = new System.Net.Mail.MailMessage
+    {
+        From = new System.Net.Mail.MailAddress(from!, "Cats & Coffee"),
+        Subject = "Код відновлення паролю — Cats & Coffee",
+        Body = $"""
+        Ваш код для відновлення паролю:
+
+        {code}
+
+        Код дійсний 10 хвилин.
+
+        Якщо ви не запитували відновлення паролю, просто проігноруйте цей лист.
+        """,
+        IsBodyHtml = false
+    };
+
+    message.To.Add(toEmail);
+
+    await client.SendMailAsync(message);
+}
+
+static string HashToken(string token)
+{
+    var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(token));
+    return Convert.ToHexString(bytes);
+}
 
 app.Run();
 

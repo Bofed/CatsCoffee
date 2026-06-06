@@ -5,9 +5,14 @@ function setText(id, text) {
 
 function clearErrors() {
     setText('login-error', '');
+    setText('email-error', '');
     setText('password-error', '');
     setText('password2-error', '');
     setText('form-error', '');
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearErrors();
 
         const login = document.getElementById('login')?.value?.trim() || '';
+        const email = document.getElementById('email')?.value?.trim() || '';
         const password = document.getElementById('password')?.value || '';
         const password2 = document.getElementById('password2')?.value || '';
 
@@ -26,6 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (login.length < 3) {
             setText('login-error', 'Логін має містити щонайменше 3 символи.');
+            ok = false;
+        }
+
+        if (!isValidEmail(email)) {
+            setText('email-error', 'Введіть коректну email-адресу.');
             ok = false;
         }
 
@@ -45,11 +56,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch('/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ login, password })
+                body: JSON.stringify({ login, email, password })
             });
 
             if (res.status === 409) {
-                setText('form-error', 'Такий логін вже зайнятий. Оберіть інший.');
+                const txt = await res.text().catch(() => '');
+
+                if (txt.toLowerCase().includes('email')) {
+                    setText('email-error', 'Така пошта вже використовується.');
+                } else {
+                    setText('login-error', 'Такий логін вже зайнятий.');
+                }
+
                 return;
             }
 
@@ -62,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = 'login.html';
         } catch (err) {
             console.error(err);
-            setText('form-error', 'Не вдалося підключ  тися до сервера. Спробуйте пізніше.');
+            setText('form-error', 'Не вдалося підключитися до сервера. Спробуйте пізніше.');
         }
     });
 });
