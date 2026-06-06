@@ -185,11 +185,11 @@ header nav li:hover {
     background: #2b1c16;
     border-radius: 24px;
     padding: 22px 24px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    max-width: 100%; 
+    max-width: 100%;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 /* Левая часть – фото */
 .cat-passport-photo img {
@@ -245,7 +245,7 @@ header nav li:hover {
     color: #ffe600;
     border: 2px solid #ffe600;
     border-radius: 6px;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
     padding: 12px 26px;
     cursor: pointer;
@@ -766,6 +766,284 @@ img.donate-qr {
             flex-shrink: 1; 
         }
 
+.cat-passport-without-buttons {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.cat-modal-actions {
+    width: 100%;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.cat-modal-btn-main,
+.cat-modal-btn-discuss {
+    width: 260px;
+    min-height: 60px;
+    background: transparent;
+    border: 2px solid #ff9f43;
+    border-radius: 10px;
+    color: #ffb347;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s ease;
+}
+
+    .cat-modal-btn-main:hover,
+    .cat-modal-btn-discuss:hover {
+        background: #ff9f43;
+        color: #2b1710;
+        transform: translateY(-2px);
+        box-shadow: 0 0 18px rgba(255, 159, 67, .35);
+    }
+
+    .cat-modal-btn-main:active,
+    .cat-modal-btn-discuss:active {
+        transform: translateY(0);
+    }
+
+.cat-discuss,
+.cat-thread {
+    width: 100%;
+    background: #2b1c16;
+    border-radius: 22px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.cat-discuss-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.cat-discuss-title {
+    color: #ffb347;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.cat-discuss-back,
+.cat-thread-back {
+    background: transparent;
+    border: 2px solid #ff9f43;
+    border-radius: 999px;
+    color: #ffb347;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cat-discuss-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.cat-discuss-new,
+.cat-discuss-submit,
+.cat-discuss-cancel,
+.cat-comment-row button {
+    background: transparent;
+    border: 2px solid #ff9f43;
+    border-radius: 10px;
+    color: #ffb347;
+    padding: 12px 22px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .cat-discuss-new:hover,
+    .cat-discuss-submit:hover,
+    .cat-discuss-cancel:hover,
+    .cat-comment-row button:hover,
+    .cat-discuss-back:hover,
+    .cat-thread-back:hover {
+        background: #ff9f43;
+        color: #2b1710;
+        transform: translateY(-2px);
+    }
+
+.cat-discuss-form,
+.cat-comment-form {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+    .cat-discuss-input,
+    .cat-discuss-textarea,
+    .cat-comment-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #1f130f;
+        border: 2px solid rgba(255, 159, 67, .55);
+        border-radius: 12px;
+        color: #fff;
+        padding: 12px 14px;
+        font-size: 16px;
+        outline: none;
+        resize: vertical;
+    }
+
+    .cat-discuss-textarea,
+    .cat-comment-form textarea {
+        min-height: 110px;
+    }
+
+        .cat-discuss-input:focus,
+        .cat-discuss-textarea:focus,
+        .cat-comment-form textarea:focus {
+            border-color: #ffb347;
+            box-shadow: 0 0 0 3px rgba(255, 179, 71, .18);
+        }
+
+.cat-discuss-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+.cat-discuss-back {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: transparent;
+    border: 2px solid #ff9f43;
+    border-radius: 999px;
+    color: #ffb347;
+    padding: 8px 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cat-discuss-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.cat-discuss-title {
+    color: #ffb347;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.cat-discuss-subtitle {
+    margin-top: 8px;
+    color: rgba(255,255,255,.82);
+    font-size: 17px;
+}
+
+.cat-discuss-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.cat-discuss-new {
+    min-width: 250px;
+    padding: 12px 22px;
+}
+
+.cat-discuss-form-row,
+.cat-comment-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cat-posts {
+    display: grid;
+    gap: 12px;
+}
+
+.cat-post-card {
+    width: 100%;
+    text-align: left;
+    background: #1f130f;
+    border: 2px solid rgba(255, 159, 67, .45);
+    border-radius: 14px;
+    padding: 16px;
+    color: #fff;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .cat-post-card:hover {
+        border-color: #ffb347;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+
+.cat-post-card-title {
+    color: #ffb347;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.cat-post-card-meta,
+.cat-thread-meta,
+.cat-comment-meta {
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+}
+
+.cat-posts-empty {
+    text-align: center;
+    color: #ffb347;
+    background: #1f130f;
+    border: 2px dashed rgba(255, 159, 67, .5);
+    border-radius: 14px;
+    padding: 18px;
+    font-weight: 700;
+}
+
+.cat-thread-post,
+.cat-comment {
+    background: #1f130f;
+    border: 1px solid rgba(255, 159, 67, .35);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.cat-thread-text,
+.cat-comment-text {
+    margin-top: 8px;
+    line-height: 1.45;
+    color: #fff;
+}
+
+.cat-thread-comments {
+    margin-top: 18px;
+}
+
+.cat-modal-content {
+    max-width: 500px;
+}
 /* Мобилки/планшеты */
 @media (max-width: 1024px) {
     .cat-modal-content {
@@ -775,10 +1053,8 @@ img.donate-qr {
     }
 
     .cat-passport {
+        display: flex;
         flex-direction: column;
-        align-items: center;
-        padding: 16px;
-        gap: 14px;
     }
 
     .cat-passport-photo img {

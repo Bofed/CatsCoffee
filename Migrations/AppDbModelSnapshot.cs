@@ -254,6 +254,88 @@ namespace CatsCoffee.Migrations
                     b.ToTable("CatCharacteristics");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.CatPost", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CatId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CatId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("CatPosts");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatPostComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("CatPostComments");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.CatReview", b =>
                 {
                     b.Property<int>("Id")
@@ -502,6 +584,44 @@ namespace CatsCoffee.Migrations
                     b.Navigation("Cat");
                 });
 
+            modelBuilder.Entity("CatsCoffee.Models.CatPost", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.Cat", "Cat")
+                        .WithMany()
+                        .HasForeignKey("CatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cat");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatPostComment", b =>
+                {
+                    b.HasOne("CatsCoffee.Models.CatPost", "Post")
+                        .WithMany("Comments")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CatsCoffee.Models.AppUser", "User")
+                        .WithMany("CatPostComments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CatsCoffee.Models.CatReview", b =>
                 {
                     b.HasOne("CatsCoffee.Models.Cat", "Cat")
@@ -579,6 +699,8 @@ namespace CatsCoffee.Migrations
 
                     b.Navigation("Cart");
 
+                    b.Navigation("CatPostComments");
+
                     b.Navigation("CatReviews");
 
                     b.Navigation("Orders");
@@ -598,6 +720,11 @@ namespace CatsCoffee.Migrations
                     b.Navigation("Characteristics");
 
                     b.Navigation("Reviews");
+                });
+
+            modelBuilder.Entity("CatsCoffee.Models.CatPost", b =>
+                {
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("CatsCoffee.Models.Order", b =>

@@ -14,6 +14,8 @@ public class AppUser
     public List<Booking> Bookings { get; set; } = [];   
     public List<CatReview> CatReviews { get; set; } = [];
 
+    public List<CatPostComment> CatPostComments { get; set; } = [];
+
     public Cart? Cart { get; set; }
     public List<Order> Orders { get; set; } = [];
 }

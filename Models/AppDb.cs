@@ -107,5 +107,17 @@ public class AppDb : DbContext
         modelBuilder.Entity<CatReview>()
             .HasIndex(r => new { r.UserId, r.CatId })
             .IsUnique();
+
+        modelBuilder.Entity<CatPostComment>()
+            .HasOne(c => c.User)
+            .WithMany(u => u.CatPostComments)
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<CatPostComment>()
+            .HasOne(c => c.Post)
+            .WithMany(p => p.Comments)
+            .HasForeignKey(c => c.PostId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

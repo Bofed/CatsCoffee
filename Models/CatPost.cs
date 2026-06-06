@@ -18,4 +18,6 @@ public class CatPost
 
     public bool IsDeleted { get; set; }
     public DateTime? DeletedAtUtc { get; set; }
+
+    public List<CatPostComment> Comments { get; set; } = [];
 }
