@@ -215,17 +215,25 @@
 
         const postsHtml = (posts?.length)
             ? posts.map(p => `
-          <button type="button" class="cat-post-card" data-post-id="${esc(p.id)}">
-            <div class="cat-post-card-title">${esc(p.title)}</div>
-            <div class="cat-post-card-meta">
-              <span>${esc(p.authorLogin || 'user')}</span>
-              <span>·</span>
-              <span>${esc(fmtUk(p.createdAtUtc))}</span>
-              <span>·</span>
-              <span>${esc(p.commentsCount ?? 0)} ком.</span>
-            </div>
-          </button>
-        `).join('')
+      <div class="cat-post-card">
+        <button type="button" class="cat-post-open" data-post-id="${esc(p.id)}">
+          <div class="cat-post-card-title">${esc(p.title)}</div>
+          <div class="cat-post-card-meta">
+            <span>${esc(p.authorLogin || 'user')}</span>
+            <span>·</span>
+            <span>${esc(fmtUk(p.createdAtUtc))}</span>
+            <span>·</span>
+            <span>${esc(p.commentsCount ?? 0)} ком.</span>
+          </div>
+        </button>
+
+        <button type="button"
+                class="cat-post-delete"
+                data-post-delete="${esc(p.id)}">
+          ✕
+        </button>
+      </div>
+    `).join('')
             : `<div class="cat-posts-empty">Поки що немає тем. Створи першу!</div>`;
 
         return `
@@ -265,11 +273,22 @@
     function renderDiscussThread(post, comments) {
         const commentsHtml = (comments?.length)
             ? comments.map(c => `
-          <div class="cat-comment">
-            <div class="cat-comment-meta">${esc(c.authorLogin || 'user')} · ${esc(fmtUk(c.createdAtUtc))}</div>
-            <div class="cat-comment-text">${esc(c.text || '')}</div>
+      <div class="cat-comment">
+        <div class="cat-comment-header">
+          <div class="cat-comment-meta">
+            ${esc(c.authorLogin || 'user')} · ${esc(fmtUk(c.createdAtUtc))}
           </div>
-        `).join('')
+
+          <button type="button"
+                  class="cat-comment-delete"
+                  data-comment-delete="${esc(c.id)}">
+            ✕
+          </button>
+        </div>
+
+        <div class="cat-comment-text">${esc(c.text || '')}</div>
+      </div>
+    `).join('')
             : `<div class="cat-posts-empty">Коментарів ще немає.</div>`;
 
         return `
@@ -451,16 +470,83 @@
                 return;
             }
 
-            // Open thread by clicking a post card
-            const postCard = target?.closest?.('.cat-post-card');
-            if (postCard) {
-                const pid = postCard.dataset.postId;
+            // Delete post
+            const deletePostBtn = target?.closest?.('.cat-post-delete');
+            if (deletePostBtn) {
+                const postId = deletePostBtn.dataset.postDelete;
+                if (!postId) return;
+
+                if (!confirm('Видалити цю тему?')) return;
+
+                try {
+                    const r = await apiDeletePost(postId);
+
+                    if (r.unauthorized) {
+                        window.location.href = '/pages/login.html';
+                        return;
+                    }
+
+                    if (r.forbidden) {
+                        alert('У вас немає прав видаляти цю тему.');
+                        return;
+                    }
+
+                    if (lastCatKey) {
+                        await openDiscuss(lastCatKey);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert(err?.message || 'Помилка видалення теми.');
+                }
+
+                return;
+            }
+
+            // Delete comment
+            const deleteCommentBtn = target?.closest?.('.cat-comment-delete');
+            if (deleteCommentBtn) {
+                const commentId = deleteCommentBtn.dataset.commentDelete;
+                if (!commentId) return;
+
+                if (!confirm('Видалити цей коментар?')) return;
+
+                const thread = modalInner.querySelector('.cat-thread');
+                const postId = thread?.dataset?.postId;
+
+                try {
+                    const r = await apiDeleteComment(commentId);
+
+                    if (r.unauthorized) {
+                        window.location.href = '/pages/login.html';
+                        return;
+                    }
+
+                    if (r.forbidden) {
+                        alert('У вас немає прав видаляти цей коментар.');
+                        return;
+                    }
+
+                    if (postId) {
+                        await openThread(postId);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert(err?.message || 'Помилка видалення коментаря.');
+                }
+
+                return;
+            }
+
+            // Open thread
+            const postOpen = target?.closest?.('.cat-post-open');
+            if (postOpen) {
+                const pid = postOpen.dataset.postId;
                 if (pid) await openThread(pid);
                 return;
             }
         });
 
-        // Submit delegation (create topic / add comment)
+        // Submit delegation
         modalInner.addEventListener('submit', async (e) => {
             const form = e.target;
             if (!(form instanceof HTMLFormElement)) return;
@@ -482,15 +568,18 @@
                 try {
                     setInlineMsg(form, 'Публікація...');
                     const r = await apiCreateCatPost(lastCatKey, title, text);
+
                     if (r.unauthorized) {
                         window.location.href = '/pages/login.html';
                         return;
                     }
+
                     await openDiscuss(lastCatKey);
                 } catch (err) {
                     console.error(err);
                     setInlineMsg(form, err?.message || 'Помилка.', true);
                 }
+
                 return;
             }
 
@@ -500,6 +589,7 @@
 
                 const thread = modalInner.querySelector('.cat-thread');
                 const postId = thread?.dataset?.postId;
+
                 if (!postId) {
                     setInlineMsg(form, 'Не знайдено тему.', true);
                     return;
@@ -516,15 +606,18 @@
                 try {
                     setInlineMsg(form, 'Надсилання...');
                     const r = await apiAddComment(postId, text);
+
                     if (r.unauthorized) {
                         window.location.href = '/pages/login.html';
                         return;
                     }
+
                     await openThread(postId);
                 } catch (err) {
                     console.error(err);
                     setInlineMsg(form, err?.message || 'Помилка.', true);
                 }
+
                 return;
             }
         });
@@ -535,6 +628,34 @@
     // -------------------------
     function showLoadError(err) {
         console.error(err);
+    }
+
+    async function apiDeletePost(postId) {
+        const res = await fetch(`/api/cat-posts/${encodeURIComponent(postId)}`, {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+
+        if (res.status === 401) return { unauthorized: true };
+        if (res.status === 403) return { forbidden: true };
+
+        if (!res.ok) throw new Error('Delete post failed: ' + res.status);
+
+        return { ok: true };
+    }
+
+    async function apiDeleteComment(commentId) {
+        const res = await fetch(`/api/cat-post-comments/${encodeURIComponent(commentId)}`, {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+
+        if (res.status === 401) return { unauthorized: true };
+        if (res.status === 403) return { forbidden: true };
+
+        if (!res.ok) throw new Error('Delete comment failed: ' + res.status);
+
+        return { ok: true };
     }
 
     document.addEventListener('DOMContentLoaded', async () => {

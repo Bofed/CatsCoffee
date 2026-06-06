@@ -168,8 +168,13 @@ header nav li:hover {
     color: #b44b00;
     text-decoration: underline;
 }
+.login-forgot {
+    text-align: center;
+    margin-top: 0px;
+    font-size: 14px;
+}
 
-
+    
 
 /*регистр. ошибк*/
 

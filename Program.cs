@@ -845,5 +845,87 @@ app.MapPost("/api/cat-posts/{postId:int}/comments", async (int postId, CatsCoffe
     return Results.Ok(new { id = c.Id });
 });
 
+app.MapDelete("/api/cat-posts/{postId:int}", async (
+    int postId,
+    AppDb db,
+    ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var currentUser = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    var post = await db.CatPosts.FirstOrDefaultAsync(p => p.Id == postId && !p.IsDeleted);
+    if (post is null)
+        return Results.NotFound();
+
+    var canDelete = post.UserId == userId
+                    || currentUser.Role == UserRole.Employee
+                    || currentUser.Role == UserRole.Admin;
+
+    if (!canDelete)
+        return Results.Forbid();
+
+    post.IsDeleted = true;
+    post.DeletedAtUtc = DateTime.UtcNow;
+
+    var comments = await db.CatPostComments
+        .Where(c => c.PostId == postId && !c.IsDeleted)
+        .ToListAsync();
+
+    foreach (var comment in comments)
+    {
+        comment.IsDeleted = true;
+        comment.DeletedAtUtc = DateTime.UtcNow;
+    }
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok();
+});
+
+app.MapDelete("/api/cat-post-comments/{commentId:int}", async (
+    int commentId,
+    AppDb db,
+    ClaimsPrincipal user) =>
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return Results.Unauthorized();
+
+    var currentUser = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    var comment = await db.CatPostComments
+        .FirstOrDefaultAsync(c => c.Id == commentId && !c.IsDeleted);
+
+    if (comment is null)
+        return Results.NotFound();
+
+    var canDelete = comment.UserId == userId
+                    || currentUser.Role == UserRole.Employee
+                    || currentUser.Role == UserRole.Admin;
+
+    if (!canDelete)
+        return Results.Forbid();
+
+    comment.IsDeleted = true;
+    comment.DeletedAtUtc = DateTime.UtcNow;
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok();
+});
+
 app.Run();
 

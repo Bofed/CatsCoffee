@@ -1044,6 +1044,64 @@ img.donate-qr {
 .cat-modal-content {
     max-width: 500px;
 }
+
+.cat-post-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1f130f;
+    border: 2px solid rgba(255, 159, 67, .45);
+    border-radius: 18px;
+    padding: 16px 18px;
+    transition: .2s ease;
+}
+
+    .cat-post-card:hover {
+        border-color: #ffb347;
+        box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    }
+
+.cat-post-open {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+.cat-post-card-title {
+    color: #ffb347;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.cat-post-card-meta {
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+}
+
+.cat-post-delete {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,100,100,.4);
+    background: rgba(255,80,80,.08);
+    color: #ff7b7b;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .cat-post-delete:hover {
+        background: #ff5b45;
+        color: white;
+        transform: scale(1.08);
+    }
 /* Мобилки/планшеты */
 @media (max-width: 1024px) {
     .cat-modal-content {
