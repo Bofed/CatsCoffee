@@ -14,10 +14,16 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.*" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.26.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="MLModels\clip-vit-base-patch32\" />
     <Folder Include="wwwroot\assets\img\meme-cats\" />
   </ItemGroup>
-
+	
+	<ItemGroup>
+		<None Include="MLModels\clip-vit-base-patch32\model.onnx" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

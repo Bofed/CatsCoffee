@@ -53,10 +53,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const cat = await res.json();
 
             result.innerHTML = `
-            <h2>Ви схожі на: ${cat.name}</h2>
-            <img src="${cat.imagePath}" alt="${cat.name}">
-            <p>${cat.description}</p>
-        `;
+                <h2>Ви схожі на: ${cat.name}</h2>
+                <p>Схожість: ${cat.similarity}%</p>
+                <img src="${cat.imagePath}" alt="${cat.name}">
+                <p>${cat.description}</p>
+            `;
         } catch (err) {
             console.error(err);
             result.textContent = 'Помилка підключення до сервера.';

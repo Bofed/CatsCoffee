@@ -1,4 +1,5 @@
 ﻿using CatsCoffee.Models;
+using CatsCoffee.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -46,6 +47,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddSingleton<ClipService>();
 
 var app = builder.Build();
 
@@ -1123,34 +1126,86 @@ app.MapGet("/api/meme-cats", async (AppDb db) =>
     return Results.Ok(cats);
 });
 
-app.MapPost("/api/meme-cats/match", async (HttpRequest request, AppDb db) =>
+app.MapPost("/api/meme-cats/match", async (
+    HttpRequest request,
+    IWebHostEnvironment env,
+    AppDb db,
+    ClipService clip) =>
 {
     var form = await request.ReadFormAsync();
     var file = form.Files.GetFile("photo");
 
     if (file is null || file.Length == 0)
-        return Results.BadRequest("Фото не завантажено.");
+        return Results.BadRequest("Фото не знайдено.");
 
-    if (!file.ContentType.StartsWith("image/"))
-        return Results.BadRequest("Можна завантажувати тільки зображення.");
+    await using var userStream = file.OpenReadStream();
+    var userEmbedding = clip.GetImageEmbedding(userStream);
 
-    var cats = await db.MemeCats
-        .Select(c => new
-        {
-            c.Id,
-            c.Name,
-            c.ImagePath,
-            c.Description
-        })
-        .ToListAsync();
+    var cats = await db.MemeCats.ToListAsync();
 
     if (cats.Count == 0)
         return Results.NotFound("Мемних котиків ще немає.");
 
-    // Поки що рандом. Потім тут буде CLIP/ONNX.
-    var random = cats[Random.Shared.Next(cats.Count)];
+    MemeCat? bestCat = null;
+    float bestScore = -1;
 
-    return Results.Ok(random);
+    foreach (var cat in cats)
+    {
+        var relativePath = cat.ImagePath.TrimStart('/').Replace("/", Path.DirectorySeparatorChar.ToString());
+
+        var fullPath = Path.Combine(env.WebRootPath, relativePath);
+
+        if (!File.Exists(fullPath))
+            continue;
+
+        await using var catStream = File.OpenRead(fullPath);
+        var catEmbedding = clip.GetImageEmbedding(catStream);
+
+        var score = ClipService.CosineSimilarity(userEmbedding, catEmbedding);
+
+        if (score > bestScore)
+        {
+            bestScore = score;
+            bestCat = cat;
+        }
+    }
+
+    if (bestCat is null)
+        return Results.NotFound("Не вдалося знайти зображення котиків.");
+
+    return Results.Ok(new
+    {
+        id = bestCat.Id,
+        name = bestCat.Name,
+        imagePath = bestCat.ImagePath,
+        description = bestCat.Description,
+        similarity = Math.Round(bestScore * 100, 1)
+    });
+});
+
+app.MapGet("/api/clip-test", (ClipService clip) =>
+{
+    return Results.Ok(clip.Test());
+});
+
+app.MapPost("/api/clip-image-test", async (
+    HttpRequest request,
+    ClipService clip) =>
+{
+    var form = await request.ReadFormAsync();
+    var file = form.Files.GetFile("photo");
+
+    if (file is null || file.Length == 0)
+        return Results.BadRequest("Фото не знайдено.");
+
+    await using var stream = file.OpenReadStream();
+    var embedding = clip.GetImageEmbedding(stream);
+
+    return Results.Ok(new
+    {
+        length = embedding.Length,
+        firstValues = embedding.Take(5)
+    });
 });
 
 app.Run();
