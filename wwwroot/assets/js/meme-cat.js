@@ -23,23 +23,46 @@ document.addEventListener('DOMContentLoaded', async () => {
         result.innerHTML = '';
     });
 
-    btn.addEventListener('click', () => {
-        if (!input.files?.[0]) {
+    btn.addEventListener('click', async () => {
+        const file = input.files?.[0];
+
+        if (!file) {
             result.textContent = 'Спочатку завантажте фото.';
             return;
         }
 
-        if (!memeCats.length) {
-            result.textContent = 'Котики не завантажені.';
-            return;
-        }
+        const formData = new FormData();
+        formData.append('photo', file);
 
-        const cat = memeCats[Math.floor(Math.random() * memeCats.length)];
+        try {
+            btn.disabled = true;
+            btn.textContent = 'Пошук котика...';
+            result.textContent = '';
 
-        result.innerHTML = `
+            const res = await fetch('/api/meme-cats/match', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!res.ok) {
+                const txt = await res.text().catch(() => '');
+                result.textContent = txt || 'Не вдалося знайти котика.';
+                return;
+            }
+
+            const cat = await res.json();
+
+            result.innerHTML = `
             <h2>Ви схожі на: ${cat.name}</h2>
             <img src="${cat.imagePath}" alt="${cat.name}">
             <p>${cat.description}</p>
         `;
+        } catch (err) {
+            console.error(err);
+            result.textContent = 'Помилка підключення до сервера.';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Знайти котика';
+        }
     });
 });

@@ -1123,5 +1123,35 @@ app.MapGet("/api/meme-cats", async (AppDb db) =>
     return Results.Ok(cats);
 });
 
+app.MapPost("/api/meme-cats/match", async (HttpRequest request, AppDb db) =>
+{
+    var form = await request.ReadFormAsync();
+    var file = form.Files.GetFile("photo");
+
+    if (file is null || file.Length == 0)
+        return Results.BadRequest("Фото не завантажено.");
+
+    if (!file.ContentType.StartsWith("image/"))
+        return Results.BadRequest("Можна завантажувати тільки зображення.");
+
+    var cats = await db.MemeCats
+        .Select(c => new
+        {
+            c.Id,
+            c.Name,
+            c.ImagePath,
+            c.Description
+        })
+        .ToListAsync();
+
+    if (cats.Count == 0)
+        return Results.NotFound("Мемних котиків ще немає.");
+
+    // Поки що рандом. Потім тут буде CLIP/ONNX.
+    var random = cats[Random.Shared.Next(cats.Count)];
+
+    return Results.Ok(random);
+});
+
 app.Run();
 
