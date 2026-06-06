@@ -1158,10 +1158,16 @@ app.MapPost("/api/meme-cats/match", async (
         if (!File.Exists(fullPath))
             continue;
 
-        await using var catStream = File.OpenRead(fullPath);
-        var catEmbedding = clip.GetImageEmbedding(catStream);
+        var catEmbedding =
+            System.Text.Json.JsonSerializer.Deserialize<float[]>(
+                cat.EmbeddingJson);
 
-        var score = ClipService.CosineSimilarity(userEmbedding, catEmbedding);
+        if (catEmbedding is null)
+            continue;
+
+        var score = ClipService.CosineSimilarity(
+            userEmbedding,
+            catEmbedding);
 
         if (score > bestScore)
         {
@@ -1207,6 +1213,92 @@ app.MapPost("/api/clip-image-test", async (
         firstValues = embedding.Take(5)
     });
 });
+
+app.MapPost("/api/meme-cats/rebuild-embeddings", async (
+    AppDb db,
+    IWebHostEnvironment env,
+    ClipService clip) =>
+{
+    var cats = await db.MemeCats.ToListAsync();
+
+    foreach (var cat in cats)
+    {
+        var relativePath = cat.ImagePath
+            .TrimStart('/')
+            .Replace("/", Path.DirectorySeparatorChar.ToString());
+
+        var fullPath = Path.Combine(env.WebRootPath, relativePath);
+
+        if (!File.Exists(fullPath))
+            continue;
+
+        await using var stream = File.OpenRead(fullPath);
+        var embedding = clip.GetImageEmbedding(stream);
+
+        cat.EmbeddingJson = System.Text.Json.JsonSerializer.Serialize(embedding);
+    }
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new
+    {
+        updated = cats.Count
+    });
+});
+
+app.MapPost("/api/meme-cats/import-from-folder", async (
+    AppDb db,
+    IWebHostEnvironment env) =>
+{
+    var folder = Path.Combine(env.WebRootPath, "assets", "img", "meme-cats");
+
+    if (!Directory.Exists(folder))
+        return Results.NotFound("Папку meme-cats не знайдено.");
+
+    var files = Directory.GetFiles(folder)
+        .Where(f =>
+            f.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) ||
+            f.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+            f.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+            f.EndsWith(".jfif", StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    int added = 0;
+
+    foreach (var file in files)
+    {
+        var fileName = Path.GetFileName(file);
+        var imagePath = $"/assets/img/meme-cats/{fileName}";
+
+        var exists = await db.MemeCats.AnyAsync(c => c.ImagePath == imagePath);
+        if (exists) continue;
+
+        var name = Path.GetFileNameWithoutExtension(fileName)
+            .Replace("-", " ")
+            .Replace("_", " ");
+
+        name = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name);
+
+        db.MemeCats.Add(new MemeCat
+        {
+            Name = name,
+            ImagePath = imagePath,
+            Description = $"Мемний котик: {name}.",
+            EmbeddingJson = ""
+        });
+
+        added++;
+    }
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new
+    {
+        found = files.Count,
+        added
+    });
+});
+
 
 app.Run();
 
