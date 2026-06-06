@@ -34,7 +34,6 @@ public class ClipService
     {
         var pixelValues = PreprocessImage(imageStream);
 
-        // Для CLIP нужны ещё текстовые входы, даже если нам нужен только image_embeds.
         var inputIds = new DenseTensor<long>(new[] { 1, 77 });
         var attentionMask = new DenseTensor<long>(new[] { 1, 77 });
 

@@ -120,7 +120,7 @@ async function clearCompletedOrders() {
 
         const data = await res.json().catch(() => ({}));
         setMsg(`Видалено: ${data.deleted ?? 0}`);
-        await loadOrders(); // перезагрузить список
+        await loadOrders(); 
     } catch (e) {
         console.error(e);
         setMsg('Не вдалося підключитися до сервера.', true);

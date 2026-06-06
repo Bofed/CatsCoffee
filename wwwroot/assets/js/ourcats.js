@@ -1,22 +1,11 @@
-// OurCats modal logic + donations + cat discussions (forum) in the same modal.
-// Depends on API:
-//   GET  /api/cats
-//   GET  /api/cats/{catKey}/posts
-//   POST /api/cats/{catKey}/posts
-//   GET  /api/cat-posts/{postId}
-//   POST /api/cat-posts/{postId}/comments
+
 
 (() => {
-    // -------------------------
-    // State
-    // -------------------------
-    let catsInfo = {};          // { [catKey]: { key,name,img,age,color,features,likes,btn } }
-    let lastCatKey = null;      // currently opened cat key
-    let lastModalContent = '';  // for simple "back" to passport
 
-    // -------------------------
-    // Utils
-    // -------------------------
+    let catsInfo = {};          
+    let lastCatKey = null;     
+    let lastModalContent = '';  
+
     function esc(s) {
         return String(s ?? '')
             .replaceAll('&', '&amp;')
@@ -55,9 +44,7 @@
         if (modal) modal.style.display = 'none';
     }
 
-    // -------------------------
-    // API
-    // -------------------------
+
     async function loadCats() {
         const res = await fetch('/api/cats', { cache: 'no-store' });
         if (!res.ok) throw new Error('Failed to load cats: ' + res.status);
@@ -118,9 +105,7 @@
         return await res.json();
     }
 
-    // -------------------------
-    // Renderers
-    // -------------------------
+
     function renderPassport(catKey) {
         const info = catsInfo[catKey];
         if (!info) return;
@@ -320,9 +305,6 @@
     `;
     }
 
-    // -------------------------
-    // Discuss navigation
-    // -------------------------
     function setInlineMsg(rootEl, text, isError = false) {
         const msg = rootEl?.querySelector?.('.cat-discuss-msg');
         if (!msg) return;
@@ -365,9 +347,6 @@
         }
     }
 
-    // -------------------------
-    // Bindings
-    // -------------------------
     function bindCardClicks() {
         document.querySelectorAll('.cat-card').forEach(card => {
             card.addEventListener('click', () => {
@@ -382,17 +361,14 @@
     }
 
     function bindCloseActions() {
-        // close button inside modal markup (outside inner)
         const closeBtn = document.querySelector('.cat-modal-close');
         closeBtn?.addEventListener('click', closeModal);
 
-        // click on backdrop
         const modal = getModal();
         modal?.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
         });
 
-        // ESC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeModal();
         });
@@ -402,25 +378,21 @@
         const modalInner = getModalInner();
         if (!modalInner) return;
 
-        // Click delegation
         modalInner.addEventListener('click', async (e) => {
             const target = e.target;
 
-            // Discuss button on passport
             if (target?.classList?.contains('cat-modal-btn-discuss')) {
                 if (!lastCatKey) return;
                 await openDiscuss(lastCatKey);
                 return;
             }
 
-            // Donate button on passport
             if (target?.classList?.contains('cat-modal-btn-main')) {
                 lastModalContent = modalInner.innerHTML;
                 modalInner.innerHTML = renderDonateBlock();
                 return;
             }
 
-            // Copy IBAN
             if (target?.classList?.contains('donate-copy-btn')) {
                 const ibanEl = $('donate-iban');
                 const iban = (ibanEl?.textContent || '').trim();
@@ -437,40 +409,34 @@
                 return;
             }
 
-            // Back to passport from donate
             if (target?.classList?.contains('cat-modal-back')) {
                 if (lastModalContent) modalInner.innerHTML = lastModalContent;
                 return;
             }
 
-            // Back to passport from discuss
             if (target?.classList?.contains('cat-discuss-back')) {
                 if (lastModalContent) modalInner.innerHTML = lastModalContent;
                 return;
             }
 
-            // Back to topics list from thread
             if (target?.classList?.contains('cat-thread-back')) {
                 if (!lastCatKey) return;
                 await openDiscuss(lastCatKey);
                 return;
             }
 
-            // Show "new topic" form
             if (target?.classList?.contains('cat-discuss-new')) {
                 const form = modalInner.querySelector('form.cat-discuss-form');
                 if (form) form.style.display = 'grid';
                 return;
             }
 
-            // Cancel new topic form
             if (target?.classList?.contains('cat-discuss-cancel')) {
                 const form = modalInner.querySelector('form.cat-discuss-form');
                 if (form) form.style.display = 'none';
                 return;
             }
 
-            // Delete post
             const deletePostBtn = target?.closest?.('.cat-post-delete');
             if (deletePostBtn) {
                 const postId = deletePostBtn.dataset.postDelete;
@@ -502,7 +468,6 @@
                 return;
             }
 
-            // Delete comment
             const deleteCommentBtn = target?.closest?.('.cat-comment-delete');
             if (deleteCommentBtn) {
                 const commentId = deleteCommentBtn.dataset.commentDelete;
@@ -537,7 +502,6 @@
                 return;
             }
 
-            // Open thread
             const postOpen = target?.closest?.('.cat-post-open');
             if (postOpen) {
                 const pid = postOpen.dataset.postId;
@@ -546,12 +510,11 @@
             }
         });
 
-        // Submit delegation
         modalInner.addEventListener('submit', async (e) => {
             const form = e.target;
             if (!(form instanceof HTMLFormElement)) return;
 
-            // Create topic
+     
             if (form.classList.contains('cat-discuss-form')) {
                 e.preventDefault();
 
@@ -583,7 +546,7 @@
                 return;
             }
 
-            // Add comment
+            
             if (form.classList.contains('cat-comment-form')) {
                 e.preventDefault();
 
@@ -623,9 +586,7 @@
         });
     }
 
-    // -------------------------
-    // Boot
-    // -------------------------
+
     function showLoadError(err) {
         console.error(err);
     }

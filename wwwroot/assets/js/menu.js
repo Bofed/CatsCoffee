@@ -1,6 +1,5 @@
 let drinksInfo = {}; 
 
-//Приклад фетчу меню з сервера
 async function loadMenu() {
     const res = await fetch('/api/menu');
     if (!res.ok) throw new Error('Failed to load menu: ' + res.status);
@@ -74,7 +73,7 @@ async function addToCart(menuItemKey, quantity) {
         const res = await fetch('/api/cart/items', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'include', //  cookie
+            credentials: 'include',
             body: JSON.stringify({ menuItemKey, quantity })
         });
 
@@ -91,7 +90,6 @@ async function addToCart(menuItemKey, quantity) {
 
         showCartMsg('Додано у кошик.');
 
-        // ✅ ОБНОВИТЬ БЕЙДЖ
         await refreshCartBadgeSafe();
 
     } catch (e) {
@@ -103,7 +101,6 @@ async function addToCart(menuItemKey, quantity) {
 document.addEventListener('DOMContentLoaded', async () => {
     await loadMenu();
 
-    // клики по карточкам 
     document.querySelectorAll('.menu-card').forEach(card => {
         card.addEventListener('click', () => {
             const key = card.dataset.drink;
@@ -116,7 +113,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // закрытие по клику на фон
     const modal = document.getElementById('drink-modal');
     if (modal) {
         modal.addEventListener('click', (e) => {

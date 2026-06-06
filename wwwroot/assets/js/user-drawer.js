@@ -66,7 +66,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     userLink?.addEventListener('click', (e) => {
         e.preventDefault();
 
-        // если не залогинен — на логин
         if (!me.isAuthenticated) {
             window.location.href = '/pages/login.html';
             return;

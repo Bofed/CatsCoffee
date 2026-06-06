@@ -1,6 +1,5 @@
-// Leaflet route modal for Cats & Coffee
+// Leaflet 
 
-// Координати котокафе тепер з БД
 let cafe = null;
 
 async function loadCafe() {
@@ -8,7 +7,6 @@ async function loadCafe() {
     if (!resp.ok) throw new Error('Не вдалося завантажити координати кафе (HTTP ' + resp.status + ')');
     cafe = await resp.json(); // { lat, lon, name, address, ... }
 }
-// DOM
 const modal = document.getElementById('routeModal');
 const openBtn = document.getElementById('openRouteModal');
 const closeBtn = document.getElementById('closeRouteModal');
@@ -74,7 +72,7 @@ function onEsc(e) {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
 }
 
-// OSRM route build
+// OSRM 
 async function buildRoute(userLat, userLon) {
     const url =
         `https://router.project-osrm.org/route/v1/driving/` +
@@ -100,7 +98,6 @@ async function buildRoute(userLat, userLon) {
     setStatus(`Дистанція: ${km} км, час: ${min} хв`);
 }
 
-// Wire events (захист якщо елементів нема)
 if (openBtn) openBtn.addEventListener('click', openModal);
 if (closeBtn) closeBtn.addEventListener('click', closeModal);
 if (modal) modal.addEventListener('click', onBackdropClick);

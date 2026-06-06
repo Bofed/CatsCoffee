@@ -1,5 +1,4 @@
-﻿// cart-drawer.js
-(() => {
+﻿(() => {
     function moneyToNumber(price) {
         if (typeof price === 'number') return price;
         const n = parseFloat(String(price).replace(',', '.').replace(/[^\d.]/g, ''));
@@ -106,10 +105,8 @@
         if (totalEl) totalEl.textContent = formatUah(total);
     }
     async function refreshCartUi() {
-        // 1) перерисовать корзину
         await loadAndRenderCart();
 
-        // 2) обновить бейдж в навбаре, если функция есть (она в nav-cart.js)
         if (typeof updateCartBadge === 'function') {
             try {
                 await updateCartBadge();
@@ -135,7 +132,6 @@
         backdrop?.addEventListener('click', () => setDrawerOpen(false));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawerOpen(false); });
 
-        // Делегирование кликов по +/−/remove
         body?.addEventListener('click', async (e) => {
             const btn = e.target.closest('button');
             if (!btn) return;
@@ -154,7 +150,7 @@
                 else if (action === 'dec') await patchQty(id, -1);
                 else if (action === 'remove') await deleteItem(id);
 
-                await refreshCartUi(); // <-- ВОТ ЭТО
+                await refreshCartUi(); 
             } catch (err) {
                 console.error(err);
             } finally {

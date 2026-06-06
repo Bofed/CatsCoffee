@@ -16,7 +16,6 @@ function setMsg(text, isError = false) {
 }
 
 function toUtcIsoFromLocalInput(value) {
-    // value: "2026-06-05T18:30"
     const d = new Date(value);
     return d.toISOString();
 }
@@ -213,6 +212,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadBookings();
     document.getElementById('booking-form')?.addEventListener('submit', createBooking);
 
-    // ✅ вот это добавь
     document.getElementById('bookings-clear-btn')?.addEventListener('click', clearFinishedBookings);
 });

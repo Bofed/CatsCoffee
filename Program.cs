@@ -84,7 +84,6 @@ app.MapGet("/api/cats", async (AppDb db) =>
     return Results.Ok(cats);
 });
 
-// ===== API: Menu =====
 app.MapGet("/api/menu", async (AppDb db) =>
 {
     var items = await db.MenuItems
@@ -285,7 +284,6 @@ static int? GetUserId(ClaimsPrincipal user)
     var s = user.FindFirstValue(ClaimTypes.NameIdentifier);
     return int.TryParse(s, out var id) ? id : null;
 }
-// ===== API: Cart =====
 
 app.MapPost("/api/cart/items", async (CatsCoffee.Dtos.AddToCartRequest req, AppDb db, ClaimsPrincipal user) =>
 {
@@ -362,7 +360,7 @@ app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
             .OrderBy(i => i.Id)
             .Select(i => new
             {
-                id = i.Id,                // cartItemId
+                id = i.Id,               
                 quantity = i.Quantity,
                 menuItem = new
                 {
@@ -377,7 +375,6 @@ app.MapGet("/api/cart", async (AppDb db, ClaimsPrincipal user) =>
     return Results.Ok(dto);
 });
 
-// +/- quantity (delta = +1 / -1)
 app.MapPatch("/api/cart/items/{cartItemId:int}", async (int cartItemId, int delta, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
@@ -409,7 +406,6 @@ app.MapPatch("/api/cart/items/{cartItemId:int}", async (int cartItemId, int delt
     return Results.Ok();
 });
 
-// remove line
 app.MapDelete("/api/cart/items/{cartItemId:int}", async (int cartItemId, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true)
@@ -463,7 +459,6 @@ app.MapPost("/api/orders", async (CatsCoffee.Dtos.CreateOrderRequest req, AppDb 
     if (!int.TryParse(userIdStr, out var userId))
         return Results.Unauthorized();
 
-    // минимальная валидация
     if (string.IsNullOrWhiteSpace(req.FullName) || req.FullName.Trim().Length < 2)
         return Results.BadRequest("Вкажіть імʼя та прізвище.");
 
@@ -515,7 +510,6 @@ app.MapPost("/api/orders", async (CatsCoffee.Dtos.CreateOrderRequest req, AppDb 
 
     db.Orders.Add(order);
 
-    // очистка корзины
     db.CartItems.RemoveRange(cart.Items);
     cart.UpdatedAtUtc = DateTime.UtcNow;
 
@@ -548,8 +542,7 @@ app.MapGet("/api/my/orders", async (AppDb db, ClaimsPrincipal user) =>
                 quantity = oi.Quantity,
                 name = oi.NameSnapshot,
                 unitPriceText = oi.UnitPriceTextSnapshot,
-                // если хочешь показывать картинку — можно подтянуть через MenuItem:
-                // imageUrl = oi.MenuItem.ImageUrl
+
             })
         })
         .ToListAsync();
@@ -578,8 +571,6 @@ app.MapDelete("/api/my/orders/completed", async (AppDb db, ClaimsPrincipal user)
     if (toDelete.Count == 0)
         return Results.Ok(new { deleted = 0 });
 
-    // Важно: если у Order есть OrderItems и не настроен cascade delete,
-    // нужно удалять items отдельно. Если cascade настроен — достаточно Orders.
     db.Orders.RemoveRange(toDelete);
     await db.SaveChangesAsync();
 
@@ -619,7 +610,6 @@ app.MapPost("/api/auth/change-password", async (CatsCoffee.Dtos.ChangePasswordRe
 
 
 
-// ===== API: CafeLocations =====
 app.MapGet("/api/cafe-locations/active", async (AppDb db) =>
 {
     var loc = await db.CafeLocations
@@ -658,7 +648,6 @@ app.MapGet("/api/cafe-locations/by-key/{key}", async (string key, AppDb db) =>
     return loc is null ? Results.NotFound() : Results.Ok(loc);
 });
 
-// ===== API: My bookings =====
 
 app.MapGet("/api/my/bookings", async (AppDb db, ClaimsPrincipal user) =>
 {
@@ -712,7 +701,6 @@ app.MapPost("/api/my/bookings", async (CatsCoffee.Dtos.CreateBookingRequest req,
 
     if (req.StartAtUtc <= DateTime.UtcNow)
         return Results.BadRequest("Start time must be in the future.");
-    // (минимальная версия без проверки пересечений по столам)
     var b = new Booking
     {
         UserId = userId,
@@ -775,7 +763,6 @@ app.MapDelete("/api/my/bookings/finished", async (AppDb db, ClaimsPrincipal user
 });
 
 
-// GET posts for cat by key
 app.MapGet("/api/cats/{catKey}/posts", async (string catKey, AppDb db) =>
 {
     catKey = (catKey ?? "").Trim();
@@ -800,7 +787,6 @@ app.MapGet("/api/cats/{catKey}/posts", async (string catKey, AppDb db) =>
     return Results.Ok(new { catKey = cat.Key, posts });
 });
 
-// create post
 app.MapPost("/api/cats/{catKey}/posts", async (string catKey, CatsCoffee.Dtos.CreateCatPostRequest req, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true) return Results.Unauthorized();
@@ -835,7 +821,6 @@ app.MapPost("/api/cats/{catKey}/posts", async (string catKey, CatsCoffee.Dtos.Cr
     return Results.Ok(new { id = post.Id });
 });
 
-// get post + comments
 app.MapGet("/api/cat-posts/{postId:int}", async (int postId, AppDb db) =>
 {
     var post = await db.CatPosts
@@ -868,7 +853,6 @@ app.MapGet("/api/cat-posts/{postId:int}", async (int postId, AppDb db) =>
     return Results.Ok(new { post, comments });
 });
 
-// add comment
 app.MapPost("/api/cat-posts/{postId:int}/comments", async (int postId, CatsCoffee.Dtos.CreateCatPostCommentRequest req, AppDb db, ClaimsPrincipal user) =>
 {
     if (user.Identity?.IsAuthenticated != true) return Results.Unauthorized();
@@ -989,7 +973,6 @@ app.MapPost("/api/auth/forgot-password", async (
 
     var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
 
-    // Не кажем, существует email или нет
     if (user is null)
         return Results.Ok();
 

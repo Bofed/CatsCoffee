@@ -25,7 +25,7 @@ async function loadCartIntoSummary() {
 
     const res = await fetch('/api/cart', { credentials: 'include' });
     if (res.status === 401) {
-        // не залогинен — отправ на login
+        // не залогинен — отправляем на login
         window.location.href = '/pages/login.html';
         return;
     }
@@ -119,7 +119,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const deliveryType = (new FormData(form).get('deliveryType') || 'pickup').toString();
 
-        // простая валидация
         if (fullName.length < 2) return showMsg('checkout-error', 'Вкажіть імʼя та прізвище.');
         if (phone.length < 7) return showMsg('checkout-error', 'Вкажіть номер телефону.');
 
@@ -136,10 +135,8 @@ async function autofillFromProfile() {
     const emailEl = document.getElementById('email');
     const addressEl = document.getElementById('address');
 
-    // если форма на странице отсутствует — выходим
     if (!fullNameEl || !phoneEl || !emailEl || !addressEl) return;
 
-    // если пользователь уже что-то ввел — не трогаем
     const hasUserInput =
         (fullNameEl.value && fullNameEl.value.trim().length > 0) ||
         (phoneEl.value && phoneEl.value.trim().length > 0) ||
@@ -149,12 +146,11 @@ async function autofillFromProfile() {
     try {
         const res = await fetch('/api/profile', { credentials: 'include' });
 
-        if (res.status === 401) return; // не залогинен
+        if (res.status === 401) return;
         if (!res.ok) return;
 
         const p = await res.json();
 
-        // ожидаем что p примерно: { firstName, lastName, birthDate, address }
         const firstName = (p.firstName || '').trim();
         const lastName = (p.lastName || '').trim();
         const address = (p.address || '').trim();

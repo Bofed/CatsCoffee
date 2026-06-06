@@ -2,10 +2,9 @@
 
 public class UserPreferences
 {
-    public int UserId { get; set; }         // PK + FK
+    public int UserId { get; set; }      
     public AppUser User { get; set; } = null!;
 
-    // “Вектор” вподобань користувача (приклади)
     public float PreferFriendliness { get; set; }
     public float PreferPlayfulness { get; set; }
     public float PreferCalmness { get; set; }

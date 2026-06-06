@@ -54,8 +54,6 @@ public class AppDb : DbContext
             .HasForeignKey<UserProfile>(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // -------------------------
-        // NEW: CatCharacteristics (1:1 Cat)
         modelBuilder.Entity<CatCharacteristics>()
             .HasKey(x => x.CatId);
 

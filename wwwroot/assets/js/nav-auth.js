@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (logoutBtn) logoutBtn.style.display = 'none';
 
     try {
-        const { promise } = withTimeout(600, (signal) => getMe(signal)); // максимум 600мс ждём
+        const { promise } = withTimeout(600, (signal) => getMe(signal)); 
         const me = await promise;
 
         if (me.isAuthenticated) {
@@ -40,6 +40,5 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
     } catch {
-        // если timeout/abort — просто оставляем "Вхід"
     }
 });

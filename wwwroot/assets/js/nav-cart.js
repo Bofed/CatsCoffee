@@ -25,9 +25,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    cartItem.style.display = ''; // показать
+    cartItem.style.display = ''; 
 
-    // бейдж 
+
     const count = await getCartCount();
     if (badge && typeof count === 'number' && count > 0) {
         badge.textContent = String(count);

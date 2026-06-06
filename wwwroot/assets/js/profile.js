@@ -69,7 +69,6 @@ function wirePasswordModal() {
     openBtn.addEventListener('click', () => {
         setText('password-error', '');
         setText('password-success', '');
-        // очистим поля
         const ids = ['oldPassword', 'newPassword', 'newPassword2'];
         ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 
@@ -79,12 +78,10 @@ function wirePasswordModal() {
     closeBtn?.addEventListener('click', close);
     cancelBtn?.addEventListener('click', close);
 
-    // Закрытие по клику на фон
     modal.addEventListener('click', (e) => {
         if (e.target === modal) close();
     });
 
-    // "глазик"
     modal.querySelectorAll('.eye-btn[data-eye]').forEach(btn => {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-eye');
@@ -108,7 +105,6 @@ function wirePasswordModal() {
         if (newPassword.trim().length < 6) return setText('password-error', 'Новий пароль має бути мінімум 6 символів.');
         if (newPassword !== newPassword2) return setText('password-error', 'Паролі не співпадають.');
 
-        // блокируем кнопку на время запроса
         saveBtn.disabled = true;
 
         try {
@@ -144,7 +140,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     setText('profile-error', '');
     setText('profile-success', '');
 
-    // подключаем модалку смены пароля 
     wirePasswordModal();
 
     const me = await getMe();
@@ -155,7 +150,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     setText('profile-login', me.login || '—');
     setText('profile-email', me.email || '—');
-    // load profile
     try {
         const res = await fetch('/api/profile', { credentials: 'include' });
         if (res.ok) {
@@ -174,7 +168,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         setText('profile-error', 'Не вдалося підключитися до сервера.');
     }
 
-    // save
     const form = document.getElementById('profile-form');
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -184,10 +177,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const email = document.getElementById('email').value.trim();
         const firstName = document.getElementById('firstName').value.trim();
         const lastName = document.getElementById('lastName').value.trim();
-        const birthDateStr = document.getElementById('birthDate').value; // yyyy-mm-dd or ''
+        const birthDateStr = document.getElementById('birthDate').value; 
         const address = document.getElementById('address').value.trim();
 
-        // отправляем DateTime ISO или null
         const birthDate = birthDateStr ? new Date(birthDateStr + 'T00:00:00').toISOString() : null;
 
         try {
