@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const backdrop = document.getElementById('user-backdrop');
     const logoutBtn = document.getElementById('user-logout-btn');
     const sub = document.getElementById('user-drawer-sub');
+    const employeeOrdersLink = document.getElementById('employee-orders-link');
 
     const me = await getMe();
 
@@ -49,11 +50,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (userItem) userItem.style.display = '';
         if (loginItem) loginItem.style.display = 'none';
         if (sub) sub.textContent = me.login ? `@${me.login}` : 'Ви увійшли';
+
+        if (employeeOrdersLink) {
+            employeeOrdersLink.style.display =
+                (me.role === 'Employee' || me.role === 'Admin')
+                    ? 'flex'
+                    : 'none';
+        }
     } else {
         if (userItem) userItem.style.display = 'none';
         if (loginItem) loginItem.style.display = '';
-    }
 
+        if (employeeOrdersLink) employeeOrdersLink.style.display = 'none';
+    }
     userLink?.addEventListener('click', (e) => {
         e.preventDefault();
 

@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/employee-orders.css" />
+
+    <link rel="icon" href="../assets/img/logo.png" />
+    <title>CATS & COFFEE — Замовлення</title>
+
+    <script defer src="../assets/js/employee-orders.js"></script>
+</head>
+
+<body>
+    <header>
+        <img src="../assets/img/logo.png" alt="CATS & COFFEE logo" />
+        <nav class="navigation-menu" aria-label="Головна навігація">
+            <ul>
+                <li><a href="../index.html">Головна</a></li>
+                <li><a href="ourcats.html">Наші котики</a></li>
+                <li><a href="aboutus.html">Про нас</a></li>
+                <li><a href="location.html">Локація</a></li>
+                <li><a href="menu.html">Меню</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="employee-main">
+        <section class="employee-card">
+            <h1>Замовлення клієнтів</h1>
+            <p class="employee-subtitle">Панель працівника для перегляду та зміни статусів замовлень.</p>
+            <div class="employee-actions">
+                <button id="clear-finished-btn" class="employee-clear-btn" type="button">
+                    Очистити виконані / скасовані
+                </button>
+            </div>
+            <div id="orders-list" class="orders-list">
+                Завантаження...
+            </div>
+        </section>
+    </main>
+</body>
+</html>

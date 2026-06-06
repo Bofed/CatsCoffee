@@ -1298,7 +1298,118 @@ app.MapPost("/api/meme-cats/import-from-folder", async (
         added
     });
 });
+static async Task<AppUser?> GetCurrentUserAsync(AppDb db, ClaimsPrincipal user)
+{
+    if (user.Identity?.IsAuthenticated != true)
+        return null;
 
+    var userIdStr = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (!int.TryParse(userIdStr, out var userId))
+        return null;
+
+    return await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+}
+
+static bool IsEmployeeOrAdmin(AppUser user)
+{
+    return user.Role == UserRole.Employee || user.Role == UserRole.Admin;
+}
+
+app.MapGet("/api/employee/orders", async (AppDb db, ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    var orders = await db.Orders
+        .Include(o => o.User)
+        .Include(o => o.Items)
+        .OrderByDescending(o => o.CreatedAtUtc)
+        .Select(o => new
+        {
+            id = o.Id,
+            userLogin = o.User.Login,
+            status = o.Status.ToString(),
+            createdAtUtc = o.CreatedAtUtc,
+            totalPriceText = o.TotalPriceText,
+            items = o.Items.Select(i => new
+            {
+                name = i.NameSnapshot,
+                quantity = i.Quantity,
+                unitPriceText = i.UnitPriceTextSnapshot
+            })
+        })
+        .ToListAsync();
+
+    return Results.Ok(orders);
+});
+
+app.MapPut("/api/employee/orders/{orderId:int}/status", async (
+    int orderId,
+    CatsCoffee.Dtos.UpdateOrderStatusRequest req,
+    AppDb db,
+    ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    if (string.IsNullOrWhiteSpace(req.Status))
+        return Results.BadRequest("Status is required.");
+
+    if (!Enum.TryParse<OrderStatus>(req.Status, ignoreCase: true, out var newStatus))
+        return Results.BadRequest("Invalid status.");
+
+    var order = await db.Orders.FirstOrDefaultAsync(o => o.Id == orderId);
+
+    if (order is null)
+        return Results.NotFound();
+
+    order.Status = newStatus;
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new
+    {
+        id = order.Id,
+        status = order.Status.ToString()
+    });
+});
+app.MapDelete("/api/employee/orders/clear-finished", async (
+    AppDb db,
+    ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    var orders = await db.Orders
+        .Include(o => o.Items)
+        .Where(o =>
+            o.Status == OrderStatus.Completed ||
+            o.Status == OrderStatus.Cancelled)
+        .ToListAsync();
+
+    if (orders.Count == 0)
+        return Results.Ok(new { deleted = 0 });
+
+    db.Orders.RemoveRange(orders);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { deleted = orders.Count });
+});
 
 app.Run();
 

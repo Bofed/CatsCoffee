@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const login = document.getElementById('login')?.value?.trim() || '';
         const password = document.getElementById('password')?.value || '';
-
+        
         if (!login) return setText('form-error', 'Будь ласка, введіть логін.');
         if (!password) return setText('form-error', 'Будь ласка, введіть пароль.');
 
@@ -37,12 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            // Редирект по роли 
             const data = await res.json().catch(() => null);
 
-            // Редирект по роли 
-            if (data?.role === 'Employee') window.location.href = 'employee.html';
-            else if (data?.role === 'Admin') window.location.href = 'admin.html';
-            else window.location.href = '../index.html';
+            if (data?.role === 'Employee' || data?.role === 'Admin') {
+                window.location.href = '/pages/employee-orders.html';
+            } else {
+                window.location.href = '/index.html';
+            }
         } catch (err) {
             console.error(err);
             setText('form-error', 'Не вдалося підключитися до сервера. Спробуйте пізніше.');
