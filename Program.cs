@@ -1108,5 +1108,20 @@ static string HashToken(string token)
     return Convert.ToHexString(bytes);
 }
 
+app.MapGet("/api/meme-cats", async (AppDb db) =>
+{
+    var cats = await db.MemeCats
+        .Select(c => new
+        {
+            c.Id,
+            c.Name,
+            c.ImagePath,
+            c.Description
+        })
+        .ToListAsync();
+
+    return Results.Ok(cats);
+});
+
 app.Run();
 

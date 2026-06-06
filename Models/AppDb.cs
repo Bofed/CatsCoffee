@@ -6,6 +6,7 @@ public class AppDb : DbContext
 {
     public AppDb(DbContextOptions<AppDb> options) : base(options) { }
 
+    public DbSet<MemeCat> MemeCats => Set<MemeCat>();
     public DbSet<MenuItem> MenuItems => Set<MenuItem>();
     public DbSet<AppUser> Users => Set<AppUser>();
     public DbSet<Cart> Carts => Set<Cart>();

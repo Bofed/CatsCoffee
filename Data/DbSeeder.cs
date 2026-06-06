@@ -50,6 +50,35 @@ public static class DbSeeder
             new() { Key="kit9", Name="Василіса", ImageUrl="/assets/img/Vasylisa.jpg",  AgeText="7 років",   Color="Полосатік",        Features="Тільки вчиться довіряти людям",       Likes="Рідкі смаколики", SortOrder=9 },
         };
 
+        if (!await db.MemeCats.AnyAsync())
+        {
+            db.MemeCats.AddRange(
+                new MemeCat
+                {
+                    Name = "Grumpy Cat",
+                    ImagePath = "/assets/img/meme-cats/grumpy-cat.jpg",
+                    Description = "Серйозний і трохи незадоволений котик.",
+                    EmbeddingJson = ""
+                },
+                new MemeCat
+                {
+                    Name = "Crying Cat",
+                    ImagePath = "/assets/img/meme-cats/dramatic-cat.jpg",
+                    Description = "Драматичний котик.",
+                    EmbeddingJson = ""
+                },
+                new MemeCat
+                {
+                    Name = "Business Cat",
+                    ImagePath = "/assets/img/meme-cats/business-cat.jpg",
+                    Description = "Діловий котик, який все контролює.",
+                    EmbeddingJson = ""
+                }
+            );
+
+            await db.SaveChangesAsync();
+        }
+
         var catsExistingKeys = await db.Cats.Select(x => x.Key).ToListAsync();
         var catsMissing = seedCats.Where(x => !catsExistingKeys.Contains(x.Key)).ToList();
 
@@ -58,5 +87,6 @@ public static class DbSeeder
             db.Cats.AddRange(catsMissing);
             await db.SaveChangesAsync();
         }
+
     }
 }
