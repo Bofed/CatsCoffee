@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json().catch(() => null);
 
             if (data?.role === 'Employee' || data?.role === 'Admin') {
-                window.location.href = '/pages/employee-orders.html';
+                window.location.href = '/pages/employee-panel.html';
             } else {
                 window.location.href = '/index.html';
             }

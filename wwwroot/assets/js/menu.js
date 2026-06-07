@@ -27,7 +27,10 @@ function renderDrinkPassport(key) {
     inner.innerHTML = `
         <span class="modal-close">&times;</span>
         <div class="drink-passport">
-            <img src="${d.img}" alt="${d.name}">
+             <img
+            src="${d.img}"
+            alt="${d.name}"
+            class="${key === 'raf' ? 'raf-img' : ''}">
             <h3>${d.name}</h3>
             <p class="ingridients"><b>Інгредієнти:</b> ${d.ingredients}</p>
             <p class="price">${d.price}</p>

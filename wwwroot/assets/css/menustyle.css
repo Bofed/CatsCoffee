@@ -351,6 +351,7 @@ header nav li:hover {
 
 .menu-card[data-drink="raf"] .menu-card-bg {
     background-image: url("..//img/Rafcoffe.jpg");
+    
 }
 
 .menu-card[data-drink="cocoa"] .menu-card-bg {
@@ -493,6 +494,12 @@ header nav li:hover {
     margin-top: 8px;
     font-size: 13px;
 }
+
+.raf-img {
+    max-height: 360px;
+    object-fit: contain;
+}
+
 /* Мобилки/планшеты */
 @media (max-width: 1024px) {
 

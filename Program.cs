@@ -1394,5 +1394,99 @@ app.MapDelete("/api/employee/orders/clear-finished", async (
     return Results.Ok(new { deleted = orders.Count });
 });
 
+app.MapGet("/api/employee/bookings", async (AppDb db, ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    var bookings = await db.Bookings
+        .Include(b => b.User)
+        .Include(b => b.CafeLocation)
+        .OrderByDescending(b => b.StartAtUtc)
+        .Select(b => new
+        {
+            id = b.Id,
+            userLogin = b.User.Login,
+            locationName = b.CafeLocation.Name,
+            startAtUtc = b.StartAtUtc,
+            durationMinutes = b.DurationMinutes,
+            guestsCount = b.GuestsCount,
+            status = b.Status.ToString(),
+            notes = b.Notes,
+            createdAtUtc = b.CreatedAtUtc
+        })
+        .ToListAsync();
+
+    return Results.Ok(bookings);
+});
+
+app.MapPut("/api/employee/bookings/{bookingId:int}/status", async (
+    int bookingId,
+    CatsCoffee.Dtos.UpdateBookingStatusRequest req,
+    AppDb db,
+    ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    if (string.IsNullOrWhiteSpace(req.Status))
+        return Results.BadRequest("Status is required.");
+
+    if (!Enum.TryParse<BookingStatus>(req.Status, true, out var newStatus))
+        return Results.BadRequest("Invalid status.");
+
+    var booking = await db.Bookings.FirstOrDefaultAsync(b => b.Id == bookingId);
+
+    if (booking is null)
+        return Results.NotFound();
+
+    booking.Status = newStatus;
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new
+    {
+        id = booking.Id,
+        status = booking.Status.ToString()
+    });
+});
+
+app.MapDelete("/api/employee/bookings/clear-finished", async (
+    AppDb db,
+    ClaimsPrincipal principal) =>
+{
+    var currentUser = await GetCurrentUserAsync(db, principal);
+
+    if (currentUser is null)
+        return Results.Unauthorized();
+
+    if (!IsEmployeeOrAdmin(currentUser))
+        return Results.Forbid();
+
+    var bookings = await db.Bookings
+        .Where(b =>
+            b.Status == BookingStatus.Completed ||
+            b.Status == BookingStatus.Cancelled)
+        .ToListAsync();
+
+    if (bookings.Count == 0)
+        return Results.Ok(new { deleted = 0 });
+
+    db.Bookings.RemoveRange(bookings);
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { deleted = bookings.Count });
+});
+
 app.Run();
 

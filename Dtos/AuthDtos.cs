@@ -19,3 +19,5 @@ public record ForgotPasswordRequest(string? Email);
 public record ResetPasswordRequest(string? Email, string? Code, string? NewPassword);
 
 public record UpdateOrderStatusRequest(string? Status);
+
+public record UpdateBookingStatusRequest(string? Status);
